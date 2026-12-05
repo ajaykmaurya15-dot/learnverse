@@ -1,15 +1,20 @@
-# LearnVerse on the Oracle Cloud server.
-#   caddy   → public entry (port 80/443, automatic HTTPS when DOMAIN is set)
-#   web     → React app (nginx), forwards /api to backend
+# LearnVerse on the Oracle Cloud server — fully separate from Plug-in Intelligence:
+# its own project name, images, containers, network, database and volume.
+#   web     → React app (nginx) on port WEB_PORT (default 8088), forwards /api to backend
 #   backend → Java Spring Boot API
-#   db      → MySQL 8 (data kept in the "dbdata" volume)
+#   db      → MySQL 8 (data kept in the "learnverse_dbdata" volume)
+#   caddy   → OPTIONAL own HTTPS entry on 80/443 — only for a server with no other
+#             website (profile "proxy"); NOT used next to Plug-in Intelligence.
 # To use Oracle Autonomous Database (or any external DB) instead of the db
 # container: set DB_URL/DB_USER/DB_PASSWORD in .env and remove
 # COMPOSE_PROFILES=localdb from .env.
 
+name: learnverse
+
 services:
   db:
     image: mysql:8.4
+    container_name: learnverse-db
     profiles: ["localdb"]          # enabled by COMPOSE_PROFILES=localdb in .env
     restart: unless-stopped
     environment:
@@ -29,6 +34,7 @@ services:
   backend:
     image: ${REGISTRY:-ghcr.io/your-github-user}/learnverse-backend:${TAG:-latest}
     build: ../backend
+    container_name: learnverse-backend
     restart: unless-stopped
     environment:
       DB_URL: ${DB_URL:-jdbc:mysql://db:3306/learnverse?useUnicode=true&characterEncoding=utf8}
@@ -46,11 +52,15 @@ services:
   web:
     image: ${REGISTRY:-ghcr.io/your-github-user}/learnverse-frontend:${TAG:-latest}
     build: ../frontend
+    container_name: learnverse-web
     restart: unless-stopped
+    ports:
+      - "${WEB_PORT:-8088}:80"     # the public port for LearnVerse
     depends_on: [backend]
 
   caddy:
     image: caddy:2-alpine
+    profiles: ["proxy"]            # off by default (Plug-in Intelligence owns 80/443)
     restart: unless-stopped
     ports:
       - "80:80"

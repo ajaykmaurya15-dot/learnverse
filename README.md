@@ -24,7 +24,7 @@ learnverse/
 └── tools-book-generator/    Python script that writes the book JSON files
 ```
 
-**Deploying to the Oracle Cloud server with CI/CD:** see [DEPLOY-ORACLE.md](DEPLOY-ORACLE.md).
+**Deploying to the Oracle Cloud server with CI/CD:** see [DEPLOY-ORACLE.md](DEPLOY-ORACLE.md). LearnVerse runs in its own Docker containers next to Plug-in Intelligence, at `http://plugin-intelligence.duckdns.org:8088`.
 
 ---
 

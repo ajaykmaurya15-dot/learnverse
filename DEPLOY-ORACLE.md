@@ -6,23 +6,22 @@
                                   ──► SSH to Oracle VM ──► docker compose pull & up ──► health check
 ```
 
-On the server, everything runs in Docker:
+LearnVerse runs on the **same Oracle server as Plug-in Intelligence**, completely separate from it: its own Docker project (`learnverse`), images, containers, network, database and data volume. Plug-in Intelligence keeps ports 80/443; LearnVerse uses port **8088**.
 
 | Container | What it does | Port |
 |---|---|---|
-| `caddy` | Public entry point, free automatic HTTPS when you set a domain | 80, 443 |
-| `web` | React app (nginx); sends `/api/*` to the backend | internal |
-| `backend` | Java Spring Boot API | internal |
-| `db` | MySQL 8 with data in a Docker volume (or use Oracle Autonomous DB instead) | internal |
+| `learnverse-web` | React app (nginx); sends `/api/*` to the backend | **8088** (public) |
+| `learnverse-backend` | Java Spring Boot API (jar in Docker) | internal |
+| `learnverse-db` | MySQL 8 with data in the `learnverse_dbdata` volume (or Oracle Autonomous DB) | internal |
 
-Only ports 80 and 443 are open to the internet. The database is never exposed.
+Site address: **http://plugin-intelligence.duckdns.org:8088**. The database is never exposed.
 
 ---
 
 ## Step 1: Prepare the Oracle VM (once)
 
-1. Open your Oracle Cloud VM's **subnet Security List** (Networking → Virtual Cloud Networks → your VCN → Security Lists). Add **Ingress rules** for TCP **80** and **443** from `0.0.0.0/0`.
-2. SSH into the VM and run the setup script. It installs Docker, opens the VM firewall, adds swap and creates `~/learnverse`:
+1. Open your Oracle Cloud VM's **subnet Security List** (Networking → Virtual Cloud Networks → your VCN → Security Lists). Add an **Ingress rule**: source `0.0.0.0/0`, TCP, destination port **8088**.
+2. SSH into the VM and run the setup script. It opens port 8088 in the VM firewall, creates `~/learnverse`, and installs Docker and swap only if they're missing (it leaves Plug-in Intelligence alone):
    ```bash
    scp deploy/scripts/server-setup.sh ubuntu@<VM_IP>:~
    ssh ubuntu@<VM_IP> 'bash server-setup.sh'
@@ -34,18 +33,17 @@ Only ports 80 and 443 are open to the internet. The database is never exposed.
    scp deploy/.env.example ubuntu@<VM_IP>:~/learnverse/deploy/.env
    ssh ubuntu@<VM_IP> 'nano ~/learnverse/deploy/.env'
    ```
-   Set strong `DB_PASSWORD` / `DB_ROOT_PASSWORD`. Set `CORS_ORIGINS` to the address people will open (`http://<VM_IP>` or `https://your-domain`). Set `DOMAIN` if you have one.
+   Set strong `DB_PASSWORD` / `DB_ROOT_PASSWORD`. Keep `WEB_PORT=8088` and `CORS_ORIGINS=http://plugin-intelligence.duckdns.org:8088`.
 
 ## Step 2: Connect GitHub (once)
 
-0. Move the workflow files into place: `ci-cd/workflows/*.yml` → `.github/workflows/`. The exact commands are in `ci-cd/README.md`.
 1. Push this folder to a GitHub repository (branch `main`).
 2. In the repo, go to **Settings → Secrets and variables → Actions** and add:
 
    | Secret | Value |
    |---|---|
-   | `OCI_HOST` | the VM's public IP |
-   | `OCI_USER` | `ubuntu` (or `opc`) |
+   | `OCI_HOST` | `plugin-intelligence.duckdns.org` (same server as Plug-in Intelligence) |
+   | `OCI_USER` | `ubuntu` |
    | `OCI_SSH_KEY` | the full private key you SSH with (`-----BEGIN … KEY-----` …) |
 
 3. In **Settings → Environments**, create `production`. You can optionally require an approval before each deploy.
@@ -60,18 +58,15 @@ Push to `main`, or run **Actions → Deploy to Oracle Cloud → Run workflow**. 
 
 Pushes to other branches and pull requests run only the CI checks.
 
-Open `http://<VM_IP>` (or `https://your-domain`).
+Open **http://plugin-intelligence.duckdns.org:8088**.
 
 ---
 
-## Using a domain + HTTPS
+## Later: a proper address with HTTPS
 
-Point an **A record** to the VM IP. Then set the following in `.env`:
-```
-DOMAIN=learn.example.com
-CORS_ORIGINS=https://learn.example.com
-```
-Restart with `docker compose up -d`. Caddy gets and renews the certificate itself.
+To get something like `https://learnverse-ajay.duckdns.org` instead of `:8088`, create that free DuckDNS name pointing to the same IP. Then add it to the reverse proxy that already serves Plug-in Intelligence on 80/443, forwarding to `http://localhost:8088`, and set `CORS_ORIGINS` to the new address.
+
+(The built-in `caddy` service, profile `proxy`, is only for a server with no other website on 80/443.)
 
 ## Using Oracle Autonomous Database instead of MySQL
 
@@ -108,11 +103,12 @@ cd deploy
 cp .env.example .env          # defaults are fine locally
 docker compose up -d --build  # builds images from source
 ```
-Open http://localhost.
+Open http://localhost:8088.
 
 ## Troubleshooting
 
-- **Site doesn't load from outside:** check the Security List ingress rules (step 1.1). Also check the VM firewall: `sudo iptables -L INPUT -n | grep -E '80|443'`.
+- **Site doesn't load from outside:** check the Security List rule for 8088 (step 1.1). Also check the VM firewall: `sudo iptables -L INPUT -n | grep 8088`.
+- **Is Plug-in Intelligence affected?** It shouldn't be: `docker ps` shows the LearnVerse containers as `learnverse-*`, next to its own.
 - **Deploy job says "First deploy: create .env":** do step 1.3, then re-run the workflow.
 - **Login/API errors in the browser console about CORS:** `CORS_ORIGINS` must exactly match the address in the browser bar.
 - **Backend restarts on a 1 GB micro VM:** set `JAVA_OPTS=-Xmx384m` in `.env`.

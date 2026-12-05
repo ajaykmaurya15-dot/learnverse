@@ -19,14 +19,13 @@ if ! command -v docker >/dev/null; then
   sudo usermod -aG docker "$USER"
 fi
 
-echo "==> Opening ports 80 and 443 in the VM firewall"
+echo "==> Opening port ${WEB_PORT:-8088} (LearnVerse) in the VM firewall"
 # Oracle's Ubuntu images block everything except SSH with iptables rules.
 if command -v firewall-cmd >/dev/null && sudo systemctl is-active --quiet firewalld; then
-  sudo firewall-cmd --permanent --add-service=http
-  sudo firewall-cmd --permanent --add-service=https
+  sudo firewall-cmd --permanent --add-port=${WEB_PORT:-8088}/tcp
   sudo firewall-cmd --reload
 else
-  for port in 80 443; do
+  for port in ${WEB_PORT:-8088}; do
     sudo iptables -C INPUT -p tcp --dport $port -j ACCEPT 2>/dev/null || \
       sudo iptables -I INPUT 6 -m state --state NEW -p tcp --dport $port -j ACCEPT
   done
@@ -48,7 +47,7 @@ cat <<MSG
 Done. Next steps:
  1. Log out and back in (so you can run docker without sudo).
  2. In the Oracle Cloud console: Networking > VCN > Security List > add Ingress rules
-    for TCP 80 and 443 from 0.0.0.0/0.
+    for TCP ${WEB_PORT:-8088} from 0.0.0.0/0.
  3. Copy deploy/docker-compose.yml, deploy/Caddyfile and deploy/.env.example to
     ~/learnverse/deploy/ (the CI/CD pipeline does this for you), then:
        cp ~/learnverse/deploy/.env.example ~/learnverse/deploy/.env && nano ~/learnverse/deploy/.env
