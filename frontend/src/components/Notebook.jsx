@@ -58,6 +58,18 @@ export default function Notebook({ slug, saved, onClose, onProgress }) {
     wasComplete.current = complete;
   }, [done, book]);
 
+  // On phones the pages are stacked, so jump to the top of the new page after a flip
+  const firstPage = useRef(true);
+  useEffect(() => {
+    if (firstPage.current) {
+      firstPage.current = false;
+      return;
+    }
+    if (window.innerWidth <= 960) {
+      document.querySelector(".book-open")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  }, [page]);
+
   const markDone = useCallback((i) => {
     setDone((prev) => (prev.has(i) ? prev : new Set(prev).add(i)));
   }, []);

@@ -548,23 +548,88 @@ h1, h2, h3, .logo, .cover-title, .nb-title b, .spine span, .toc-head { font-fami
    Responsive
    ========================================================= */
 @media (max-width: 960px) {
-  .auth-wrap { grid-template-columns: 1fr; padding: 2rem 1.2rem; text-align: center; }
+  .auth-wrap { grid-template-columns: 1fr; padding: 2rem 1.2rem; text-align: center; gap: 1.5rem; }
   .hero-cube { margin: 0 auto; }
   .auth-card { transform: none; margin: 0 auto; }
   .books-row { gap: 3rem 2rem; }
   .book3d { --w: 170px; --h: 250px; --d: 40px; }
-  .book-open { grid-template-columns: 1fr; height: auto; min-height: 0; perspective: none; }
-  .leaf { overflow: visible; }
-  .leaf.left { border-radius: 12px 12px 0 0; box-shadow: none; }
-  .leaf.right { border-radius: 0 0 12px 12px; box-shadow: none; }
+
+  /* Open book: one column, pages stacked, nothing wider than the screen */
+  .nb-stage { padding: .8rem .8rem 6rem; }
+  .book-wrap { display: block; }
+  .book-open {
+    grid-template-columns: minmax(0, 1fr);
+    height: auto; min-height: 0;
+    perspective: none; transform-style: flat;
+  }
+  .book-open::before { inset: -6px; border-radius: 14px; }
+  .leaf { overflow: visible; min-width: 0; padding: 1.2rem 1rem 1rem; transform: none; }
+  .leaf.left { border-radius: 12px 12px 0 0; box-shadow: none; background-image: none; }
+  .leaf.right { border-radius: 0 0 12px 12px; box-shadow: none; border-top: 2px dashed #e4d9bd; }
   .spine-shadow, .flipper { display: none; }
+  .book-open.turning .leaf > * { animation: none; }
   .leaf-foot { position: static; margin-top: 1rem; }
-  .book-wrap { position: relative; }
-  .nav-arrow { position: fixed; bottom: 1rem; z-index: 30; }
+  .concept { font-size: 1rem; line-height: 1.6; }
+  .editor, .terminal, .browser { max-width: 100%; }
+  .editor-body { max-height: none; font-size: .78rem; }
+  .terminal-body, .browser-body { max-height: none; font-size: .8rem; }
+  .flow-arrow { width: 26px; }
+
+  /* Prev / next buttons float at the bottom corners */
+  .nav-arrow { position: fixed; bottom: max(1rem, env(safe-area-inset-bottom)); z-index: 30; width: 52px; height: 52px; box-shadow: 0 8px 20px rgba(0,0,0,.5); }
   .nav-arrow.left { left: 1rem; }
   .nav-arrow.right { right: 1rem; }
-  .nb-stage { padding-bottom: 5rem; }
+  .nav-arrow:disabled { opacity: 0; pointer-events: none; }
   .save-state { display: none; }
+}
+
+@media (max-width: 600px) {
+  /* Top bar: logo + short username, no overlap */
+  .topbar { padding: .6rem .9rem; gap: .5rem; }
+  .logo { font-size: 1.15rem; flex-shrink: 0; }
+  .topbar-right { gap: .5rem; min-width: 0; }
+  .hello { font-size: .85rem; max-width: 34vw; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .hello small { display: none; }
+  .topbar .btn { padding: .4rem .8rem; font-size: .85rem; }
+
+  /* Shelf: two books per row, no mouse tilt */
+  .shelf-page { padding: 1.2rem .6rem 3rem; }
+  .shelf-intro h1 { font-size: 1.55rem; }
+  .shelf-intro p { font-size: .95rem; }
+  .xp-bar { width: 220px; }
+  .scene { margin-top: 1.8rem; perspective: 900px; }
+  .shelf-3d { transform: none !important; }
+  .books-row { display: grid; grid-template-columns: repeat(2, 150px); gap: 2rem 1.2rem; padding: 0; justify-content: center; }
+  .book3d { --w: 150px; --h: 215px; --d: 28px; }
+  .book3d-inner { transform: rotateY(18deg); }
+  .book3d .cover { padding: .8rem .7rem .7rem 1rem; }
+  .cover-icon { font-size: 2.2rem; }
+  .cover-title { font-size: 1.05rem; margin-top: .4rem; }
+  .cover-sub { font-size: .68rem; }
+  .cover-foot { padding: .35rem; gap: .35rem; }
+  .ring { width: 32px; height: 32px; }
+  .cover-meta { font-size: .62rem; }
+  .cover-meta b { font-size: .7rem; }
+  .plank { margin: 1.2rem 0 0; height: 18px; }
+
+  /* Notebook toolbar: compact, one line of buttons */
+  .nb-toolbar { gap: .5rem; }
+  .nb-title { order: -1; flex-basis: 100%; min-width: 0; }
+  .nb-icon { font-size: 1.5rem; }
+  .nb-title b { font-size: 1.05rem; }
+  .nb-progress-bar { width: 110px; }
+  .nb-toolbar .btn { padding: .4rem .8rem; font-size: .85rem; }
+  .concept-title { font-size: 1.45rem; margin: .7rem 0 .5rem; }
+  .chip { font-size: .72rem; }
+  .flow-node { padding: .55rem .7rem; font-size: .8rem; }
+  .run-btn { padding: .35rem .8rem; }
+  .file { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+  .icon-btn { padding: .2rem .45rem; }
+  .page-dots { gap: 5px; margin-top: 1rem; }
+  .dot { width: 10px; height: 10px; }
+  .toast { bottom: 5.5rem; max-width: 90vw; text-align: center; }
+  .celebrate-card { padding: 1.5rem; margin: 1rem; }
+  .floater { display: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
