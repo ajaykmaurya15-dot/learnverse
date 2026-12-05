@@ -26,6 +26,13 @@ public class AppUser {
 
     private Instant createdAt = Instant.now();
 
+    /** "ADMIN" or null (normal user). Admins come from the ADMIN_USERNAMES setting. */
+    @Column(length = 20)
+    private String role;
+
+    /** true once an admin approved this user's request for Expert content */
+    private Boolean expertAccess;
+
     public Long getId() { return id; }
     public String getUsername() { return username; }
     public void setUsername(String username) { this.username = username; }
@@ -36,4 +43,9 @@ public class AppUser {
     public String getToken() { return token; }
     public void setToken(String token) { this.token = token; }
     public Instant getCreatedAt() { return createdAt; }
+    public String getRole() { return role; }
+    public void setRole(String role) { this.role = role; }
+    public boolean isAdmin() { return "ADMIN".equals(role); }
+    public boolean hasExpertAccess() { return isAdmin() || Boolean.TRUE.equals(expertAccess); }
+    public void setExpertAccess(Boolean expertAccess) { this.expertAccess = expertAccess; }
 }

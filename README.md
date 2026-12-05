@@ -113,6 +113,24 @@ The book content lives in `backend/src/main/resources/books/*.json`. Each page l
 - **Edit a book:** easiest is to change the Python files in `tools-book-generator/` and run `python3 tools-book-generator/build.py`. Restart the backend and it updates the pages in place. User progress is kept.
 - `outputType` is `"terminal"` or `"browser"`. In browser output, `# ` is a big heading, `## ` a smaller one, `[ Text ]` becomes a button, and `▶ ` marks a user action.
 
+## Levels & Expert access
+
+Every notebook has three levels, and each page shows its level badge:
+
+| Level | Who can open it |
+|---|---|
+| 🟢 Basic | everyone, including guests |
+| 🔵 Advanced | anyone with a free account |
+| 💎 Expert | users an admin has approved |
+
+Locked pages show only their title. Their content never leaves the server, so the lock can't be bypassed in the browser.
+
+- **Requesting Expert access:** a logged-in user opens any Expert page and taps **Request Expert access**.
+- **Approving:** admins see a **🛡 Admin** button in the top bar. It lists waiting requests, which they can approve or reject (with an optional note), and current Expert users, whose access they can remove.
+- **Who is an admin:** usernames listed in `ADMIN_USERNAMES` (comma-separated), set in `deploy/.env` on the server or as an environment variable locally. Example: `ADMIN_USERNAMES=ajay`.
+- **Learn more:** every page lists links to official documentation for further reading. All page text and code examples are original LearnVerse content; the links only point to the official docs.
+- **Writing books:** in `tools-book-generator/*_book.py`, each page gets `level="basic" | "advanced" | "expert"` and `refs=[{"title": ..., "url": "https://..."}]`. Pages must be ordered basic → advanced → expert, and `build.py` checks this.
+
 ## Controls
 
 - **← →** arrow keys, the side arrows, or **swipe** (mobile) to flip pages

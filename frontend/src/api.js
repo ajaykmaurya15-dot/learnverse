@@ -45,6 +45,14 @@ export const api = {
   login: (username, password) =>
     request("/api/auth/login", { method: "POST", body: { username, password } }),
   me: () => request("/api/auth/me"),
+  requestAccess: (message) => request("/api/access/request", { method: "POST", body: { message } }),
+
+  // Admin only
+  adminRequests: (status = "PENDING") => request(`/api/admin/requests?status=${status}`),
+  approve: (id, note) => request(`/api/admin/requests/${id}/approve`, { method: "POST", body: { note } }),
+  reject: (id, note) => request(`/api/admin/requests/${id}/reject`, { method: "POST", body: { note } }),
+  experts: () => request("/api/admin/experts"),
+  revoke: (userId) => request(`/api/admin/users/${userId}/revoke`, { method: "POST" }),
   logout: () => request("/api/auth/logout", { method: "POST" }).catch(() => {}),
 
   async getProgress() {

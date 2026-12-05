@@ -6,7 +6,7 @@
   "accent": "#9cdcfe",
   "icon": "🔷",
   "language": "typescript",
-  "sortOrder": 5,
+  "sortOrder": 6,
   "pages": [
     {
       "title": "Hello, TypeScript!",
@@ -21,7 +21,18 @@
       "code": "const message: string = \"Hello, World!\";\nconsole.log(message);\nconsole.log(\"Welcome to TypeScript 🔷\");",
       "output": "$ tsc hello.ts && node hello.js\nHello, World!\nWelcome to TypeScript 🔷",
       "outputType": "terminal",
-      "language": "typescript"
+      "language": "typescript",
+      "level": "basic",
+      "refs": [
+        {
+          "title": "TypeScript for the New Programmer",
+          "url": "https://www.typescriptlang.org/docs/handbook/typescript-from-scratch.html"
+        },
+        {
+          "title": "Handbook: The Basics",
+          "url": "https://www.typescriptlang.org/docs/handbook/2/basic-types.html"
+        }
+      ]
     },
     {
       "title": "Basic Types",
@@ -35,7 +46,14 @@
       "code": "let name: string = \"Ajay\";\nlet age: number = 21;\nlet isStudent: boolean = true;\nlet city = \"Mumbai\";            // inferred as string, no annotation needed\n\nlet anything: any = 5;          // any switches type checking off\nanything = \"now a string\";\n\nlet input: unknown = \"hello\";   // unknown is the safe version of any\nif (typeof input === \"string\") {\n  console.log(input.toUpperCase());   // OK only after checking the type\n}\n\nconsole.log(name, age, isStudent, city);\nconsole.log(typeof age, typeof anything);",
       "output": "HELLO\nAjay 21 true Mumbai\nnumber string",
       "outputType": "terminal",
-      "language": "typescript"
+      "language": "typescript",
+      "level": "basic",
+      "refs": [
+        {
+          "title": "Handbook: Everyday Types",
+          "url": "https://www.typescriptlang.org/docs/handbook/2/everyday-types.html"
+        }
+      ]
     },
     {
       "title": "Errors Before Running",
@@ -50,7 +68,18 @@
       "code": "let age: number = 21;\nage = \"twenty-one\";\n\nfunction double(n: number) {\n  return n * 2;\n}\ndouble(\"4\");\n\nconst user = { name: \"Neha\" };\nconsole.log(user.nmae);",
       "output": "$ tsc main.ts\nmain.ts(2,1): error TS2322: Type 'string' is not assignable to type 'number'.\nmain.ts(7,8): error TS2345: Argument of type 'string' is not assignable to parameter of type 'number'.\nmain.ts(10,18): error TS2339: Property 'nmae' does not exist on type '{ name: string; }'.",
       "outputType": "terminal",
-      "language": "typescript"
+      "language": "typescript",
+      "level": "basic",
+      "refs": [
+        {
+          "title": "Handbook: The Basics",
+          "url": "https://www.typescriptlang.org/docs/handbook/2/basic-types.html"
+        },
+        {
+          "title": "TypeScript in 5 Minutes",
+          "url": "https://www.typescriptlang.org/docs/handbook/typescript-in-5-minutes.html"
+        }
+      ]
     },
     {
       "title": "Arrays & Tuples",
@@ -65,7 +94,18 @@
       "code": "const langs: string[] = [\"Java\", \"SQL\"];\nlangs.push(\"TypeScript\");\nconst scores: Array<number> = [88, 92, 79];\n\nconst student: [string, number] = [\"Ravi\", 88];   // tuple\nconst [who, marks] = student;                      // destructuring\n\nconsole.log(langs);\nconsole.log(Math.max(...scores));\nconsole.log(`${who} scored ${marks}`);\n\nconst lengths = langs.map(l => l.length);   // inferred as number[]\nconsole.log(lengths);",
       "output": "[ 'Java', 'SQL', 'TypeScript' ]\n92\nRavi scored 88\n[ 4, 3, 10 ]",
       "outputType": "terminal",
-      "language": "typescript"
+      "language": "typescript",
+      "level": "basic",
+      "refs": [
+        {
+          "title": "Handbook: Everyday Types",
+          "url": "https://www.typescriptlang.org/docs/handbook/2/everyday-types.html"
+        },
+        {
+          "title": "Handbook: Object Types (tuples)",
+          "url": "https://www.typescriptlang.org/docs/handbook/2/objects.html"
+        }
+      ]
     },
     {
       "title": "Objects & Interfaces",
@@ -79,7 +119,18 @@
       "code": "interface User {\n  readonly id: number;\n  name: string;\n  email?: string;           // optional\n}\n\nconst ajay: User = { id: 1, name: \"Ajay\" };\nconst neha: User = { id: 2, name: \"Neha\", email: \"neha@mail.com\" };\n\nfunction describe(user: User): string {\n  return `#${user.id} ${user.name} <${user.email ?? \"no email\"}>`;\n}\n\nconsole.log(describe(ajay));\nconsole.log(describe(neha));\n// ajay.id = 5;   ✗ error: Cannot assign to 'id' because it is a read-only property\n\ninterface Admin extends User {\n  permissions: string[];\n}\nconst boss: Admin = { id: 3, name: \"Sara\", permissions: [\"delete\"] };\nconsole.log(boss.name, boss.permissions);",
       "output": "#1 Ajay <no email>\n#2 Neha <neha@mail.com>\nSara [ 'delete' ]",
       "outputType": "terminal",
-      "language": "typescript"
+      "language": "typescript",
+      "level": "basic",
+      "refs": [
+        {
+          "title": "Handbook: Object Types",
+          "url": "https://www.typescriptlang.org/docs/handbook/2/objects.html"
+        },
+        {
+          "title": "Handbook: Everyday Types",
+          "url": "https://www.typescriptlang.org/docs/handbook/2/everyday-types.html"
+        }
+      ]
     },
     {
       "title": "Functions",
@@ -93,7 +144,14 @@
       "code": "function add(a: number, b: number): number {\n  return a + b;\n}\n\nfunction greet(name: string, greeting = \"Hello\", title?: string): string {\n  return `${greeting}, ${title ? title + \" \" : \"\"}${name}!`;\n}\n\nconst square = (n: number): number => n * n;\n\nfunction sum(...nums: number[]): number {\n  return nums.reduce((total, n) => total + n, 0);\n}\n\ntype MathOp = (x: number, y: number) => number;   // a function type\nconst multiply: MathOp = (x, y) => x * y;          // x, y inferred\n\nconsole.log(add(2, 3));\nconsole.log(greet(\"Ajay\"));\nconsole.log(greet(\"Neha\", \"Hi\", \"Dr.\"));\nconsole.log(square(7), sum(1, 2, 3, 4), multiply(6, 7));",
       "output": "5\nHello, Ajay!\nHi, Dr. Neha!\n49 10 42",
       "outputType": "terminal",
-      "language": "typescript"
+      "language": "typescript",
+      "level": "basic",
+      "refs": [
+        {
+          "title": "Handbook: More on Functions",
+          "url": "https://www.typescriptlang.org/docs/handbook/2/functions.html"
+        }
+      ]
     },
     {
       "title": "Union Types & Narrowing",
@@ -108,7 +166,18 @@
       "code": "function format(value: string | number): string {\n  if (typeof value === \"string\") {\n    return value.toUpperCase();        // here value is a string\n  }\n  return value.toFixed(2);             // here value is a number\n}\n\nfunction total(input: number | number[]): number {\n  return Array.isArray(input) ? input.reduce((a, b) => a + b, 0) : input;\n}\n\ninterface Fish { swim(): string }\ninterface Bird { fly(): string }\n\nfunction move(pet: Fish | Bird): string {\n  return \"swim\" in pet ? pet.swim() : pet.fly();\n}\n\nconsole.log(format(\"hello\"), format(3.14159));\nconsole.log(total(5), total([1, 2, 3]));\nconsole.log(move({ fly: () => \"Flying 🐦\" }));",
       "output": "HELLO 3.14\n5 6\nFlying 🐦",
       "outputType": "terminal",
-      "language": "typescript"
+      "language": "typescript",
+      "level": "basic",
+      "refs": [
+        {
+          "title": "Handbook: Everyday Types",
+          "url": "https://www.typescriptlang.org/docs/handbook/2/everyday-types.html"
+        },
+        {
+          "title": "Handbook: Narrowing",
+          "url": "https://www.typescriptlang.org/docs/handbook/2/narrowing.html"
+        }
+      ]
     },
     {
       "title": "Literal Types & Type Aliases",
@@ -122,7 +191,14 @@
       "code": "type Theme = \"light\" | \"dark\";\ntype Size = \"S\" | \"M\" | \"L\";\ntype Point = { x: number; y: number };\ntype ID = string | number;\n\nfunction setTheme(theme: Theme) {\n  console.log(`Theme set to ${theme}`);\n}\n\nsetTheme(\"dark\");\n// setTheme(\"blue\");   ✗ error: '\"blue\"' is not assignable to parameter of type 'Theme'\n\nconst sizes: Size[] = [\"S\", \"L\"];\nconst origin: Point = { x: 0, y: 0 };\nconst ids: ID[] = [101, \"A-7\"];\n\nconsole.log(sizes, origin, ids);",
       "output": "Theme set to dark\n[ 'S', 'L' ] { x: 0, y: 0 } [ 101, 'A-7' ]",
       "outputType": "terminal",
-      "language": "typescript"
+      "language": "typescript",
+      "level": "basic",
+      "refs": [
+        {
+          "title": "Handbook: Everyday Types",
+          "url": "https://www.typescriptlang.org/docs/handbook/2/everyday-types.html"
+        }
+      ]
     },
     {
       "title": "Enums",
@@ -136,7 +212,14 @@
       "code": "enum Direction {\n  Up,\n  Down,\n  Left,\n  Right,\n}\n\nenum Status {\n  Active = \"ACTIVE\",\n  Blocked = \"BLOCKED\",\n}\n\nconsole.log(Direction.Up, Direction.Right);\nconsole.log(Direction[2]);              // reverse lookup: number → name\nconsole.log(Status.Active);\n\nfunction canLogin(status: Status): boolean {\n  return status === Status.Active;\n}\nconsole.log(canLogin(Status.Blocked));",
       "output": "0 3\nLeft\nACTIVE\nfalse",
       "outputType": "terminal",
-      "language": "typescript"
+      "language": "typescript",
+      "level": "basic",
+      "refs": [
+        {
+          "title": "Handbook: Enums",
+          "url": "https://www.typescriptlang.org/docs/handbook/enums.html"
+        }
+      ]
     },
     {
       "title": "Classes",
@@ -151,7 +234,14 @@
       "code": "interface Shape {\n  area(): number;\n}\n\nclass Circle implements Shape {\n  constructor(private readonly radius: number) {}   // parameter property\n\n  area(): number {\n    return Math.round(Math.PI * this.radius ** 2);\n  }\n}\n\nclass Account {\n  private balance = 0;\n  static bankName = \"LearnBank\";\n\n  constructor(public owner: string) {}\n\n  deposit(amount: number): this {\n    this.balance += amount;\n    return this;\n  }\n\n  get summary(): string {\n    return `${this.owner}: ₹${this.balance} at ${Account.bankName}`;\n  }\n}\n\nconst acc = new Account(\"Ajay\").deposit(500).deposit(250);\nconsole.log(acc.summary);\nconsole.log(new Circle(3).area());\n// acc.balance = 1000000;   ✗ error: Property 'balance' is private and only accessible within class 'Account'",
       "output": "Ajay: ₹750 at LearnBank\n28",
       "outputType": "terminal",
-      "language": "typescript"
+      "language": "typescript",
+      "level": "basic",
+      "refs": [
+        {
+          "title": "Handbook: Classes",
+          "url": "https://www.typescriptlang.org/docs/handbook/2/classes.html"
+        }
+      ]
     },
     {
       "title": "Generics",
@@ -166,7 +256,14 @@
       "code": "function first<T>(items: T[]): T | undefined {\n  return items[0];\n}\n\nfunction pair<K, V>(key: K, value: V): [K, V] {\n  return [key, value];\n}\n\nclass Box<T> {\n  constructor(private value: T) {}\n  map<R>(fn: (v: T) => R): Box<R> {\n    return new Box(fn(this.value));\n  }\n  get(): T {\n    return this.value;\n  }\n}\n\nfunction longest<T extends { length: number }>(a: T, b: T): T {\n  return a.length >= b.length ? a : b;          // T must have .length\n}\n\nconst lang = first([\"TypeScript\", \"Go\"]);       // type: string | undefined\nconsole.log(lang?.toUpperCase());\nconsole.log(pair(\"age\", 21));\nconsole.log(new Box(5).map(n => n * 10).map(n => `#${n}`).get());\nconsole.log(longest(\"hi\", \"hello\"), longest([1, 2, 3], [4]));",
       "output": "TYPESCRIPT\n[ 'age', 21 ]\n#50\nhello [ 1, 2, 3 ]",
       "outputType": "terminal",
-      "language": "typescript"
+      "language": "typescript",
+      "level": "basic",
+      "refs": [
+        {
+          "title": "Handbook: Generics",
+          "url": "https://www.typescriptlang.org/docs/handbook/2/generics.html"
+        }
+      ]
     },
     {
       "title": "Utility Types",
@@ -180,7 +277,14 @@
       "code": "interface User {\n  id: number;\n  name: string;\n  email: string;\n  password: string;\n}\n\ntype PublicUser = Omit<User, \"password\">;            // everything except password\ntype LoginForm = Pick<User, \"email\" | \"password\">;   // only these two\ntype UserUpdate = Partial<Omit<User, \"id\">>;         // all optional, no id\ntype Roles = Record<\"admin\" | \"student\", string[]>;  // fixed keys → value type\n\nconst profile: PublicUser = { id: 1, name: \"Ajay\", email: \"ajay@mail.com\" };\nconst login: LoginForm = { email: \"neha@mail.com\", password: \"s3cret\" };\nconst patch: UserUpdate = { name: \"Ajay K\" };\nconst roles: Roles = { admin: [\"Sara\"], student: [\"Ajay\", \"Neha\"] };\n\nfunction update(user: User, changes: UserUpdate): User {\n  return { ...user, ...changes };\n}\n\nconst full: User = { ...profile, password: \"x\" };\nconsole.log(update(full, patch).name);\nconsole.log(Object.keys(profile), Object.keys(login));\nconsole.log(roles.student.length, \"students\");",
       "output": "Ajay K\n[ 'id', 'name', 'email' ] [ 'email', 'password' ]\n2 students",
       "outputType": "terminal",
-      "language": "typescript"
+      "language": "typescript",
+      "level": "advanced",
+      "refs": [
+        {
+          "title": "Reference: Utility Types",
+          "url": "https://www.typescriptlang.org/docs/handbook/utility-types.html"
+        }
+      ]
     },
     {
       "title": "Discriminated Unions & never",
@@ -195,7 +299,14 @@
       "code": "type Circle = { kind: \"circle\"; radius: number };\ntype Square = { kind: \"square\"; side: number };\ntype Rect = { kind: \"rect\"; w: number; h: number };\ntype Shape = Circle | Square | Rect;\n\nfunction area(s: Shape): number {\n  switch (s.kind) {\n    case \"circle\":\n      return Math.round(Math.PI * s.radius ** 2);   // s is Circle here\n    case \"square\":\n      return s.side ** 2;                           // s is Square here\n    case \"rect\":\n      return s.w * s.h;\n    default:\n      const check: never = s;   // add a new shape and forget a case → error here\n      return check;\n  }\n}\n\nconst shapes: Shape[] = [\n  { kind: \"circle\", radius: 2 },\n  { kind: \"square\", side: 3 },\n  { kind: \"rect\", w: 2, h: 5 },\n];\nfor (const s of shapes) console.log(s.kind.padEnd(6), area(s));",
       "output": "circle 13\nsquare 9\nrect   10",
       "outputType": "terminal",
-      "language": "typescript"
+      "language": "typescript",
+      "level": "advanced",
+      "refs": [
+        {
+          "title": "Handbook: Narrowing",
+          "url": "https://www.typescriptlang.org/docs/handbook/2/narrowing.html"
+        }
+      ]
     },
     {
       "title": "strictNullChecks",
@@ -209,7 +320,22 @@
       "code": "// tsconfig: \"strict\": true  (turns on strictNullChecks)\n\nfunction findUser(id: number): string | null {\n  const users: Record<number, string> = { 1: \"Ajay\", 2: \"Neha\" };\n  return users[id] ?? null;\n}\n\nconst user = findUser(3);\n// console.log(user.length);   ✗ error: 'user' is possibly 'null'\n\nif (user !== null) {\n  console.log(user.length);      // safe: narrowed to string\n} else {\n  console.log(\"No user with id 3\");\n}\n\nconst found = findUser(1);\nconsole.log(found!.toUpperCase());   // ! = \"trust me, it's not null\"\n\nlet nickname: string | undefined;\nconsole.log(nickname === undefined ? \"no nickname yet\" : nickname);",
       "output": "No user with id 3\nAJAY\nno nickname yet",
       "outputType": "terminal",
-      "language": "typescript"
+      "language": "typescript",
+      "level": "advanced",
+      "refs": [
+        {
+          "title": "Handbook: Everyday Types",
+          "url": "https://www.typescriptlang.org/docs/handbook/2/everyday-types.html"
+        },
+        {
+          "title": "tsconfig: strictNullChecks",
+          "url": "https://www.typescriptlang.org/tsconfig#strictNullChecks"
+        },
+        {
+          "title": "TypeScript 2.0 release notes",
+          "url": "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-0.html"
+        }
+      ]
     },
     {
       "title": "keyof & Mapped Types",
@@ -224,22 +350,18 @@
       "code": "interface User {\n  name: string;\n  age: number;\n}\n\ntype UserKey = keyof User;                     // \"name\" | \"age\"\n\nfunction getProp<T, K extends keyof T>(obj: T, key: K): T[K] {\n  return obj[key];\n}\n\ntype MyPartial<T> = { [K in keyof T]?: T[K] };          // every key optional\ntype Getters<T> = { [K in keyof T]: () => T[K] };       // every key a function\n\nconst draft: MyPartial<User> = { name: \"Ravi\" };         // age can be left out\nconst getters: Getters<User> = { name: () => \"Sara\", age: () => 24 };\nconst frozen: Readonly<User> = { name: \"Neha\", age: 22 };  // built in\nconst key: UserKey = \"age\";\n\nconst ajay: User = { name: \"Ajay\", age: 21 };\nconsole.log(getProp(ajay, \"name\"), getProp(ajay, key));\nconsole.log(draft, getters.name(), getters.age(), frozen.age);",
       "output": "Ajay 21\n{ name: 'Ravi' } Sara 24 22",
       "outputType": "terminal",
-      "language": "typescript"
-    },
-    {
-      "title": "Conditional Types & infer",
-      "version": "TypeScript 2.8 (2018)",
-      "concept": "A conditional type picks a type with a test: T extends X ? A : B. Inside it, infer captures part of a type, like the element of an array or a function's return type.",
-      "flow": [
-        "T extends string?",
-        "yes → A",
-        "no → B",
-        "infer R grabs a part"
-      ],
-      "code": "type IsString<T> = T extends string ? \"yes\" : \"no\";\ntype ElementOf<T> = T extends (infer E)[] ? E : never;\ntype Unwrap<T> = T extends Promise<infer V> ? V : T;\n\nconst a: IsString<\"hi\"> = \"yes\";\nconst b: IsString<42> = \"no\";\nconst c: ElementOf<number[]> = 7;            // number\nconst d: Unwrap<Promise<string>> = \"done\";   // string\n\nfunction makeUser() {\n  return { name: \"Ajay\", level: 3 };\n}\ntype UserData = ReturnType<typeof makeUser>; // built-in, uses infer\n\nconst saved: UserData = { name: \"Neha\", level: 5 };\ntype NonNull = NonNullable<string | null | undefined>;   // string\nconst nn: NonNull = \"never null\";\n\nconsole.log(a, b, c, d);\nconsole.log(saved, nn);",
-      "output": "yes no 7 done\n{ name: 'Neha', level: 5 } never null",
-      "outputType": "terminal",
-      "language": "typescript"
+      "language": "typescript",
+      "level": "advanced",
+      "refs": [
+        {
+          "title": "Handbook: Keyof Type Operator",
+          "url": "https://www.typescriptlang.org/docs/handbook/2/keyof-types.html"
+        },
+        {
+          "title": "Handbook: Mapped Types",
+          "url": "https://www.typescriptlang.org/docs/handbook/2/mapped-types.html"
+        }
+      ]
     },
     {
       "title": "Optional Chaining & ??",
@@ -253,7 +375,14 @@
       "code": "interface Address { city?: string }\ninterface User {\n  name: string;\n  address?: Address;\n  score?: number;\n  greet?: () => string;\n}\n\nconst ajay: User = { name: \"Ajay\", address: { city: \"Pune\" }, score: 0 };\nconst neha: User = { name: \"Neha\", greet: () => \"Hi, I'm Neha\" };\n\nconsole.log(ajay.address?.city);\nconsole.log(neha.address?.city);\nconsole.log(neha.address?.city ?? \"Unknown city\");\n\nconsole.log(ajay.score || 100);   // || replaces 0 too (bug!)\nconsole.log(ajay.score ?? 100);   // ?? keeps 0\n\nconsole.log(neha.greet?.());      // call only if it exists\nconsole.log(ajay.greet?.());",
       "output": "Pune\nundefined\nUnknown city\n100\n0\nHi, I'm Neha\nundefined",
       "outputType": "terminal",
-      "language": "typescript"
+      "language": "typescript",
+      "level": "advanced",
+      "refs": [
+        {
+          "title": "TypeScript 3.7 release notes",
+          "url": "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-7.html"
+        }
+      ]
     },
     {
       "title": "Variadic & Labeled Tuples",
@@ -267,7 +396,18 @@
       "code": "type Person = [name: string, age: number];          // labeled tuple\ntype WithCity = [...Person, city: string];          // spread another tuple\n\nfunction concat<A extends unknown[], B extends unknown[]>(a: [...A], b: [...B]): [...A, ...B] {\n  return [...a, ...b];\n}\n\nfunction tail<T extends unknown[]>(arr: readonly [unknown, ...T]): T {\n  const [, ...rest] = arr;\n  return rest as T;\n}\n\nconst ajay: Person = [\"Ajay\", 21];\nconst full: WithCity = [...ajay, \"Pune\"];\nconst mixed = concat([1, \"two\"], [true]);           // type: [number, string, boolean]\nconst rest = tail([\"skip\", 10, \"keep\"] as const);   // type: [10, \"keep\"]\n\nconsole.log(full);\nconsole.log(mixed, mixed.length);\nconsole.log(rest);",
       "output": "[ 'Ajay', 21, 'Pune' ]\n[ 1, 'two', true ] 3\n[ 10, 'keep' ]",
       "outputType": "terminal",
-      "language": "typescript"
+      "language": "typescript",
+      "level": "advanced",
+      "refs": [
+        {
+          "title": "Handbook: Object Types (tuples)",
+          "url": "https://www.typescriptlang.org/docs/handbook/2/objects.html"
+        },
+        {
+          "title": "TypeScript 4.0 release notes",
+          "url": "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-0.html"
+        }
+      ]
     },
     {
       "title": "Template Literal Types",
@@ -281,7 +421,18 @@
       "code": "type Size = \"sm\" | \"lg\";\ntype Color = \"red\" | \"blue\";\ntype ButtonClass = `btn-${Size}-${Color}`;    // 4 combinations\ntype EventName<T extends string> = `on${Capitalize<T>}`;\ntype Shout = Uppercase<\"hello\">;               // \"HELLO\"\n\nconst cls: ButtonClass = \"btn-lg-blue\";\n// const bad: ButtonClass = \"btn-md-red\";   ✗ error: not one of the 4 combinations\nconst handler: EventName<\"click\"> = \"onClick\";\nconst loud: Shout = \"HELLO\";\n\ntype Getters<T> = { [K in keyof T & string as `get${Capitalize<K>}`]: () => T[K] };\ntype User = { name: string; age: number };\n\nconst user: Getters<User> = {\n  getName: () => \"Neha\",\n  getAge: () => 22,\n};\n\nconsole.log(cls, handler, loud);\nconsole.log(user.getName(), user.getAge());",
       "output": "btn-lg-blue onClick HELLO\nNeha 22",
       "outputType": "terminal",
-      "language": "typescript"
+      "language": "typescript",
+      "level": "advanced",
+      "refs": [
+        {
+          "title": "Handbook: Template Literal Types",
+          "url": "https://www.typescriptlang.org/docs/handbook/2/template-literal-types.html"
+        },
+        {
+          "title": "TypeScript 4.1 release notes",
+          "url": "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-1.html"
+        }
+      ]
     },
     {
       "title": "The satisfies Operator",
@@ -296,7 +447,14 @@
       "code": "type Colors = Record<string, string | [number, number, number]>;\n\nconst withAnnotation: Colors = {\n  red: [255, 0, 0],\n  green: \"#00ff00\",\n};\n// withAnnotation.green.toUpperCase();   ✗ error: might be a tuple, type was widened\n\nconst palette = {\n  red: [255, 0, 0],\n  green: \"#00ff00\",\n} satisfies Colors;                        // still checked against Colors\n\nconsole.log(palette.green.toUpperCase());  // TS knows green is a string\nconsole.log(palette.red.map(v => v / 255)); // ...and red is a number tuple\n\n// const bad = { blue: true } satisfies Colors;   ✗ error: boolean is not allowed\n\ntype Route = { path: string; auth?: boolean };\nconst routes = {\n  home: { path: \"/\" },\n  admin: { path: \"/admin\", auth: true },\n} satisfies Record<string, Route>;\nconsole.log(Object.keys(routes), routes.admin.auth);",
       "output": "#00FF00\n[ 1, 0, 0 ]\n[ 'home', 'admin' ] true",
       "outputType": "terminal",
-      "language": "typescript"
+      "language": "typescript",
+      "level": "advanced",
+      "refs": [
+        {
+          "title": "TypeScript 4.9 release notes",
+          "url": "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-9.html"
+        }
+      ]
     },
     {
       "title": "Decorators",
@@ -311,66 +469,14 @@
       "code": "function log<This, Args extends unknown[], R>(\n  method: (this: This, ...args: Args) => R,\n  context: ClassMethodDecoratorContext<This, (this: This, ...args: Args) => R>,\n) {\n  const name = String(context.name);\n  return function (this: This, ...args: Args): R {\n    console.log(`→ ${name}(${args.join(\", \")})`);\n    const result = method.call(this, ...args);\n    console.log(`← ${name} returned ${result}`);\n    return result;\n  };\n}\n\nclass Calculator {\n  @log\n  add(a: number, b: number): number {\n    return a + b;\n  }\n\n  @log\n  square(n: number): number {\n    return n * n;\n  }\n}\n\nconst calc = new Calculator();\ncalc.add(2, 3);\ncalc.square(4);",
       "output": "→ add(2, 3)\n← add returned 5\n→ square(4)\n← square returned 16",
       "outputType": "terminal",
-      "language": "typescript"
-    },
-    {
-      "title": "const Type Parameters",
-      "version": "TypeScript 5.0 (2023)",
-      "concept": "Add const before a type parameter and TypeScript infers the most exact type, such as a readonly tuple of literal values, without the caller writing 'as const'.",
-      "flow": [
-        "['a', 'b']",
-        "<const T>",
-        "readonly ['a', 'b']",
-        "not just string[]"
-      ],
-      "code": "function routesLoose<T extends readonly string[]>(paths: T): T {\n  return paths;\n}\n\nfunction routes<const T extends readonly string[]>(paths: T): T {\n  return paths;\n}\n\nconst loose = routesLoose([\"/home\", \"/about\"]);   // type: string[]\nconst exact = routes([\"/home\", \"/about\"]);        // type: readonly [\"/home\", \"/about\"]\n\ntype Path = (typeof exact)[number];              // \"/home\" | \"/about\"\n\nfunction go(path: Path) {\n  console.log(\"Navigating to\", path);\n}\n\ngo(\"/about\");\n// go(\"/contact\");   ✗ error: '\"/contact\"' is not assignable to parameter of type '\"/about\" | \"/home\"'\nconsole.log(loose.length, exact.length);",
-      "output": "Navigating to /about\n2 2",
-      "outputType": "terminal",
-      "language": "typescript"
-    },
-    {
-      "title": "using: Automatic Cleanup",
-      "version": "TypeScript 5.2 (2023)",
-      "concept": "Declare a resource with using and its [Symbol.dispose]() method runs automatically when the block ends, even if an error is thrown. No more forgotten close() calls.",
-      "flow": [
-        "using file = open()",
-        "work with file",
-        "block ends",
-        "dispose() runs automatically"
-      ],
-      "code": "// tsconfig: \"lib\": [\"esnext\"]  (adds Disposable and Symbol.dispose)\nclass TempFile implements Disposable {\n  constructor(public name: string) {\n    console.log(`📄 open ${name}`);\n  }\n  write(text: string) {\n    console.log(`✏️  ${this.name}: ${text}`);\n  }\n  [Symbol.dispose]() {\n    console.log(`🗑️  closed ${this.name}`);\n  }\n}\n\nfunction save() {\n  using a = new TempFile(\"a.txt\");\n  using b = new TempFile(\"b.txt\");\n  a.write(\"hello\");\n  b.write(\"world\");\n  console.log(\"save() finished\");\n}   // b is disposed first, then a (reverse order)\n\nsave();\n\ntry {\n  using c = new TempFile(\"c.txt\");\n  throw new Error(\"disk full\");\n} catch (e) {\n  console.log(\"caught:\", (e as Error).message);   // c was still closed\n}",
-      "output": "📄 open a.txt\n📄 open b.txt\n✏️  a.txt: hello\n✏️  b.txt: world\nsave() finished\n🗑️  closed b.txt\n🗑️  closed a.txt\n📄 open c.txt\n🗑️  closed c.txt\ncaught: disk full",
-      "outputType": "terminal",
-      "language": "typescript"
-    },
-    {
-      "title": "NoInfer",
-      "version": "TypeScript 5.4 (2024)",
-      "concept": "NoInfer<T> tells TypeScript: don't use this argument to guess T. The type is then decided by the other arguments, and this one only gets checked against it.",
-      "flow": [
-        "colors: T[]",
-        "fallback: NoInfer<T>",
-        "T from colors only",
-        "fallback checked"
-      ],
-      "code": "function pickLoose<T extends string>(options: T[], fallback: T): T {\n  return options[0] ?? fallback;\n}\n\nfunction pick<T extends string>(options: T[], fallback: NoInfer<T>): T {\n  return options[0] ?? fallback;\n}\n\n// Without NoInfer, \"purple\" quietly widens T to \"red\" | \"blue\" | \"purple\"\nconsole.log(pickLoose([\"red\", \"blue\"], \"purple\"));\n\nconsole.log(pick([\"red\", \"blue\"], \"blue\"));\n// pick([\"red\", \"blue\"], \"purple\");\n//   ✗ error: '\"purple\"' is not assignable to parameter of type '\"blue\" | \"red\"'\n\nconst chosen = pick([\"green\", \"blue\"], \"green\");   // type: \"green\" | \"blue\"\nconsole.log(chosen);",
-      "output": "red\nred\ngreen",
-      "outputType": "terminal",
-      "language": "typescript"
-    },
-    {
-      "title": "Inferred Type Predicates",
-      "version": "TypeScript 5.5 (2024)",
-      "concept": "When a function returns a type check, TypeScript now works out that it is a type guard by itself. filter(x => x !== undefined) finally gives you a clean array type.",
-      "flow": [
-        "(string | undefined)[]",
-        ".filter(x => x !== undefined)",
-        "string[] ✓"
-      ],
-      "code": "const names = [\"Ajay\", undefined, \"Neha\", undefined, \"Ravi\"];\n\nconst real = names.filter(n => n !== undefined);   // 5.5+: type is string[]\nconsole.log(real.map(n => n.toUpperCase()));         // no \"possibly undefined\" error\n\nfunction isNumber(x: unknown) {                       // inferred: x is number\n  return typeof x === \"number\";\n}\n\nconst mixed: unknown[] = [1, \"two\", 3, null, 4.5];\nconst nums = mixed.filter(isNumber);                  // number[]\nconsole.log(nums.reduce((a, b) => a + b, 0));\n\ninterface Pet { name: string; vaccinated?: boolean }\nconst pets: Pet[] = [{ name: \"Tom\", vaccinated: true }, { name: \"Max\" }];\nconsole.log(pets.filter(p => p.vaccinated).map(p => p.name));",
-      "output": "[ 'AJAY', 'NEHA', 'RAVI' ]\n8.5\n[ 'Tom' ]",
-      "outputType": "terminal",
-      "language": "typescript"
+      "language": "typescript",
+      "level": "advanced",
+      "refs": [
+        {
+          "title": "TypeScript 5.0 release notes",
+          "url": "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-0.html"
+        }
+      ]
     },
     {
       "title": "Run .ts Directly in Node",
@@ -385,7 +491,135 @@
       "code": "// tsconfig: \"erasableSyntaxOnly\": true, \"noEmit\": true\n// (tsc only checks types, Node runs the file itself)\n\ntype Level = \"beginner\" | \"pro\";            // ✓ erased: types disappear\n\ninterface Learner {\n  name: string;\n  level: Level;\n}\n\nconst learners: Learner[] = [\n  { name: \"Ajay\", level: \"pro\" },\n  { name: \"Neha\", level: \"beginner\" },\n];\n\nfunction badge(l: Learner): string {\n  return l.level === \"pro\" ? \"🏆\" : \"🌱\";\n}\n\nfor (const l of learners) console.log(badge(l), l.name);\n\n// enum Level { Beginner, Pro }\n//   ✗ error TS1294: This syntax is not allowed when 'erasableSyntaxOnly' is enabled.\n//   use a union of string literals instead (like above)",
       "output": "$ node main.ts\n🏆 Ajay\n🌱 Neha",
       "outputType": "terminal",
-      "language": "typescript"
+      "language": "typescript",
+      "level": "advanced",
+      "refs": [
+        {
+          "title": "TypeScript 5.8 release notes",
+          "url": "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-8.html"
+        }
+      ]
+    },
+    {
+      "title": "Conditional Types & infer",
+      "version": "TypeScript 2.8 (2018)",
+      "concept": "A conditional type picks a type with a test: T extends X ? A : B. Inside it, infer captures part of a type, like the element of an array or a function's return type.",
+      "flow": [
+        "T extends string?",
+        "yes → A",
+        "no → B",
+        "infer R grabs a part"
+      ],
+      "code": "type IsString<T> = T extends string ? \"yes\" : \"no\";\ntype ElementOf<T> = T extends (infer E)[] ? E : never;\ntype Unwrap<T> = T extends Promise<infer V> ? V : T;\n\nconst a: IsString<\"hi\"> = \"yes\";\nconst b: IsString<42> = \"no\";\nconst c: ElementOf<number[]> = 7;            // number\nconst d: Unwrap<Promise<string>> = \"done\";   // string\n\nfunction makeUser() {\n  return { name: \"Ajay\", level: 3 };\n}\ntype UserData = ReturnType<typeof makeUser>; // built-in, uses infer\n\nconst saved: UserData = { name: \"Neha\", level: 5 };\ntype NonNull = NonNullable<string | null | undefined>;   // string\nconst nn: NonNull = \"never null\";\n\nconsole.log(a, b, c, d);\nconsole.log(saved, nn);",
+      "output": "yes no 7 done\n{ name: 'Neha', level: 5 } never null",
+      "outputType": "terminal",
+      "language": "typescript",
+      "level": "expert",
+      "refs": [
+        {
+          "title": "Handbook: Conditional Types",
+          "url": "https://www.typescriptlang.org/docs/handbook/2/conditional-types.html"
+        },
+        {
+          "title": "TypeScript 2.8 release notes",
+          "url": "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-8.html"
+        }
+      ]
+    },
+    {
+      "title": "const Type Parameters",
+      "version": "TypeScript 5.0 (2023)",
+      "concept": "Add const before a type parameter and TypeScript infers the most exact type, such as a readonly tuple of literal values, without the caller writing 'as const'.",
+      "flow": [
+        "['a', 'b']",
+        "<const T>",
+        "readonly ['a', 'b']",
+        "not just string[]"
+      ],
+      "code": "function routesLoose<T extends readonly string[]>(paths: T): T {\n  return paths;\n}\n\nfunction routes<const T extends readonly string[]>(paths: T): T {\n  return paths;\n}\n\nconst loose = routesLoose([\"/home\", \"/about\"]);   // type: string[]\nconst exact = routes([\"/home\", \"/about\"]);        // type: readonly [\"/home\", \"/about\"]\n\ntype Path = (typeof exact)[number];              // \"/home\" | \"/about\"\n\nfunction go(path: Path) {\n  console.log(\"Navigating to\", path);\n}\n\ngo(\"/about\");\n// go(\"/contact\");   ✗ error: '\"/contact\"' is not assignable to parameter of type '\"/about\" | \"/home\"'\nconsole.log(loose.length, exact.length);",
+      "output": "Navigating to /about\n2 2",
+      "outputType": "terminal",
+      "language": "typescript",
+      "level": "expert",
+      "refs": [
+        {
+          "title": "Handbook: Generics",
+          "url": "https://www.typescriptlang.org/docs/handbook/2/generics.html"
+        },
+        {
+          "title": "TypeScript 5.0 release notes",
+          "url": "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-0.html"
+        }
+      ]
+    },
+    {
+      "title": "using: Automatic Cleanup",
+      "version": "TypeScript 5.2 (2023)",
+      "concept": "Declare a resource with using and its [Symbol.dispose]() method runs automatically when the block ends, even if an error is thrown. No more forgotten close() calls.",
+      "flow": [
+        "using file = open()",
+        "work with file",
+        "block ends",
+        "dispose() runs automatically"
+      ],
+      "code": "// tsconfig: \"lib\": [\"esnext\"]  (adds Disposable and Symbol.dispose)\nclass TempFile implements Disposable {\n  constructor(public name: string) {\n    console.log(`📄 open ${name}`);\n  }\n  write(text: string) {\n    console.log(`✏️  ${this.name}: ${text}`);\n  }\n  [Symbol.dispose]() {\n    console.log(`🗑️  closed ${this.name}`);\n  }\n}\n\nfunction save() {\n  using a = new TempFile(\"a.txt\");\n  using b = new TempFile(\"b.txt\");\n  a.write(\"hello\");\n  b.write(\"world\");\n  console.log(\"save() finished\");\n}   // b is disposed first, then a (reverse order)\n\nsave();\n\ntry {\n  using c = new TempFile(\"c.txt\");\n  throw new Error(\"disk full\");\n} catch (e) {\n  console.log(\"caught:\", (e as Error).message);   // c was still closed\n}",
+      "output": "📄 open a.txt\n📄 open b.txt\n✏️  a.txt: hello\n✏️  b.txt: world\nsave() finished\n🗑️  closed b.txt\n🗑️  closed a.txt\n📄 open c.txt\n🗑️  closed c.txt\ncaught: disk full",
+      "outputType": "terminal",
+      "language": "typescript",
+      "level": "expert",
+      "refs": [
+        {
+          "title": "TypeScript 5.2 release notes",
+          "url": "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-2.html"
+        }
+      ]
+    },
+    {
+      "title": "NoInfer",
+      "version": "TypeScript 5.4 (2024)",
+      "concept": "NoInfer<T> tells TypeScript: don't use this argument to guess T. The type is then decided by the other arguments, and this one only gets checked against it.",
+      "flow": [
+        "colors: T[]",
+        "fallback: NoInfer<T>",
+        "T from colors only",
+        "fallback checked"
+      ],
+      "code": "function pickLoose<T extends string>(options: T[], fallback: T): T {\n  return options[0] ?? fallback;\n}\n\nfunction pick<T extends string>(options: T[], fallback: NoInfer<T>): T {\n  return options[0] ?? fallback;\n}\n\n// Without NoInfer, \"purple\" quietly widens T to \"red\" | \"blue\" | \"purple\"\nconsole.log(pickLoose([\"red\", \"blue\"], \"purple\"));\n\nconsole.log(pick([\"red\", \"blue\"], \"blue\"));\n// pick([\"red\", \"blue\"], \"purple\");\n//   ✗ error: '\"purple\"' is not assignable to parameter of type '\"blue\" | \"red\"'\n\nconst chosen = pick([\"green\", \"blue\"], \"green\");   // type: \"green\" | \"blue\"\nconsole.log(chosen);",
+      "output": "red\nred\ngreen",
+      "outputType": "terminal",
+      "language": "typescript",
+      "level": "expert",
+      "refs": [
+        {
+          "title": "TypeScript 5.4 release notes",
+          "url": "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-4.html"
+        }
+      ]
+    },
+    {
+      "title": "Inferred Type Predicates",
+      "version": "TypeScript 5.5 (2024)",
+      "concept": "When a function returns a type check, TypeScript now works out that it is a type guard by itself. filter(x => x !== undefined) finally gives you a clean array type.",
+      "flow": [
+        "(string | undefined)[]",
+        ".filter(x => x !== undefined)",
+        "string[] ✓"
+      ],
+      "code": "const names = [\"Ajay\", undefined, \"Neha\", undefined, \"Ravi\"];\n\nconst real = names.filter(n => n !== undefined);   // 5.5+: type is string[]\nconsole.log(real.map(n => n.toUpperCase()));         // no \"possibly undefined\" error\n\nfunction isNumber(x: unknown) {                       // inferred: x is number\n  return typeof x === \"number\";\n}\n\nconst mixed: unknown[] = [1, \"two\", 3, null, 4.5];\nconst nums = mixed.filter(isNumber);                  // number[]\nconsole.log(nums.reduce((a, b) => a + b, 0));\n\ninterface Pet { name: string; vaccinated?: boolean }\nconst pets: Pet[] = [{ name: \"Tom\", vaccinated: true }, { name: \"Max\" }];\nconsole.log(pets.filter(p => p.vaccinated).map(p => p.name));",
+      "output": "[ 'AJAY', 'NEHA', 'RAVI' ]\n8.5\n[ 'Tom' ]",
+      "outputType": "terminal",
+      "language": "typescript",
+      "level": "expert",
+      "refs": [
+        {
+          "title": "Handbook: Narrowing",
+          "url": "https://www.typescriptlang.org/docs/handbook/2/narrowing.html"
+        },
+        {
+          "title": "TypeScript 5.5 release notes",
+          "url": "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-5.html"
+        }
+      ]
     },
     {
       "title": "TypeScript 6.0: Strict by Default",
@@ -400,7 +634,14 @@
       "code": "// No tsconfig, no flags: since 6.0 this is checked in strict mode.\n// New defaults: \"strict\": true, \"module\": \"esnext\",\n//               \"target\": \"es2025\", \"types\": [], \"rootDir\": \".\"\n\nfunction greet(name) {\n  return \"Hello, \" + name;\n}\n\nlet total: number;\nconsole.log(total);\n\nconst scores = { ajay: 90 };\nconsole.log(greet(\"Ajay\"), scores[\"neha\"].toFixed(1));",
       "output": "$ tsc main.ts\nmain.ts(5,16): error TS7006: Parameter 'name' implicitly has an 'any' type.\nmain.ts(10,13): error TS2454: Variable 'total' is used before being assigned.\nmain.ts(13,28): error TS7053: Element implicitly has an 'any' type because expression of type '\"neha\"' can't be used to index type '{ ajay: number; }'.\n  Property 'neha' does not exist on type '{ ajay: number; }'.",
       "outputType": "terminal",
-      "language": "typescript"
+      "language": "typescript",
+      "level": "expert",
+      "refs": [
+        {
+          "title": "TypeScript 6.0 release notes",
+          "url": "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-6-0.html"
+        }
+      ]
     },
     {
       "title": "TypeScript 7: The Native Compiler",
@@ -415,7 +656,18 @@
       "code": "// Your code doesn't change: TypeScript 7 is the same language,\n// compiled by a new native (Go) tsc. Full builds: ~8-12x faster.\n//   vscode codebase: 125.7s (TS 6) → 10.6s (TS 7)\n\ntype Book = { title: string; pages: number; done: boolean };\n\nconst shelf: Book[] = [\n  { title: \"Java\", pages: 30, done: true },\n  { title: \"Python\", pages: 28, done: true },\n  { title: \"TypeScript\", pages: 28, done: true },\n];\n\nconst finished = shelf.filter(b => b.done);\nconst totalPages = finished.reduce((sum, b) => sum + b.pages, 0);\n\nconsole.log(`${finished.length} notebooks, ${totalPages} pages`);\nconsole.log(\"You finished the TypeScript notebook! 🎓\");",
       "output": "$ tsc -v\nVersion 7.0.2\n$ tsc --checkers 8 main.ts && node main.js\n3 notebooks, 86 pages\nYou finished the TypeScript notebook! 🎓",
       "outputType": "terminal",
-      "language": "typescript"
+      "language": "typescript",
+      "level": "expert",
+      "refs": [
+        {
+          "title": "Announcing TypeScript 7.0",
+          "url": "https://devblogs.microsoft.com/typescript/announcing-typescript-7-0/"
+        },
+        {
+          "title": "TypeScript 6.0 release notes",
+          "url": "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-6-0.html"
+        }
+      ]
     }
   ]
 }

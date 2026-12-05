@@ -21,7 +21,18 @@
       "code": "print(\"Hello, World!\")\nprint(\"Welcome to Python 🐍\")",
       "output": "$ python hello.py\nHello, World!\nWelcome to Python 🐍",
       "outputType": "terminal",
-      "language": "python"
+      "language": "python",
+      "level": "basic",
+      "refs": [
+        {
+          "title": "Tutorial: Using the Python Interpreter",
+          "url": "https://docs.python.org/3/tutorial/interpreter.html"
+        },
+        {
+          "title": "Tutorial: An Informal Introduction",
+          "url": "https://docs.python.org/3/tutorial/introduction.html"
+        }
+      ]
     },
     {
       "title": "Variables & Types",
@@ -35,7 +46,18 @@
       "code": "name = \"Ajay\"\nage = 21\nheight = 5.9\nis_student = True\n\nprint(name, age, height, is_student)\nprint(type(name).__name__, type(age).__name__, type(height).__name__, type(is_student).__name__)\n\nage = \"twenty-one\"          # same name, new type — that's fine\nprint(type(age).__name__)",
       "output": "Ajay 21 5.9 True\nstr int float bool\nstr",
       "outputType": "terminal",
-      "language": "python"
+      "language": "python",
+      "level": "basic",
+      "refs": [
+        {
+          "title": "Tutorial: Python as a Calculator",
+          "url": "https://docs.python.org/3/tutorial/introduction.html#using-python-as-a-calculator"
+        },
+        {
+          "title": "Built-in Types",
+          "url": "https://docs.python.org/3/builtins/stdtypes.html"
+        }
+      ]
     },
     {
       "title": "f-strings",
@@ -49,7 +71,14 @@
       "code": "name = \"Neha\"\nmarks = 92.456\nprint(f\"{name} scored {marks:.1f}%\")\nprint(f\"{name.upper()} has {len(name)} letters\")\nprint(f\"{2 ** 10 = }\")        # = shows the expression too (3.8+)",
       "output": "Neha scored 92.5%\nNEHA has 4 letters\n2 ** 10 = 1024",
       "outputType": "terminal",
-      "language": "python"
+      "language": "python",
+      "level": "basic",
+      "refs": [
+        {
+          "title": "Tutorial: Formatted String Literals",
+          "url": "https://docs.python.org/3/tutorial/inputoutput.html#formatted-string-literals"
+        }
+      ]
     },
     {
       "title": "Strings & Slicing",
@@ -63,7 +92,18 @@
       "code": "word = \"Python\"\nprint(word[0], word[-1])\nprint(word[0:3])\nprint(word[::-1])\nprint(word.lower(), word.replace(\"thon\", \"pi\"))\nprint(\"-\".join([\"a\", \"b\", \"c\"]))",
       "output": "P n\nPyt\nnohtyP\npython Pypi\na-b-c",
       "outputType": "terminal",
-      "language": "python"
+      "language": "python",
+      "level": "basic",
+      "refs": [
+        {
+          "title": "Tutorial: Text",
+          "url": "https://docs.python.org/3/tutorial/introduction.html#text"
+        },
+        {
+          "title": "String Methods",
+          "url": "https://docs.python.org/3/builtins/stdtypes.html#string-methods"
+        }
+      ]
     },
     {
       "title": "Lists",
@@ -77,7 +117,18 @@
       "code": "langs = [\"Java\", \"SQL\"]\nlangs.append(\"Python\")\nlangs.insert(0, \"React\")\nprint(langs)\nprint(len(langs), langs[1:3])\nlangs.sort()\nprint(langs)\nprint(\"Python\" in langs)",
       "output": "['React', 'Java', 'SQL', 'Python']\n4 ['Java', 'SQL']\n['Java', 'Python', 'React', 'SQL']\nTrue",
       "outputType": "terminal",
-      "language": "python"
+      "language": "python",
+      "level": "basic",
+      "refs": [
+        {
+          "title": "Tutorial: Lists",
+          "url": "https://docs.python.org/3/tutorial/introduction.html#lists"
+        },
+        {
+          "title": "Tutorial: More on Lists",
+          "url": "https://docs.python.org/3/tutorial/datastructures.html#more-on-lists"
+        }
+      ]
     },
     {
       "title": "Tuples & Unpacking",
@@ -91,7 +142,14 @@
       "code": "point = (3, 4)\nx, y = point\nprint(x, y)\n\na, b = 1, 2\na, b = b, a                  # swap without a temp variable\nprint(a, b)\n\nfirst, *rest = [10, 20, 30, 40]\nprint(first, rest)",
       "output": "3 4\n2 1\n10 [20, 30, 40]",
       "outputType": "terminal",
-      "language": "python"
+      "language": "python",
+      "level": "basic",
+      "refs": [
+        {
+          "title": "Tutorial: Tuples and Sequences",
+          "url": "https://docs.python.org/3/tutorial/datastructures.html#tuples-and-sequences"
+        }
+      ]
     },
     {
       "title": "Dictionaries",
@@ -105,7 +163,14 @@
       "code": "student = {\"name\": \"Ravi\", \"city\": \"Mumbai\"}\nstudent[\"marks\"] = 88\nprint(student[\"name\"])\nprint(student.get(\"email\", \"no email\"))\nfor key, value in student.items():\n    print(f\"{key:>6}: {value}\")",
       "output": "Ravi\nno email\n  name: Ravi\n  city: Mumbai\n marks: 88",
       "outputType": "terminal",
-      "language": "python"
+      "language": "python",
+      "level": "basic",
+      "refs": [
+        {
+          "title": "Tutorial: Dictionaries",
+          "url": "https://docs.python.org/3/tutorial/datastructures.html#dictionaries"
+        }
+      ]
     },
     {
       "title": "Sets",
@@ -120,7 +185,14 @@
       "code": "java_fans = {\"Ajay\", \"Neha\", \"Ravi\"}\npython_fans = {\"Neha\", \"Sara\", \"Ravi\"}\nprint(sorted(java_fans & python_fans))   # in both\nprint(sorted(java_fans | python_fans))   # in either\nprint(sorted(java_fans - python_fans))   # only Java\nprint(len({1, 1, 2, 2, 3}))",
       "output": "['Neha', 'Ravi']\n['Ajay', 'Neha', 'Ravi', 'Sara']\n['Ajay']\n3",
       "outputType": "terminal",
-      "language": "python"
+      "language": "python",
+      "level": "basic",
+      "refs": [
+        {
+          "title": "Tutorial: Sets",
+          "url": "https://docs.python.org/3/tutorial/datastructures.html#sets"
+        }
+      ]
     },
     {
       "title": "if / elif / else",
@@ -134,7 +206,14 @@
       "code": "marks = 72\nif marks >= 90:\n    print(\"Grade A+ 🏆\")\nelif marks >= 60:\n    print(\"Grade B 👍\")\nelse:\n    print(\"Keep practising 💪\")\n\nstatus = \"pass\" if marks >= 40 else \"fail\"   # one-line if\nprint(status)",
       "output": "Grade B 👍\npass",
       "outputType": "terminal",
-      "language": "python"
+      "language": "python",
+      "level": "basic",
+      "refs": [
+        {
+          "title": "Tutorial: if Statements",
+          "url": "https://docs.python.org/3/tutorial/controlflow.html#if-statements"
+        }
+      ]
     },
     {
       "title": "Loops: for, while, range",
@@ -149,7 +228,18 @@
       "code": "for i in range(1, 6):\n    print(\"*\" * i)\n\nfor index, lang in enumerate([\"Java\", \"Python\"], start=1):\n    print(index, lang)\n\nn = 3\nwhile n > 0:\n    print(\"T-minus\", n)\n    n -= 1\nprint(\"Lift off! 🚀\")",
       "output": "*\n**\n***\n****\n*****\n1 Java\n2 Python\nT-minus 3\nT-minus 2\nT-minus 1\nLift off! 🚀",
       "outputType": "terminal",
-      "language": "python"
+      "language": "python",
+      "level": "basic",
+      "refs": [
+        {
+          "title": "Tutorial: for Statements",
+          "url": "https://docs.python.org/3/tutorial/controlflow.html#for-statements"
+        },
+        {
+          "title": "Tutorial: The range() Function",
+          "url": "https://docs.python.org/3/tutorial/controlflow.html#the-range-function"
+        }
+      ]
     },
     {
       "title": "Functions",
@@ -163,7 +253,14 @@
       "code": "def greet(name, greeting=\"Hello\"):\n    return f\"{greeting}, {name}!\"\n\ndef total(*numbers, **options):\n    result = sum(numbers)\n    return round(result, options.get(\"digits\", 0))\n\nprint(greet(\"Ajay\"))\nprint(greet(\"Neha\", greeting=\"Namaste\"))\nprint(total(1.25, 2.5, 3, digits=1))",
       "output": "Hello, Ajay!\nNamaste, Neha!\n6.8",
       "outputType": "terminal",
-      "language": "python"
+      "language": "python",
+      "level": "basic",
+      "refs": [
+        {
+          "title": "Handbook: More on Functions",
+          "url": "https://www.typescriptlang.org/docs/handbook/2/functions.html"
+        }
+      ]
     },
     {
       "title": "List Comprehensions",
@@ -178,21 +275,14 @@
       "code": "nums = [1, 2, 3, 4, 5, 6, 7, 8]\nsquares_of_even = [n * n for n in nums if n % 2 == 0]\nprint(squares_of_even)\n\nnames = [\"ajay\", \"neha\", \"ravi\"]\nprint({name: len(name) for name in names})      # dict comprehension\nprint(sum(n for n in nums))                      # generator expression",
       "output": "[4, 16, 36, 64]\n{'ajay': 4, 'neha': 4, 'ravi': 4}\n36",
       "outputType": "terminal",
-      "language": "python"
-    },
-    {
-      "title": "Lambda, map, filter, sorted",
-      "version": "Python 3",
-      "concept": "lambda is a tiny unnamed function — handy as a sort key or for map/filter.",
-      "flow": [
-        "lambda x:",
-        "expression",
-        "result"
-      ],
-      "code": "students = [(\"Ajay\", 88), (\"Neha\", 92), (\"Ravi\", 67)]\nby_marks = sorted(students, key=lambda s: s[1], reverse=True)\nprint(by_marks[0])\n\ndoubled = list(map(lambda x: x * 2, [1, 2, 3]))\npassed = list(filter(lambda s: s[1] >= 70, students))\nprint(doubled)\nprint(passed)",
-      "output": "('Neha', 92)\n[2, 4, 6]\n[('Ajay', 88), ('Neha', 92)]",
-      "outputType": "terminal",
-      "language": "python"
+      "language": "python",
+      "level": "basic",
+      "refs": [
+        {
+          "title": "Tutorial: List Comprehensions",
+          "url": "https://docs.python.org/3/tutorial/datastructures.html#list-comprehensions"
+        }
+      ]
     },
     {
       "title": "Classes & Objects",
@@ -206,22 +296,14 @@
       "code": "class Car:\n    wheels = 4                       # shared by all cars\n\n    def __init__(self, model):\n        self.model = model\n        self.speed = 0\n\n    def accelerate(self, by):\n        self.speed += by\n        print(f\"{self.model} → {self.speed} km/h\")\n\nc1, c2 = Car(\"Tesla\"), Car(\"Nexon\")\nc1.accelerate(50)\nc2.accelerate(30)\nc1.accelerate(20)\nprint(Car.wheels)",
       "output": "Tesla → 50 km/h\nNexon → 30 km/h\nTesla → 70 km/h\n4",
       "outputType": "terminal",
-      "language": "python"
-    },
-    {
-      "title": "Inheritance & Dunder Methods",
-      "version": "Python 3",
-      "concept": "A child class reuses and overrides its parent. Special __dunder__ methods plug objects into Python's syntax.",
-      "flow": [
-        "Animal",
-        "Dog(Animal)",
-        "speak() overridden",
-        "__str__ for print"
-      ],
-      "code": "class Animal:\n    def __init__(self, name):\n        self.name = name\n    def speak(self):\n        return \"...\"\n    def __str__(self):\n        return f\"{self.name} says {self.speak()}\"\n\nclass Dog(Animal):\n    def speak(self):\n        return \"Woof 🐶\"\n\nclass Cat(Animal):\n    def speak(self):\n        return \"Meow 🐱\"\n\nfor pet in [Dog(\"Bruno\"), Cat(\"Kitty\"), Animal(\"Blob\")]:\n    print(pet)",
-      "output": "Bruno says Woof 🐶\nKitty says Meow 🐱\nBlob says ...",
-      "outputType": "terminal",
-      "language": "python"
+      "language": "python",
+      "level": "basic",
+      "refs": [
+        {
+          "title": "Tutorial: A First Look at Classes",
+          "url": "https://docs.python.org/3/tutorial/classes.html#a-first-look-at-classes"
+        }
+      ]
     },
     {
       "title": "Exceptions",
@@ -236,7 +318,65 @@
       "code": "def divide(a, b):\n    try:\n        result = a / b\n    except ZeroDivisionError as e:\n        print(\"Caught:\", e)\n    else:\n        print(\"Result:\", result)\n    finally:\n        print(\"done ✅\")\n\ndivide(10, 2)\ndivide(1, 0)",
       "output": "Result: 5.0\ndone ✅\nCaught: division by zero\ndone ✅",
       "outputType": "terminal",
-      "language": "python"
+      "language": "python",
+      "level": "basic",
+      "refs": [
+        {
+          "title": "Tutorial: Handling Exceptions",
+          "url": "https://docs.python.org/3/tutorial/errors.html#handling-exceptions"
+        }
+      ]
+    },
+    {
+      "title": "Lambda, map, filter, sorted",
+      "version": "Python 3",
+      "concept": "lambda is a tiny unnamed function — handy as a sort key or for map/filter.",
+      "flow": [
+        "lambda x:",
+        "expression",
+        "result"
+      ],
+      "code": "students = [(\"Ajay\", 88), (\"Neha\", 92), (\"Ravi\", 67)]\nby_marks = sorted(students, key=lambda s: s[1], reverse=True)\nprint(by_marks[0])\n\ndoubled = list(map(lambda x: x * 2, [1, 2, 3]))\npassed = list(filter(lambda s: s[1] >= 70, students))\nprint(doubled)\nprint(passed)",
+      "output": "('Neha', 92)\n[2, 4, 6]\n[('Ajay', 88), ('Neha', 92)]",
+      "outputType": "terminal",
+      "language": "python",
+      "level": "advanced",
+      "refs": [
+        {
+          "title": "Tutorial: Lambda Expressions",
+          "url": "https://docs.python.org/3/tutorial/controlflow.html#lambda-expressions"
+        },
+        {
+          "title": "HOWTO: Sorting Techniques",
+          "url": "https://docs.python.org/3/howto/sorting.html"
+        }
+      ]
+    },
+    {
+      "title": "Inheritance & Dunder Methods",
+      "version": "Python 3",
+      "concept": "A child class reuses and overrides its parent. Special __dunder__ methods plug objects into Python's syntax.",
+      "flow": [
+        "Animal",
+        "Dog(Animal)",
+        "speak() overridden",
+        "__str__ for print"
+      ],
+      "code": "class Animal:\n    def __init__(self, name):\n        self.name = name\n    def speak(self):\n        return \"...\"\n    def __str__(self):\n        return f\"{self.name} says {self.speak()}\"\n\nclass Dog(Animal):\n    def speak(self):\n        return \"Woof 🐶\"\n\nclass Cat(Animal):\n    def speak(self):\n        return \"Meow 🐱\"\n\nfor pet in [Dog(\"Bruno\"), Cat(\"Kitty\"), Animal(\"Blob\")]:\n    print(pet)",
+      "output": "Bruno says Woof 🐶\nKitty says Meow 🐱\nBlob says ...",
+      "outputType": "terminal",
+      "language": "python",
+      "level": "advanced",
+      "refs": [
+        {
+          "title": "Tutorial: Inheritance",
+          "url": "https://docs.python.org/3/tutorial/classes.html#inheritance"
+        },
+        {
+          "title": "Data Model: Special Method Names",
+          "url": "https://docs.python.org/3/reference/datamodel.html#special-method-names"
+        }
+      ]
     },
     {
       "title": "Files with 'with'",
@@ -250,7 +390,18 @@
       "code": "with open(\"notes.txt\", \"w\") as f:\n    f.write(\"Java\\nSQL\\nPython\\n\")\n\nwith open(\"notes.txt\") as f:\n    for number, line in enumerate(f, start=1):\n        print(number, line.strip())\n\nprint(f.closed)",
       "output": "1 Java\n2 SQL\n3 Python\nTrue",
       "outputType": "terminal",
-      "language": "python"
+      "language": "python",
+      "level": "advanced",
+      "refs": [
+        {
+          "title": "Tutorial: Reading and Writing Files",
+          "url": "https://docs.python.org/3/tutorial/inputoutput.html#reading-and-writing-files"
+        },
+        {
+          "title": "Built-in open()",
+          "url": "https://docs.python.org/3/builtins/functions.html#open"
+        }
+      ]
     },
     {
       "title": "Modules & Imports",
@@ -264,7 +415,18 @@
       "code": "import math\nimport random\nfrom datetime import date\nfrom collections import Counter\n\nprint(math.sqrt(144), math.pi.__round__(4))\nrandom.seed(7)\nprint(random.randint(1, 6))\nprint(date(2026, 12, 25).strftime(\"%A\"))\nprint(Counter(\"banana\").most_common(2))",
       "output": "12.0 3.1416\n3\nFriday\n[('a', 3), ('n', 2)]",
       "outputType": "terminal",
-      "language": "python"
+      "language": "python",
+      "level": "advanced",
+      "refs": [
+        {
+          "title": "Tutorial: Modules",
+          "url": "https://docs.python.org/3/tutorial/modules.html"
+        },
+        {
+          "title": "Tutorial: Tour of the Standard Library",
+          "url": "https://docs.python.org/3/tutorial/stdlib.html"
+        }
+      ]
     },
     {
       "title": "Generators & yield",
@@ -279,7 +441,18 @@
       "code": "def countdown(n):\n    while n > 0:\n        yield n\n        n -= 1\n\nfor x in countdown(3):\n    print(x)\n\ngen = (i * i for i in range(1_000_000))   # nothing computed yet\nprint(next(gen), next(gen), next(gen))",
       "output": "3\n2\n1\n0 1 4",
       "outputType": "terminal",
-      "language": "python"
+      "language": "python",
+      "level": "advanced",
+      "refs": [
+        {
+          "title": "Tutorial: Generators",
+          "url": "https://docs.python.org/3/tutorial/classes.html#generators"
+        },
+        {
+          "title": "Functional HOWTO: Generators",
+          "url": "https://docs.python.org/3/howto/functional.html#generators"
+        }
+      ]
     },
     {
       "title": "Decorators",
@@ -293,7 +466,70 @@
       "code": "import functools\n\ndef shout(func):\n    @functools.wraps(func)\n    def wrapper(*args, **kwargs):\n        print(f\"→ calling {func.__name__}\")\n        return func(*args, **kwargs).upper()\n    return wrapper\n\n@shout\ndef greet(name):\n    return f\"hello {name}\"\n\nprint(greet(\"ajay\"))",
       "output": "→ calling greet\nHELLO AJAY",
       "outputType": "terminal",
-      "language": "python"
+      "language": "python",
+      "level": "advanced",
+      "refs": [
+        {
+          "title": "TypeScript 5.0 release notes",
+          "url": "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-0.html"
+        }
+      ]
+    },
+    {
+      "title": "Context Managers",
+      "version": "Python 3",
+      "concept": "A context manager runs setup code when a with block starts and cleanup code when it ends, even after an error. Write one as a class or with @contextmanager.",
+      "flow": [
+        "with ...",
+        "__enter__ / code before yield",
+        "your block",
+        "__exit__ / code after yield"
+      ],
+      "code": "from contextlib import contextmanager\n\nclass Timer:\n    def __enter__(self):\n        print(\"start ⏱\")\n        return self\n    def __exit__(self, exc_type, exc, tb):\n        print(\"stop ⏹\" + (\" (error)\" if exc else \"\"))\n        return False          # don't hide errors\n\nwith Timer():\n    print(\"working...\")\n\n@contextmanager\ndef tag(name):\n    print(f\"<{name}>\")\n    try:\n        yield name.upper()    # value for 'as'\n    finally:\n        print(f\"</{name}>\")   # runs even on error\n\nwith tag(\"p\") as t:\n    print(\"  inside\", t)\n\ntry:\n    with tag(\"div\"):\n        raise ValueError(\"boom\")\nexcept ValueError as e:\n    print(\"caught:\", e)",
+      "output": "start ⏱\nworking...\nstop ⏹\n<p>\n  inside P\n</p>\n<div>\n</div>\ncaught: boom",
+      "outputType": "terminal",
+      "language": "python",
+      "level": "advanced",
+      "refs": [
+        {
+          "title": "Tutorial: Predefined Clean-up Actions",
+          "url": "https://docs.python.org/3/tutorial/errors.html#predefined-clean-up-actions"
+        },
+        {
+          "title": "contextlib module",
+          "url": "https://docs.python.org/3/library/contextlib.html"
+        },
+        {
+          "title": "PEP 343: The with Statement",
+          "url": "https://peps.python.org/pep-0343/"
+        }
+      ]
+    },
+    {
+      "title": "functools: Cache, Partial, Reduce",
+      "version": "Python 3",
+      "concept": "functools gives ready-made tools for functions: lru_cache remembers earlier answers, partial pre-fills arguments, and reduce folds a list into one value.",
+      "flow": [
+        "fib(80)",
+        "cache hit?",
+        "reuse answer",
+        "fast result"
+      ],
+      "code": "from functools import lru_cache, partial, reduce\nimport operator\n\n@lru_cache(maxsize=None)\ndef fib(n):\n    return n if n < 2 else fib(n - 1) + fib(n - 2)\n\nprint(fib(80))\nprint(fib.cache_info())\n\ndef power(base, exp):\n    return base ** exp\n\nsquare = partial(power, exp=2)    # freeze exp\ncube = partial(power, exp=3)\nprint(square(9), cube(3))\n\nnums = [1, 2, 3, 4, 5]\nprint(reduce(operator.mul, nums))          # 1*2*3*4*5\nprint(reduce(lambda a, b: a if a > b else b, nums))",
+      "output": "23416728348467685\nCacheInfo(hits=78, misses=81, maxsize=None, currsize=81)\n81 27\n120\n5",
+      "outputType": "terminal",
+      "language": "python",
+      "level": "advanced",
+      "refs": [
+        {
+          "title": "Functional HOWTO: functools",
+          "url": "https://docs.python.org/3/howto/functional.html#the-functools-module"
+        },
+        {
+          "title": "functools module",
+          "url": "https://docs.python.org/3/library/functools.html"
+        }
+      ]
     },
     {
       "title": "Dataclasses",
@@ -307,7 +543,18 @@
       "code": "from dataclasses import dataclass, field\n\n@dataclass\nclass Student:\n    name: str\n    marks: int = 0\n    skills: list[str] = field(default_factory=list)\n\ns = Student(\"Neha\", 92, [\"Python\", \"SQL\"])\nprint(s)\nprint(s == Student(\"Neha\", 92, [\"Python\", \"SQL\"]))",
       "output": "Student(name='Neha', marks=92, skills=['Python', 'SQL'])\nTrue",
       "outputType": "terminal",
-      "language": "python"
+      "language": "python",
+      "level": "advanced",
+      "refs": [
+        {
+          "title": "dataclasses module",
+          "url": "https://docs.python.org/3/library/dataclasses.html"
+        },
+        {
+          "title": "PEP 557: Data Classes",
+          "url": "https://peps.python.org/pep-0557/"
+        }
+      ]
     },
     {
       "title": "Type Hints",
@@ -321,7 +568,18 @@
       "code": "def average(scores: list[float]) -> float:\n    return sum(scores) / len(scores)\n\ndef find(names: dict[str, int], key: str) -> int | None:   # 3.10 union syntax\n    return names.get(key)\n\nprint(average([88, 92, 67]))\nprint(find({\"ajay\": 1}, \"ajay\"), find({\"ajay\": 1}, \"ravi\"))",
       "output": "82.33333333333333\n1 None",
       "outputType": "terminal",
-      "language": "python"
+      "language": "python",
+      "level": "advanced",
+      "refs": [
+        {
+          "title": "typing module",
+          "url": "https://docs.python.org/3/library/typing.html"
+        },
+        {
+          "title": "PEP 484: Type Hints",
+          "url": "https://peps.python.org/pep-0484/"
+        }
+      ]
     },
     {
       "title": "Walrus Operator :=",
@@ -335,7 +593,18 @@
       "code": "data = [3, 8, 1, 9, 4]\nif (n := len(data)) > 3:\n    print(f\"List is long ({n} items)\")\n\nresults = [y for x in data if (y := x * 10) > 30]\nprint(results)",
       "output": "List is long (5 items)\n[80, 90, 40]",
       "outputType": "terminal",
-      "language": "python"
+      "language": "python",
+      "level": "advanced",
+      "refs": [
+        {
+          "title": "What's New in Python 3.8",
+          "url": "https://docs.python.org/3/whatsnew/3.8.html"
+        },
+        {
+          "title": "PEP 572: Assignment Expressions",
+          "url": "https://peps.python.org/pep-0572/"
+        }
+      ]
     },
     {
       "title": "match / case",
@@ -350,7 +619,22 @@
       "code": "def handle(command):\n    match command.split():\n        case [\"go\", direction]:\n            return f\"Walking {direction} 🚶\"\n        case [\"pick\", \"up\", item]:\n            return f\"Picked up {item} 🎒\"\n        case [\"quit\" | \"exit\"]:\n            return \"Bye 👋\"\n        case _:\n            return \"Unknown command 🤔\"\n\nfor cmd in [\"go north\", \"pick up key\", \"exit\", \"dance\"]:\n    print(handle(cmd))",
       "output": "Walking north 🚶\nPicked up key 🎒\nBye 👋\nUnknown command 🤔",
       "outputType": "terminal",
-      "language": "python"
+      "language": "python",
+      "level": "advanced",
+      "refs": [
+        {
+          "title": "Tutorial: match Statements",
+          "url": "https://docs.python.org/3/tutorial/controlflow.html#match-statements"
+        },
+        {
+          "title": "PEP 636: Pattern Matching Tutorial",
+          "url": "https://peps.python.org/pep-0636/"
+        },
+        {
+          "title": "What's New in Python 3.10",
+          "url": "https://docs.python.org/3/whatsnew/3.10.html"
+        }
+      ]
     },
     {
       "title": "Exception Groups & Faster Python",
@@ -364,7 +648,52 @@
       "code": "def validate(age, email):\n    errors = []\n    if age < 0:\n        errors.append(ValueError(\"age can't be negative\"))\n    if \"@\" not in email:\n        errors.append(TypeError(\"email needs an @\"))\n    if errors:\n        raise ExceptionGroup(\"invalid form\", errors)\n\ntry:\n    validate(-5, \"ajay.mail.com\")\nexcept* ValueError as group:\n    print(\"Value problems:\", [str(e) for e in group.exceptions])\nexcept* TypeError as group:\n    print(\"Type problems:\", [str(e) for e in group.exceptions])",
       "output": "Value problems: [\"age can't be negative\"]\nType problems: ['email needs an @']",
       "outputType": "terminal",
-      "language": "python"
+      "language": "python",
+      "level": "advanced",
+      "refs": [
+        {
+          "title": "Tutorial: Multiple Unrelated Exceptions",
+          "url": "https://docs.python.org/3/tutorial/errors.html#raising-and-handling-multiple-unrelated-exceptions"
+        },
+        {
+          "title": "What's New in Python 3.11",
+          "url": "https://docs.python.org/3/whatsnew/3.11.html"
+        },
+        {
+          "title": "PEP 654: Exception Groups and except*",
+          "url": "https://peps.python.org/pep-0654/"
+        }
+      ]
+    },
+    {
+      "title": "Properties, Descriptors & __slots__",
+      "version": "Python 3",
+      "concept": "A property turns a method into a computed attribute. A descriptor is a reusable object that controls get/set for many attributes. __slots__ fixes the allowed attributes and saves memory.",
+      "flow": [
+        "p.qty = 0",
+        "descriptor __set__",
+        "validate",
+        "store or raise"
+      ],
+      "code": "class Positive:                    # a descriptor\n    def __set_name__(self, owner, name):\n        self.name = \"_\" + name\n    def __get__(self, obj, objtype=None):\n        return getattr(obj, self.name)\n    def __set__(self, obj, value):\n        if value <= 0:\n            raise ValueError(f\"{self.name[1:]} must be > 0\")\n        setattr(obj, self.name, value)\n\nclass Product:\n    __slots__ = (\"name\", \"_price\", \"_qty\")   # no __dict__\n    price = Positive()\n    qty = Positive()\n\n    def __init__(self, name, price, qty):\n        self.name, self.price, self.qty = name, price, qty\n\n    @property\n    def total(self):               # computed, read-only\n        return self.price * self.qty\n\np = Product(\"Pen\", 10, 3)\nprint(p.total)\ntry:\n    p.qty = 0\nexcept ValueError as e:\n    print(\"Error:\", e)\ntry:\n    p.color = \"blue\"\nexcept AttributeError:\n    print(\"No new attributes: __slots__\")\nprint(hasattr(p, \"__dict__\"))",
+      "output": "30\nError: qty must be > 0\nNo new attributes: __slots__\nFalse",
+      "outputType": "terminal",
+      "language": "python",
+      "level": "expert",
+      "refs": [
+        {
+          "title": "Descriptor Guide",
+          "url": "https://docs.python.org/3/howto/descriptor.html"
+        },
+        {
+          "title": "Built-in property()",
+          "url": "https://docs.python.org/3/builtins/functions.html#property"
+        },
+        {
+          "title": "Data Model: __slots__",
+          "url": "https://docs.python.org/3/reference/datamodel.html#slots"
+        }
+      ]
     },
     {
       "title": "Generic Type Syntax & Better f-strings",
@@ -378,7 +707,100 @@
       "code": "type Scores = dict[str, list[int]]        # type alias statement\n\ndef first[T](items: list[T]) -> T:       # generic function, no TypeVar import\n    return items[0]\n\nmarks: Scores = {\"ajay\": [88, 91], \"neha\": [92]}\nprint(first([\"Java\", \"Python\"]))\nprint(f\"Ajay's best: {max(marks[\"ajay\"])}\")   # same quotes inside — new in 3.12",
       "output": "Java\nAjay's best: 91",
       "outputType": "terminal",
-      "language": "python"
+      "language": "python",
+      "level": "expert",
+      "refs": [
+        {
+          "title": "What's New in Python 3.12",
+          "url": "https://docs.python.org/3/whatsnew/3.12.html"
+        },
+        {
+          "title": "PEP 695: Type Parameter Syntax",
+          "url": "https://peps.python.org/pep-0695/"
+        },
+        {
+          "title": "PEP 701: f-strings in the Grammar",
+          "url": "https://peps.python.org/pep-0701/"
+        }
+      ]
+    },
+    {
+      "title": "Protocols & Generic Classes",
+      "version": "Python 3.8+ / 3.12+",
+      "concept": "A Protocol describes what an object can do, not what it inherits from: any class with a matching area() method fits (duck typing that type checkers understand). Box[T] shows a 3.12 generic class.",
+      "flow": [
+        "Shape protocol",
+        "Square has area()",
+        "fits Shape ✓",
+        "no inheritance"
+      ],
+      "code": "from typing import Protocol, runtime_checkable\n\n@runtime_checkable\nclass Shape(Protocol):\n    def area(self) -> float: ...\n\nclass Square:                  # no inheritance needed\n    def __init__(self, side: float):\n        self.side = side\n    def area(self) -> float:\n        return self.side ** 2\n\nclass Circle:\n    def __init__(self, r: float):\n        self.r = r\n    def area(self) -> float:\n        return round(3.14159 * self.r ** 2, 2)\n\nclass Box[T]:                  # generic class (3.12+)\n    def __init__(self, item: T):\n        self.item = item\n    def get(self) -> T:\n        return self.item\n\ndef total_area(shapes: list[Shape]) -> float:\n    return round(sum(s.area() for s in shapes), 2)\n\nprint(total_area([Square(2), Circle(1)]))\nprint(isinstance(Square(3), Shape))\nprint(isinstance(\"text\", Shape))\nprint(Box[int](42).get(), Box(\"hi\").get())",
+      "output": "7.14\nTrue\nFalse\n42 hi",
+      "outputType": "terminal",
+      "language": "python",
+      "level": "expert",
+      "refs": [
+        {
+          "title": "typing module",
+          "url": "https://docs.python.org/3/library/typing.html"
+        },
+        {
+          "title": "PEP 544: Protocols",
+          "url": "https://peps.python.org/pep-0544/"
+        }
+      ]
+    },
+    {
+      "title": "asyncio: async / await",
+      "version": "Python 3.11+ (asyncio.timeout)",
+      "concept": "async def makes a coroutine; await pauses it so other tasks run while it waits. asyncio.gather runs many at once and returns results in call order.",
+      "flow": [
+        "gather(a, b, c)",
+        "all start",
+        "await sleep → switch",
+        "results in order"
+      ],
+      "code": "import asyncio\n\nasync def download(name, seconds):\n    print(f\"start {name}\")\n    await asyncio.sleep(seconds)   # pause, let others run\n    print(f\"done  {name}\")\n    return f\"{name}.zip\"\n\nasync def main():\n    files = await asyncio.gather(\n        download(\"a\", 0.3),\n        download(\"b\", 0.1),\n        download(\"c\", 0.2),\n    )\n    print(files)                   # in call order\n\n    try:\n        async with asyncio.timeout(0.05):\n            await download(\"slow\", 1)\n    except TimeoutError:\n        print(\"slow timed out ⏰\")\n\nasyncio.run(main())",
+      "output": "start a\nstart b\nstart c\ndone  b\ndone  c\ndone  a\n['a.zip', 'b.zip', 'c.zip']\nstart slow\nslow timed out ⏰",
+      "outputType": "terminal",
+      "language": "python",
+      "level": "expert",
+      "refs": [
+        {
+          "title": "Coroutines and Tasks",
+          "url": "https://docs.python.org/3/library/asyncio-task.html"
+        },
+        {
+          "title": "asyncio module",
+          "url": "https://docs.python.org/3/library/asyncio.html"
+        }
+      ]
+    },
+    {
+      "title": "concurrent.futures: Thread Pools",
+      "version": "Python 3.2+",
+      "concept": "ThreadPoolExecutor runs a function on several threads, which suits slow I/O like web calls. map() keeps input order; submit() gives Future objects you can collect as they finish.",
+      "flow": [
+        "tasks",
+        "pool of 4 threads",
+        "run in parallel",
+        "collect results"
+      ],
+      "code": "from concurrent.futures import (\n    ThreadPoolExecutor, as_completed)\n\ndef fetch(page):\n    # imagine a slow network call here\n    return page, len(page) * 100\n\npages = [\"home\", \"about\", \"courses\", \"faq\"]\n\nwith ThreadPoolExecutor(max_workers=4) as pool:\n    # map: results come back in input order\n    for page, size in pool.map(fetch, pages):\n        print(f\"{page:>8}: {size} bytes\")\n\n    # submit: get Future objects\n    futures = [pool.submit(fetch, p) for p in pages]\n    done = [f.result() for f in as_completed(futures)]\n    print(sorted(done))",
+      "output": "    home: 400 bytes\n   about: 500 bytes\n courses: 700 bytes\n     faq: 300 bytes\n[('about', 500), ('courses', 700), ('faq', 300), ('home', 400)]",
+      "outputType": "terminal",
+      "language": "python",
+      "level": "expert",
+      "refs": [
+        {
+          "title": "Tutorial: Multi-threading",
+          "url": "https://docs.python.org/3/tutorial/stdlib2.html#multi-threading"
+        },
+        {
+          "title": "concurrent.futures module",
+          "url": "https://docs.python.org/3/library/concurrent.futures.html"
+        }
+      ]
     },
     {
       "title": "copy.replace & the New REPL",
@@ -392,7 +814,18 @@
       "code": "import copy\nfrom dataclasses import dataclass\n\n@dataclass(frozen=True)\nclass Settings:\n    theme: str = \"dark\"\n    font_size: int = 14\n\nbase = Settings()\nbig = copy.replace(base, font_size=20)\nprint(base)\nprint(big)",
       "output": "Settings(theme='dark', font_size=14)\nSettings(theme='dark', font_size=20)\n\n$ python\n>>> 2 + 3        # new REPL: colours, multi-line edit, 'exit' works\n5",
       "outputType": "terminal",
-      "language": "python"
+      "language": "python",
+      "level": "expert",
+      "refs": [
+        {
+          "title": "What's New in Python 3.13",
+          "url": "https://docs.python.org/3/whatsnew/3.13.html"
+        },
+        {
+          "title": "copy module",
+          "url": "https://docs.python.org/3/library/copy.html"
+        }
+      ]
     },
     {
       "title": "Template Strings (t-strings)",
@@ -407,7 +840,22 @@
       "code": "from string.templatelib import Template, Interpolation\nimport html\n\ndef safe_html(template: Template) -> str:\n    parts = []\n    for part in template:\n        if isinstance(part, Interpolation):\n            parts.append(html.escape(str(part.value)))   # escape user input\n        else:\n            parts.append(part)\n    return \"\".join(parts)\n\nuser = \"<script>alert('hi')</script>\"\nprint(safe_html(t\"<p>Hello {user}</p>\"))\nprint(\"You finished the Python notebook! 🎓\")",
       "output": "$ python3.14 page.py\n<p>Hello &lt;script&gt;alert(&#x27;hi&#x27;)&lt;/script&gt;</p>\nYou finished the Python notebook! 🎓",
       "outputType": "terminal",
-      "language": "python"
+      "language": "python",
+      "level": "expert",
+      "refs": [
+        {
+          "title": "What's New in Python 3.14",
+          "url": "https://docs.python.org/3/whatsnew/3.14.html"
+        },
+        {
+          "title": "string.templatelib module",
+          "url": "https://docs.python.org/3/library/string.templatelib.html"
+        },
+        {
+          "title": "PEP 750: Template Strings",
+          "url": "https://peps.python.org/pep-0750/"
+        }
+      ]
     }
   ]
 }

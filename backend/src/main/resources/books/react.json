@@ -21,7 +21,18 @@
       "code": "npm create vite@latest my-app -- --template react\ncd my-app\nnpm install\nnpm run dev",
       "output": "  VITE v6.0.0  ready in 312 ms\n\n  ➜  Local:   http://localhost:5173/\n  ➜  Network: use --host to expose",
       "outputType": "terminal",
-      "language": "bash"
+      "language": "bash",
+      "level": "basic",
+      "refs": [
+        {
+          "title": "react.dev: Creating a React App",
+          "url": "https://react.dev/learn/creating-a-react-app"
+        },
+        {
+          "title": "Vite: Getting Started",
+          "url": "https://vite.dev/guide/"
+        }
+      ]
     },
     {
       "title": "JSX",
@@ -36,7 +47,18 @@
       "code": "function App() {\n  const name = \"Ajay\";\n  const year = 2026;\n  return (\n    <div>\n      <h1>Hello, {name}! 👋</h1>\n      <p>Welcome to React in {year}</p>\n      <p>2 + 3 = {2 + 3}</p>\n    </div>\n  );\n}",
       "output": "# Hello, Ajay! 👋\nWelcome to React in 2026\n2 + 3 = 5",
       "outputType": "browser",
-      "language": "jsx"
+      "language": "jsx",
+      "level": "basic",
+      "refs": [
+        {
+          "title": "react.dev: Writing Markup with JSX",
+          "url": "https://react.dev/learn/writing-markup-with-jsx"
+        },
+        {
+          "title": "react.dev: JavaScript in JSX with Curly Braces",
+          "url": "https://react.dev/learn/javascript-in-jsx-with-curly-braces"
+        }
+      ]
     },
     {
       "title": "Components",
@@ -51,7 +73,18 @@
       "code": "function Header() {\n  return <h2>📚 LearnVerse</h2>;\n}\n\nfunction Card() {\n  return <div className=\"card\">I am a card</div>;\n}\n\nexport default function App() {\n  return (\n    <>\n      <Header />\n      <Card />\n      <Card />\n    </>\n  );\n}",
       "output": "## 📚 LearnVerse\n[ I am a card ]\n[ I am a card ]",
       "outputType": "browser",
-      "language": "jsx"
+      "language": "jsx",
+      "level": "basic",
+      "refs": [
+        {
+          "title": "react.dev: Your First Component",
+          "url": "https://react.dev/learn/your-first-component"
+        },
+        {
+          "title": "react.dev: Importing and Exporting Components",
+          "url": "https://react.dev/learn/importing-and-exporting-components"
+        }
+      ]
     },
     {
       "title": "Props",
@@ -65,7 +98,14 @@
       "code": "function Badge({ lang, level }) {\n  return <span className=\"badge\">{lang} · {level}</span>;\n}\n\nexport default function App() {\n  return (\n    <div>\n      <Badge lang=\"Java\" level=\"Pro\" />\n      <Badge lang=\"SQL\" level=\"Intermediate\" />\n      <Badge lang=\"React\" level=\"Beginner\" />\n    </div>\n  );\n}",
       "output": "[Java · Pro]  [SQL · Intermediate]  [React · Beginner]",
       "outputType": "browser",
-      "language": "jsx"
+      "language": "jsx",
+      "level": "basic",
+      "refs": [
+        {
+          "title": "react.dev: Passing Props to a Component",
+          "url": "https://react.dev/learn/passing-props-to-a-component"
+        }
+      ]
     },
     {
       "title": "State with useState",
@@ -80,7 +120,18 @@
       "code": "import { useState } from \"react\";\n\nexport default function Counter() {\n  const [count, setCount] = useState(0);\n  return (\n    <div>\n      <h2>Count: {count}</h2>\n      <button onClick={() => setCount(count + 1)}>+1</button>\n      <button onClick={() => setCount(0)}>Reset</button>\n    </div>\n  );\n}",
       "output": "## Count: 0\n[ +1 ]  [ Reset ]\n\n▶ clicked +1 three times\n## Count: 3",
       "outputType": "browser",
-      "language": "jsx"
+      "language": "jsx",
+      "level": "basic",
+      "refs": [
+        {
+          "title": "react.dev: State, a Component's Memory",
+          "url": "https://react.dev/learn/state-a-components-memory"
+        },
+        {
+          "title": "React reference: useState",
+          "url": "https://react.dev/reference/react/useState"
+        }
+      ]
     },
     {
       "title": "Handling Events",
@@ -91,10 +142,17 @@
         "event handler",
         "update state"
       ],
-      "code": "import { useState } from \"react\";\n\nexport default function Mood() {\n  const [mood, setMood] = useState(\"😐\");\n  return (\n    <div>\n      <h1>{mood}</h1>\n      <button onClick={() => setMood(\"😄\")}>Happy</button>\n      <button onClick={() => setMood(\"😴\")}>Sleepy</button>\n      <button onDoubleClick={() => setMood(\"🤯\")}>Double-click me</button>\n    </div>\n  );\n}",
+      "code": "import { useState } from \"react\";\n\nexport default function Mood() {\n  const [mood, setMood] = useState(\"😐\");\n  return (\n    <div>\n      <h1>{mood}</h1>\n      <button onClick={() => setMood(\"😄\")}>Happy</button>\n      <button onClick={() => setMood(\"😴\")}>Sleepy</button>\n      <button onDoubleClick={() => setMood(\"🤯\")}>\n        Double-click me\n      </button>\n    </div>\n  );\n}",
       "output": "# 😐\n[ Happy ] [ Sleepy ] [ Double-click me ]\n\n▶ clicked Happy\n# 😄",
       "outputType": "browser",
-      "language": "jsx"
+      "language": "jsx",
+      "level": "basic",
+      "refs": [
+        {
+          "title": "react.dev: Responding to Events",
+          "url": "https://react.dev/learn/responding-to-events"
+        }
+      ]
     },
     {
       "title": "Conditional Rendering",
@@ -105,10 +163,17 @@
         "true → Dashboard",
         "false → Login"
       ],
-      "code": "import { useState } from \"react\";\n\nexport default function Gate() {\n  const [loggedIn, setLoggedIn] = useState(false);\n  return (\n    <div>\n      {loggedIn ? <h2>Welcome back 🎉</h2> : <h2>Please log in 🔒</h2>}\n      {loggedIn && <p>You have 3 new lessons</p>}\n      <button onClick={() => setLoggedIn(!loggedIn)}>\n        {loggedIn ? \"Logout\" : \"Login\"}\n      </button>\n    </div>\n  );\n}",
+      "code": "import { useState } from \"react\";\n\nexport default function Gate() {\n  const [loggedIn, setLoggedIn] = useState(false);\n  return (\n    <div>\n      {loggedIn\n        ? <h2>Welcome back 🎉</h2>\n        : <h2>Please log in 🔒</h2>}\n      {loggedIn && <p>You have 3 new lessons</p>}\n      <button onClick={() => setLoggedIn(!loggedIn)}>\n        {loggedIn ? \"Logout\" : \"Login\"}\n      </button>\n    </div>\n  );\n}",
       "output": "## Please log in 🔒\n[ Login ]\n\n▶ clicked Login\n## Welcome back 🎉\nYou have 3 new lessons\n[ Logout ]",
       "outputType": "browser",
-      "language": "jsx"
+      "language": "jsx",
+      "level": "basic",
+      "refs": [
+        {
+          "title": "react.dev: Conditional Rendering",
+          "url": "https://react.dev/learn/conditional-rendering"
+        }
+      ]
     },
     {
       "title": "Lists & Keys",
@@ -123,7 +188,14 @@
       "code": "const books = [\n  { id: 1, title: \"Java\", icon: \"☕\" },\n  { id: 2, title: \"Database\", icon: \"🗄️\" },\n  { id: 3, title: \"React\", icon: \"⚛️\" },\n];\n\nexport default function Shelf() {\n  return (\n    <ul>\n      {books.map(b => (\n        <li key={b.id}>{b.icon} {b.title}</li>\n      ))}\n    </ul>\n  );\n}",
       "output": "• ☕ Java\n• 🗄️ Database\n• ⚛️ React",
       "outputType": "browser",
-      "language": "jsx"
+      "language": "jsx",
+      "level": "basic",
+      "refs": [
+        {
+          "title": "react.dev: Rendering Lists",
+          "url": "https://react.dev/learn/rendering-lists"
+        }
+      ]
     },
     {
       "title": "Forms (Controlled Inputs)",
@@ -138,7 +210,18 @@
       "code": "import { useState } from \"react\";\n\nexport default function Signup() {\n  const [name, setName] = useState(\"\");\n  const [done, setDone] = useState(false);\n  return (\n    <form onSubmit={e => { e.preventDefault(); setDone(true); }}>\n      <input value={name} onChange={e => setName(e.target.value)}\n             placeholder=\"Your name\" />\n      <button>Join</button>\n      <p>Preview: {name.toUpperCase()}</p>\n      {done && <p>✅ Welcome, {name}!</p>}\n    </form>\n  );\n}",
       "output": "[ Your name        ] [ Join ]\n▶ typed \"ajay\"\nPreview: AJAY\n▶ clicked Join\n✅ Welcome, ajay!",
       "outputType": "browser",
-      "language": "jsx"
+      "language": "jsx",
+      "level": "advanced",
+      "refs": [
+        {
+          "title": "react.dev: Reacting to Input with State",
+          "url": "https://react.dev/learn/reacting-to-input-with-state"
+        },
+        {
+          "title": "React DOM reference: <input>",
+          "url": "https://react.dev/reference/react-dom/components/input"
+        }
+      ]
     },
     {
       "title": "useEffect",
@@ -152,7 +235,18 @@
       "code": "import { useState, useEffect } from \"react\";\n\nexport default function Timer() {\n  const [seconds, setSeconds] = useState(0);\n  useEffect(() => {\n    const id = setInterval(() => setSeconds(s => s + 1), 1000);\n    return () => clearInterval(id);   // cleanup\n  }, []);                              // [] = run once\n  return <h2>⏱ {seconds}s on this page</h2>;\n}",
       "output": "## ⏱ 0s on this page\n▶ after 5 seconds\n## ⏱ 5s on this page",
       "outputType": "browser",
-      "language": "jsx"
+      "language": "jsx",
+      "level": "advanced",
+      "refs": [
+        {
+          "title": "react.dev: Synchronizing with Effects",
+          "url": "https://react.dev/learn/synchronizing-with-effects"
+        },
+        {
+          "title": "React reference: useEffect",
+          "url": "https://react.dev/reference/react/useEffect"
+        }
+      ]
     },
     {
       "title": "Fetching Data from an API",
@@ -165,10 +259,21 @@
         "DB",
         "JSON → UI"
       ],
-      "code": "import { useState, useEffect } from \"react\";\n\nexport default function Books() {\n  const [books, setBooks] = useState([]);\n  const [loading, setLoading] = useState(true);\n\n  useEffect(() => {\n    fetch(\"/api/books\")\n      .then(res => res.json())\n      .then(data => { setBooks(data); setLoading(false); });\n  }, []);\n\n  if (loading) return <p>Loading… ⏳</p>;\n  return books.map(b => <p key={b.slug}>{b.icon} {b.title} — {b.pageCount} pages</p>);\n}",
-      "output": "Loading… ⏳\n▶ response arrived\n☕ Java Notebook — 30 pages\n🗄️ Database Notebook — 18 pages\n⚛️ React Notebook — 16 pages",
+      "code": "import { useState, useEffect } from \"react\";\n\nexport default function Books() {\n  const [books, setBooks] = useState([]);\n  const [loading, setLoading] = useState(true);\n\n  useEffect(() => {\n    fetch(\"/api/books\")\n      .then(res => res.json())\n      .then(data => { setBooks(data); setLoading(false); });\n  }, []);\n\n  if (loading) return <p>Loading… ⏳</p>;\n  return books.map(b => (\n    <p key={b.slug}>\n      {b.icon} {b.title} — {b.pageCount} pages\n    </p>\n  ));\n}",
+      "output": "Loading… ⏳\n▶ response arrived\n☕ Java Notebook — 30 pages\n🗄️ Database Notebook — 23 pages\n⚛️ React Notebook — 21 pages",
       "outputType": "browser",
-      "language": "jsx"
+      "language": "jsx",
+      "level": "advanced",
+      "refs": [
+        {
+          "title": "react.dev: You Might Not Need an Effect",
+          "url": "https://react.dev/learn/you-might-not-need-an-effect"
+        },
+        {
+          "title": "React reference: useEffect",
+          "url": "https://react.dev/reference/react/useEffect"
+        }
+      ]
     },
     {
       "title": "useRef",
@@ -179,10 +284,21 @@
         "<input ref>",
         "ref.current.focus()"
       ],
-      "code": "import { useRef } from \"react\";\n\nexport default function Focus() {\n  const inputRef = useRef(null);\n  return (\n    <div>\n      <input ref={inputRef} placeholder=\"Click the button →\" />\n      <button onClick={() => inputRef.current.focus()}>Focus input</button>\n    </div>\n  );\n}",
+      "code": "import { useRef } from \"react\";\n\nexport default function Focus() {\n  const inputRef = useRef(null);\n  return (\n    <div>\n      <input ref={inputRef} placeholder=\"Click the button →\" />\n      <button onClick={() => inputRef.current.focus()}>\n        Focus input\n      </button>\n    </div>\n  );\n}",
       "output": "[ Click the button → ] [ Focus input ]\n▶ clicked Focus input\n[ |                  ]  ← cursor is now blinking here",
       "outputType": "browser",
-      "language": "jsx"
+      "language": "jsx",
+      "level": "advanced",
+      "refs": [
+        {
+          "title": "react.dev: Manipulating the DOM with Refs",
+          "url": "https://react.dev/learn/manipulating-the-dom-with-refs"
+        },
+        {
+          "title": "React reference: useRef",
+          "url": "https://react.dev/reference/react/useRef"
+        }
+      ]
     },
     {
       "title": "Context — Global Data",
@@ -196,7 +312,18 @@
       "code": "import { createContext, useContext } from \"react\";\n\nconst ThemeContext = createContext(\"light\");\n\nfunction Button() {\n  const theme = useContext(ThemeContext);\n  return <button className={theme}>I am {theme} 🎨</button>;\n}\n\nexport default function App() {\n  return (\n    <ThemeContext.Provider value=\"dark\">\n      <Button />\n    </ThemeContext.Provider>\n  );\n}",
       "output": "[ I am dark 🎨 ]",
       "outputType": "browser",
-      "language": "jsx"
+      "language": "jsx",
+      "level": "advanced",
+      "refs": [
+        {
+          "title": "react.dev: Passing Data Deeply with Context",
+          "url": "https://react.dev/learn/passing-data-deeply-with-context"
+        },
+        {
+          "title": "React reference: useContext",
+          "url": "https://react.dev/reference/react/useContext"
+        }
+      ]
     },
     {
       "title": "Custom Hooks",
@@ -210,7 +337,14 @@
       "code": "import { useState } from \"react\";\n\nfunction useToggle(initial = false) {\n  const [on, setOn] = useState(initial);\n  const toggle = () => setOn(v => !v);\n  return [on, toggle];\n}\n\nexport default function Lamp() {\n  const [on, toggle] = useToggle();\n  return (\n    <div>\n      <h1>{on ? \"💡\" : \"🌑\"}</h1>\n      <button onClick={toggle}>Switch</button>\n    </div>\n  );\n}",
       "output": "# 🌑\n[ Switch ]\n▶ clicked Switch\n# 💡",
       "outputType": "browser",
-      "language": "jsx"
+      "language": "jsx",
+      "level": "advanced",
+      "refs": [
+        {
+          "title": "react.dev: Reusing Logic with Custom Hooks",
+          "url": "https://react.dev/learn/reusing-logic-with-custom-hooks"
+        }
+      ]
     },
     {
       "title": "useMemo & Performance",
@@ -224,7 +358,18 @@
       "code": "import { useState, useMemo } from \"react\";\n\nexport default function Primes() {\n  const [limit, setLimit] = useState(30);\n  const [dark, setDark] = useState(false);\n\n  const primes = useMemo(() => {\n    const out = [];\n    for (let n = 2; n <= limit; n++)\n      if (out.every(p => n % p !== 0)) out.push(n);\n    return out;\n  }, [limit]);           // theme toggle won't recompute\n\n  return (\n    <div className={dark ? \"dark\" : \"\"}>\n      <p>{primes.length} primes ≤ {limit}: {primes.join(\", \")}</p>\n      <button onClick={() => setDark(!dark)}>Toggle theme</button>\n    </div>\n  );\n}",
       "output": "10 primes ≤ 30: 2, 3, 5, 7, 11, 13, 17, 19, 23, 29\n[ Toggle theme ]\n▶ toggled theme — primes NOT recalculated ⚡",
       "outputType": "browser",
-      "language": "jsx"
+      "language": "jsx",
+      "level": "advanced",
+      "refs": [
+        {
+          "title": "react.dev: Keeping Components Pure",
+          "url": "https://react.dev/learn/keeping-components-pure"
+        },
+        {
+          "title": "React reference: useMemo",
+          "url": "https://react.dev/reference/react/useMemo"
+        }
+      ]
     },
     {
       "title": "Actions & useActionState",
@@ -236,10 +381,160 @@
         "isPending",
         "new state"
       ],
-      "code": "import { useActionState } from \"react\";\n\nasync function subscribe(prev, formData) {\n  await new Promise(r => setTimeout(r, 800));   // fake API\n  return \"🎉 Subscribed: \" + formData.get(\"email\");\n}\n\nexport default function Newsletter() {\n  const [message, formAction, isPending] = useActionState(subscribe, \"\");\n  return (\n    <form action={formAction}>\n      <input name=\"email\" placeholder=\"you@mail.com\" />\n      <button disabled={isPending}>\n        {isPending ? \"Sending…\" : \"Subscribe\"}\n      </button>\n      <p>{message}</p>\n    </form>\n  );\n}",
-      "output": "[ you@mail.com ] [ Subscribe ]\n▶ submitted ajay@mail.com\n[ Sending… ]\n🎉 Subscribed: ajay@mail.com\n\nYou finished the React notebook! 🎓",
+      "code": "import { useActionState } from \"react\";\n\nasync function subscribe(prev, formData) {\n  await new Promise(r => setTimeout(r, 800));   // fake API\n  return \"🎉 Subscribed: \" + formData.get(\"email\");\n}\n\nexport default function Newsletter() {\n  const [message, formAction, isPending] =\n    useActionState(subscribe, \"\");\n  return (\n    <form action={formAction}>\n      <input name=\"email\" placeholder=\"you@mail.com\" />\n      <button disabled={isPending}>\n        {isPending ? \"Sending…\" : \"Subscribe\"}\n      </button>\n      <p>{message}</p>\n    </form>\n  );\n}",
+      "output": "[ you@mail.com ] [ Subscribe ]\n▶ submitted ajay@mail.com\n[ Sending… ]\n🎉 Subscribed: ajay@mail.com",
       "outputType": "browser",
-      "language": "jsx"
+      "language": "jsx",
+      "level": "advanced",
+      "refs": [
+        {
+          "title": "React DOM reference: <form>",
+          "url": "https://react.dev/reference/react-dom/components/form"
+        },
+        {
+          "title": "React reference: useActionState",
+          "url": "https://react.dev/reference/react/useActionState"
+        }
+      ]
+    },
+    {
+      "title": "useReducer",
+      "version": "Hooks",
+      "concept": "When many buttons change the same state in different ways, move the rules into one reducer function. Components only dispatch actions like { type: \"add\" }; the reducer takes the old state plus the action and returns the next state.",
+      "flow": [
+        "click",
+        "dispatch(action)",
+        "reducer(state, action)",
+        "new state",
+        "re-render"
+      ],
+      "code": "import { useReducer } from \"react\";\n\nfunction cartReducer(cart, action) {\n  switch (action.type) {\n    case \"add\": {\n      const n = cart[action.book] ?? 0;\n      return { ...cart, [action.book]: n + 1 };\n    }\n    case \"clear\":\n      return {};\n    default:\n      throw new Error(\"Unknown action \" + action.type);\n  }\n}\n\nexport default function Cart() {\n  const [cart, dispatch] = useReducer(cartReducer, {});\n  const add = book => dispatch({ type: \"add\", book });\n  const items = Object.entries(cart);\n  const total = items.reduce((sum, [, n]) => sum + n, 0);\n  return (\n    <div>\n      <h2>🛒 {total} items</h2>\n      <button onClick={() => add(\"Java\")}>+ Java</button>\n      <button onClick={() => add(\"SQL\")}>+ SQL</button>\n      <button onClick={() => dispatch({ type: \"clear\" })}>\n        Clear\n      </button>\n      <ul>\n        {items.map(([book, n]) => (\n          <li key={book}>{book} × {n}</li>\n        ))}\n      </ul>\n    </div>\n  );\n}",
+      "output": "## 🛒 0 items\n[ + Java ] [ + SQL ] [ Clear ]\n\n▶ clicked + Java twice, then + SQL once\n## 🛒 3 items\n• Java × 2\n• SQL × 1\n\n▶ clicked Clear\n## 🛒 0 items",
+      "outputType": "browser",
+      "language": "jsx",
+      "level": "expert",
+      "refs": [
+        {
+          "title": "react.dev: Extracting State Logic into a Reducer",
+          "url": "https://react.dev/learn/extracting-state-logic-into-a-reducer"
+        },
+        {
+          "title": "React reference: useReducer",
+          "url": "https://react.dev/reference/react/useReducer"
+        }
+      ]
+    },
+    {
+      "title": "memo & useCallback",
+      "version": "Performance",
+      "concept": "memo lets a child skip re-rendering when its props are the same as last time. Functions are new objects on every render, so pass a stable one with useCallback. Measure first; the React Compiler can add this memoization for you automatically.",
+      "flow": [
+        "parent re-renders",
+        "props equal?",
+        "yes → skip child",
+        "no → render child"
+      ],
+      "code": "import { memo, useCallback, useState } from \"react\";\n\nconst Chip = memo(function Chip({ label, onPick }) {\n  console.log(\"render Chip\", label);\n  return (\n    <button onClick={() => onPick(label)}>{label}</button>\n  );\n});\n\nexport default function Picker() {\n  const [clicks, setClicks] = useState(0);\n  const [picked, setPicked] = useState(\"none\");\n\n  // same function object on every render\n  const handlePick = useCallback(\n    label => setPicked(label), []\n  );\n\n  return (\n    <div>\n      <h2>Picked: {picked}</h2>\n      <Chip label=\"Java\" onPick={handlePick} />\n      <Chip label=\"React\" onPick={handlePick} />\n      <button onClick={() => setClicks(c => c + 1)}>\n        Clicks: {clicks}\n      </button>\n    </div>\n  );\n}",
+      "output": "## Picked: none\n[ Java ] [ React ] [ Clicks: 0 ]\nconsole: render Chip Java · render Chip React\n\n▶ clicked Clicks three times\n[ Java ] [ React ] [ Clicks: 3 ]\nconsole: (nothing, both Chips skipped ⚡)\n\n▶ clicked React\n## Picked: React",
+      "outputType": "browser",
+      "language": "jsx",
+      "level": "expert",
+      "refs": [
+        {
+          "title": "react.dev: React Compiler introduction",
+          "url": "https://react.dev/learn/react-compiler/introduction"
+        },
+        {
+          "title": "React reference: memo",
+          "url": "https://react.dev/reference/react/memo"
+        },
+        {
+          "title": "React reference: useCallback",
+          "url": "https://react.dev/reference/react/useCallback"
+        }
+      ]
+    },
+    {
+      "title": "lazy & Suspense",
+      "version": "Code splitting",
+      "concept": "lazy() loads a component's code only when it is first needed, so the first page download stays small. Wrap it in <Suspense> to show a fallback while that chunk is downloading. Declare lazy components at the top level of a module, never inside another component.",
+      "flow": [
+        "first render",
+        "import() chunk",
+        "fallback ⏳",
+        "component ready"
+      ],
+      "code": "// ── MarksChart.jsx (own file = own chunk) ──\n// export default function MarksChart() {\n//   return <ul><li>Neha 92</li><li>Ajay 88</li></ul>;\n// }\n\n// ── Report.jsx ──\nimport { lazy, Suspense, useState } from \"react\";\n\nconst MarksChart = lazy(() => import(\"./MarksChart.jsx\"));\n\nexport default function Report() {\n  const [show, setShow] = useState(false);\n  return (\n    <div>\n      <h2>📊 Marks report</h2>\n      <button onClick={() => setShow(true)}>\n        Show chart\n      </button>\n      {show && (\n        <Suspense fallback={<p>Loading chart… ⏳</p>}>\n          <MarksChart />\n        </Suspense>\n      )}\n    </div>\n  );\n}",
+      "output": "## 📊 Marks report\n[ Show chart ]\n\n▶ clicked Show chart\nLoading chart… ⏳\n\n▶ MarksChart chunk downloaded\n• Neha 92\n• Ajay 88",
+      "outputType": "browser",
+      "language": "jsx",
+      "level": "expert",
+      "refs": [
+        {
+          "title": "React reference: lazy",
+          "url": "https://react.dev/reference/react/lazy"
+        },
+        {
+          "title": "React reference: Suspense",
+          "url": "https://react.dev/reference/react/Suspense"
+        }
+      ]
+    },
+    {
+      "title": "Error Boundaries",
+      "version": "Resilience",
+      "concept": "An error boundary catches errors thrown while rendering its children and shows a fallback instead of a blank page. It is still written as a class with getDerivedStateFromError (and componentDidCatch for logging). It does not catch errors inside event handlers or async code.",
+      "flow": [
+        "child throws",
+        "boundary catches",
+        "fallback UI",
+        "rest of app works"
+      ],
+      "code": "import { Component, useState } from \"react\";\n\nclass ErrorBoundary extends Component {\n  state = { error: null };\n\n  static getDerivedStateFromError(error) {\n    return { error };              // switch to fallback\n  }\n\n  componentDidCatch(error, info) {\n    console.error(\"logged:\", error.message);\n  }\n\n  render() {\n    if (this.state.error) {\n      const msg = this.state.error.message;\n      return <p>⚠️ Profile failed: {msg}</p>;\n    }\n    return this.props.children;\n  }\n}\n\nfunction Profile({ user }) {\n  // throws while rendering when user is null\n  return <h2>👤 {user.name.toUpperCase()}</h2>;\n}\n\nexport default function App() {\n  const [user, setUser] = useState({ name: \"Ajay\" });\n  return (\n    <div>\n      <ErrorBoundary>\n        <Profile user={user} />\n      </ErrorBoundary>\n      <button onClick={() => setUser(null)}>\n        Break it\n      </button>\n    </div>\n  );\n}",
+      "output": "## 👤 AJAY\n[ Break it ]\n\n▶ clicked Break it\n⚠️ Profile failed: Cannot read properties of null (reading 'name')\n[ Break it ]\n(only the boundary's part changed, the page still works)",
+      "outputType": "browser",
+      "language": "jsx",
+      "level": "expert",
+      "refs": [
+        {
+          "title": "react.dev: Understanding Your UI as a Tree",
+          "url": "https://react.dev/learn/understanding-your-ui-as-a-tree"
+        },
+        {
+          "title": "React reference: Component (error boundaries)",
+          "url": "https://react.dev/reference/react/Component"
+        }
+      ]
+    },
+    {
+      "title": "useOptimistic",
+      "version": "React 19 (2024)",
+      "concept": "useOptimistic shows the expected result right away while a slow action is still running. When the action ends, React swaps back to the real state, so if saving fails the optimistic value simply disappears.",
+      "flow": [
+        "click",
+        "optimistic value now",
+        "server saves",
+        "real state replaces it"
+      ],
+      "code": "import {\n  useOptimistic, useState, startTransition\n} from \"react\";\n\nasync function saveLike(current) {        // fake API, 1 s\n  await new Promise(r => setTimeout(r, 1000));\n  return current + 1;\n}\n\nexport default function LikeButton() {\n  const [likes, setLikes] = useState(41);\n  const [shownLikes, addLike] = useOptimistic(\n    likes,\n    (current, amount) => current + amount\n  );\n\n  async function likeAction() {\n    addLike(1);                          // instant UI\n    const saved = await saveLike(likes);\n    startTransition(() => setLikes(saved));\n  }\n\n  return (\n    <form action={likeAction}>\n      <button>❤️ {shownLikes}</button>\n      {shownLikes !== likes && <small> saving…</small>}\n    </form>\n  );\n}",
+      "output": "[ ❤️ 41 ]\n\n▶ clicked ❤️\n[ ❤️ 42 ]  saving…\n\n▶ 1 second later: server confirmed\n[ ❤️ 42 ]\n\nYou finished the React notebook! 🎓",
+      "outputType": "browser",
+      "language": "jsx",
+      "level": "expert",
+      "refs": [
+        {
+          "title": "React reference: useOptimistic",
+          "url": "https://react.dev/reference/react/useOptimistic"
+        },
+        {
+          "title": "React reference: useTransition",
+          "url": "https://react.dev/reference/react/useTransition"
+        },
+        {
+          "title": "React reference: startTransition",
+          "url": "https://react.dev/reference/react/startTransition"
+        }
+      ]
     }
   ]
 }

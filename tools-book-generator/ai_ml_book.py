@@ -1,8 +1,10 @@
 P = []
-def page(title, version, concept, flow, code, output, out_type="terminal", run=True):
+def page(title, version, concept, flow, code, output, out_type="terminal", run=True,
+         level=None, refs=None):
     P.append(dict(title=title, version=version, concept=concept, flow=flow,
                   code=code.strip("\n"), output=output.strip("\n"), outputType=out_type,
-                  language="python", _run=run))
+                  language="python", _run=run,
+                  level=level, refs=refs or []))
 
 page("What Is Machine Learning?", "NumPy 2",
  "Normal code: you write the rule. Machine learning: you give examples and the computer finds the rule itself, then uses it on new inputs.",
@@ -20,7 +22,10 @@ print("prediction for 6 hours:", round(slope * 6 + intercept))
 """, """
 learned rule: marks = 9.0 * hours + 43.0
 prediction for 6 hours: 97
-""")
+""",
+ level='basic', refs=[
+  {"title": 'scikit-learn: Getting Started', "url": 'https://scikit-learn.org/stable/getting_started.html'},
+  {"title": 'numpy.polyfit', "url": 'https://numpy.org/doc/stable/reference/generated/numpy.polyfit.html'}])
 
 page("Data as Arrays: X and y", "NumPy 2",
  "ML data is a table: X holds one row per sample and one column per feature; y holds the answer (label) for each row.",
@@ -50,7 +55,10 @@ rows with height > 155:
 [[160  58]
  [170  68]
  [180  80]]
-""")
+""",
+ level='basic', refs=[
+  {"title": 'NumPy: Absolute Basics for Beginners', "url": 'https://numpy.org/doc/stable/user/absolute_beginners.html'},
+  {"title": 'NumPy Quickstart: Indexing & Slicing', "url": 'https://numpy.org/doc/stable/user/quickstart.html#indexing-slicing-and-iterating'}])
 
 page("Your First Model: fit → predict", "scikit-learn 1.9",
  "Every scikit-learn model works the same way: create it, call fit(X, y) to learn, then predict(new_X) to answer.",
@@ -74,7 +82,10 @@ print([names[p] for p in pred])
 """, """
 (150, 4) ['setosa', 'versicolor', 'virginica']
 ['setosa', 'virginica']
-""")
+""",
+ level='basic', refs=[
+  {"title": 'Getting Started: fit and predict', "url": 'https://scikit-learn.org/stable/getting_started.html#fitting-and-predicting-estimator-basics'},
+  {"title": 'User Guide: Nearest Neighbors', "url": 'https://scikit-learn.org/stable/modules/neighbors.html'}])
 
 page("Train/Test Split & Accuracy", "scikit-learn 1.9",
  "Never grade a model on the data it learned from. Hide part of the data as a test set and score the model on it.",
@@ -100,7 +111,10 @@ train: 112  test: 38
 first 10 predicted: [0 1 1 1 0 1 2 2 2 2]
 first 10 actual:    [0 1 1 1 0 1 2 2 2 2]
 test accuracy: 0.974
-""")
+""",
+ level='basic', refs=[
+  {"title": 'User Guide: Cross-validation', "url": 'https://scikit-learn.org/stable/modules/cross_validation.html'},
+  {"title": 'train_test_split API', "url": 'https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.train_test_split.html'}])
 
 page("Linear Regression", "scikit-learn 1.9",
  "Regression predicts a number. Linear regression learns one weight per feature plus a bias, and adds them up.",
@@ -126,7 +140,9 @@ weights per feature: [ 0.02  -0.477]
 bias (intercept):   5.98
 rent for 1000 sq ft, 4 yrs old: 24.4k
 mean abs error on training data: 0.40k
-""")
+""",
+ level='basic', refs=[
+  {"title": 'User Guide: Ordinary Least Squares', "url": 'https://scikit-learn.org/stable/modules/linear_model.html#ordinary-least-squares'}])
 
 page("Feature Scaling & Pipelines", "scikit-learn 1.9",
  "Features with big numbers drown out small ones. StandardScaler puts them on the same scale, and a Pipeline makes sure it learns only from training data.",
@@ -157,7 +173,11 @@ without scaling: 0.667
 with scaling:    0.933
 Pipeline(steps=[('standardscaler', StandardScaler()),
                 ('kneighborsclassifier', KNeighborsClassifier())])
-""")
+""",
+ level='advanced', refs=[
+  {"title": 'Getting Started: Pipelines', "url": 'https://scikit-learn.org/stable/getting_started.html#pipelines-chaining-pre-processors-and-estimators'},
+  {"title": 'User Guide: Standardization', "url": 'https://scikit-learn.org/stable/modules/preprocessing.html#standardization-or-mean-removal-and-variance-scaling'},
+  {"title": 'User Guide: Pipeline', "url": 'https://scikit-learn.org/stable/modules/compose.html#pipeline-chaining-estimators'}])
 
 page("Overfitting", "scikit-learn 1.9",
  "A model that memorises the training data scores perfectly there but no better on new data. Watch the gap between train and test score.",
@@ -182,7 +202,10 @@ depth  train   test
     5  0.993  0.937
    10  1.000  0.937
  None  1.000  0.937
-""")
+""",
+ level='basic', refs=[
+  {"title": 'User Guide: Decision Trees', "url": 'https://scikit-learn.org/stable/modules/tree.html'},
+  {"title": 'User Guide: Cross-validation', "url": 'https://scikit-learn.org/stable/modules/cross_validation.html'}])
 
 page("Cross-Validation", "scikit-learn 1.9",
  "One split can be lucky. Cross-validation trains and tests 5 times on different folds and reports the average and spread.",
@@ -206,7 +229,10 @@ for name, model in models.items():
 """, """
 logistic: [0.914 0.881 0.944 0.964 0.9  ]  mean=0.920 +/- 0.030
      knn: [0.956 0.958 0.967 0.986 0.967]  mean=0.967 +/- 0.011
-""")
+""",
+ level='advanced', refs=[
+  {"title": 'Getting Started: Model evaluation', "url": 'https://scikit-learn.org/stable/getting_started.html#model-evaluation'},
+  {"title": 'User Guide: Cross-validation', "url": 'https://scikit-learn.org/stable/modules/cross_validation.html'}])
 
 page("Linear Regression from Scratch", "NumPy 2 + scikit-learn 1.9",
  "A linear model is just weights + a bias. NumPy's least-squares solver finds the same numbers that scikit-learn does, in one line.",
@@ -231,7 +257,10 @@ print("same answer?", np.allclose(w[:2], model.coef_) and np.isclose(w[2], model
 numpy  weights: [ 3.024 -1.953] bias: 4.589
 sklearn weights: [ 3.024 -1.953] bias: 4.589
 same answer? True
-""")
+""",
+ level='advanced', refs=[
+  {"title": 'numpy.linalg.lstsq', "url": 'https://numpy.org/doc/stable/reference/generated/numpy.linalg.lstsq.html'},
+  {"title": 'User Guide: Ordinary Least Squares', "url": 'https://scikit-learn.org/stable/modules/linear_model.html#ordinary-least-squares'}])
 
 page("Logistic Regression the 1.9 Way", "scikit-learn 1.8 / 1.9 (2025-26)",
  "penalty= is deprecated: control regularisation with C (smaller = stronger) and l1_ratio (0 = L2, 1 = L1). L1 switches useless features off completely.",
@@ -257,7 +286,10 @@ for l1_ratio in [0.0, 1.0]:                          # 0 = L2 (ridge), 1 = L1 (l
 """, """
 l1_ratio=0.0: test acc 0.958, features used 30/30
 l1_ratio=1.0: test acc 0.937, features used 6/30
-""")
+""",
+ level='advanced', refs=[
+  {"title": 'User Guide: Logistic regression', "url": 'https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression'},
+  {"title": 'scikit-learn 1.8 release notes', "url": 'https://scikit-learn.org/stable/whats_new/v1.8.html'}])
 
 page("Watching Training with Callbacks", "scikit-learn 1.9 (2026, experimental)",
  "New, experimental callbacks let you watch fit() step by step: ScoringMonitor scores the model after every solver iteration.",
@@ -287,7 +319,10 @@ step 3: accuracy 0.984
 step 4: accuracy 0.982
 step 5: accuracy 0.984
 ... 19 steps in total, final accuracy 0.988
-""")
+""",
+ level='expert', refs=[
+  {"title": 'User Guide: Callbacks', "url": 'https://scikit-learn.org/stable/callbacks.html'},
+  {"title": 'scikit-learn 1.9 release notes', "url": 'https://scikit-learn.org/stable/whats_new/v1.9.html'}])
 
 page("Picking a Threshold", "scikit-learn 1.9 (2026)",
  "A classifier gives probabilities; 0.5 is only the default cut-off. metric_at_thresholds scores every threshold so you can pick the one that fits your goal.",
@@ -317,7 +352,11 @@ for t in [0.5, best]:
 """, """
 threshold 0.500: F2 0.865, cancers caught 84.9%
 threshold 0.186: F2 0.912, cancers caught 98.1%
-""")
+""",
+ level='advanced', refs=[
+  {"title": 'User Guide: Tuning the decision threshold', "url": 'https://scikit-learn.org/stable/modules/classification_threshold.html'},
+  {"title": 'metric_at_thresholds API', "url": 'https://scikit-learn.org/stable/modules/generated/sklearn.metrics.metric_at_thresholds.html'},
+  {"title": 'scikit-learn 1.9 release notes', "url": 'https://scikit-learn.org/stable/whats_new/v1.9.html'}])
 
 page("Calibrated Probabilities", "scikit-learn 1.8 (2025)",
  "Some models are over-confident: they say 99% and are wrong. Temperature scaling learns one number that softens the probabilities so they match reality.",
@@ -342,7 +381,10 @@ for name, m in [("raw", raw), ("temperature", cal)]:
 """, """
         raw: accuracy 0.836  log loss 3.396  avg top prob 0.987
 temperature: accuracy 0.853  log loss 0.599  avg top prob 0.839
-""")
+""",
+ level='expert', refs=[
+  {"title": 'User Guide: Probability calibration', "url": 'https://scikit-learn.org/stable/modules/calibration.html'},
+  {"title": 'scikit-learn 1.8 release notes', "url": 'https://scikit-learn.org/stable/whats_new/v1.8.html'}])
 
 page("Lasso: Sparse Models", "scikit-learn 1.8 (2025)",
  "With more features than samples, plain regression memorises noise. Lasso pushes most weights to exactly zero, and LassoCV picks the strength for you.",
@@ -367,7 +409,9 @@ print(f"chosen alpha: {lasso.alpha_:.3f}")
 plain linear: R2 on test 0.615, non-zero weights 200
 LassoCV:      R2 on test 0.999, non-zero weights 53
 chosen alpha: 0.381
-""")
+""",
+ level='advanced', refs=[
+  {"title": 'User Guide: Lasso', "url": 'https://scikit-learn.org/stable/modules/linear_model.html#lasso'}])
 
 page("Maps from Distances (Classical MDS)", "scikit-learn 1.8 (2025)",
  "Give ClassicalMDS only a table of distances and it rebuilds 2-D positions that keep those distances. It is dimensionality reduction from distances.",
@@ -397,7 +441,10 @@ print(f"Delhi-Mumbai on the map: {rebuilt:.0f} km (table says 1150)")
   Chennai: ( -651.6,   277.1)
 Bengaluru: ( -727.7,     4.0)
 Delhi-Mumbai on the map: 1152 km (table says 1150)
-""")
+""",
+ level='expert', refs=[
+  {"title": 'User Guide: Multi-dimensional Scaling', "url": 'https://scikit-learn.org/stable/modules/manifold.html#multi-dimensional-scaling-mds'},
+  {"title": 'ClassicalMDS API', "url": 'https://scikit-learn.org/stable/modules/generated/sklearn.manifold.ClassicalMDS.html'}])
 
 page("NumPy 2.5: Descending Sorts", "NumPy 2.5 (2026)",
  "NumPy 2.5 adds descending=True to sort and argsort, so top-k is one call with no [::-1] trick. np.fix is on its way out, so use np.trunc.",
@@ -418,7 +465,14 @@ print("trunc:", np.trunc(x))                            # use trunc instead of n
 [0.91 0.91 0.77 0.55 0.42 0.13]
 top-3 classes: ['dog', 'fox', 'bird']
 trunc: [-2. -0.  0.  2.]
-""")
+""",
+ level='expert', refs=[
+  {"title": 'numpy.sort', "url": 'https://numpy.org/doc/stable/reference/generated/numpy.sort.html'},
+  {"title": 'NumPy 2.5.0 release notes', "url": 'https://numpy.org/doc/stable/release/2.5.0-notes.html'}])
+
+# order pages basic -> advanced -> expert (stable: keeps order inside a level)
+LEVELS = ("basic", "advanced", "expert")
+P.sort(key=lambda p: LEVELS.index(p["level"]))
 
 BOOK = dict(slug="ai-ml", title="AI & Machine Learning Notebook", subtitle="ML with NumPy & scikit-learn 1.9",
             color="#7c3aed", accent="#22d3ee", icon="🤖", language="python", sortOrder=5, pages=P)

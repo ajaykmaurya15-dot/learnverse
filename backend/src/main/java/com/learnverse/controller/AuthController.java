@@ -2,20 +2,22 @@ package com.learnverse.controller;
 
 import com.learnverse.dto.Dtos.AuthRequest;
 import com.learnverse.dto.Dtos.AuthResponse;
+import com.learnverse.dto.Dtos.MeResponse;
+import com.learnverse.service.AccessService;
 import com.learnverse.service.AuthService;
 import jakarta.validation.Valid;
 import org.springframework.web.bind.annotation.*;
-
-import java.util.Map;
 
 @RestController
 @RequestMapping("/api/auth")
 public class AuthController {
 
     private final AuthService auth;
+    private final AccessService access;
 
-    public AuthController(AuthService auth) {
+    public AuthController(AuthService auth, AccessService access) {
         this.auth = auth;
+        this.access = access;
     }
 
     @PostMapping("/register")
@@ -28,9 +30,10 @@ public class AuthController {
         return auth.login(req);
     }
 
+    /** Who am I: username, role (USER/ADMIN), Expert access and the state of my access request */
     @GetMapping("/me")
-    public Map<String, String> me(@RequestHeader(value = "X-Auth-Token", required = false) String token) {
-        return Map.of("username", auth.requireUser(token).getUsername());
+    public MeResponse me(@RequestHeader(value = "X-Auth-Token", required = false) String token) {
+        return access.me(auth.requireUser(token));
     }
 
     @PostMapping("/logout")

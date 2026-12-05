@@ -1,8 +1,10 @@
 P = []
-def page(title, version, concept, flow, code, output, out_type="terminal", run=True):
+def page(title, version, concept, flow, code, output, out_type="terminal", run=True,
+         level=None, refs=None):
     P.append(dict(title=title, version=version, concept=concept, flow=flow,
                   code=code.strip("\n"), output=output.strip("\n"), outputType=out_type,
-                  language="typescript", _run=run))
+                  language="typescript", _run=run,
+                  level=level, refs=refs or []))
 
 page("Hello, TypeScript!", "TypeScript 7",
  "TypeScript is JavaScript with types. The compiler (tsc) checks your types, then turns the file into plain JavaScript that Node or a browser runs.",
@@ -15,7 +17,10 @@ console.log("Welcome to TypeScript 🔷");
 $ tsc hello.ts && node hello.js
 Hello, World!
 Welcome to TypeScript 🔷
-""")
+""",
+ level='basic', refs=[
+  {"title": 'TypeScript for the New Programmer', "url": 'https://www.typescriptlang.org/docs/handbook/typescript-from-scratch.html'},
+  {"title": 'Handbook: The Basics', "url": 'https://www.typescriptlang.org/docs/handbook/2/basic-types.html'}])
 
 page("Basic Types", "TypeScript",
  "Add a type after a colon, or let TypeScript infer it from the value. Once a variable has a type, it keeps it.",
@@ -40,7 +45,9 @@ console.log(typeof age, typeof anything);
 HELLO
 Ajay 21 true Mumbai
 number string
-""")
+""",
+ level='basic', refs=[
+  {"title": 'Handbook: Everyday Types', "url": 'https://www.typescriptlang.org/docs/handbook/2/everyday-types.html'}])
 
 page("Errors Before Running", "TypeScript",
  "The big win: mistakes are caught when you compile, not when a user clicks a button. tsc stops and points at the exact line.",
@@ -61,7 +68,10 @@ $ tsc main.ts
 main.ts(2,1): error TS2322: Type 'string' is not assignable to type 'number'.
 main.ts(7,8): error TS2345: Argument of type 'string' is not assignable to parameter of type 'number'.
 main.ts(10,18): error TS2339: Property 'nmae' does not exist on type '{ name: string; }'.
-""")
+""",
+ level='basic', refs=[
+  {"title": 'Handbook: The Basics', "url": 'https://www.typescriptlang.org/docs/handbook/2/basic-types.html'},
+  {"title": 'TypeScript in 5 Minutes', "url": 'https://www.typescriptlang.org/docs/handbook/typescript-in-5-minutes.html'}])
 
 page("Arrays & Tuples", "TypeScript",
  "An array holds many values of one type (string[]). A tuple is a fixed-length array where each position has its own type.",
@@ -85,7 +95,10 @@ console.log(lengths);
 92
 Ravi scored 88
 [ 4, 3, 10 ]
-""")
+""",
+ level='basic', refs=[
+  {"title": 'Handbook: Everyday Types', "url": 'https://www.typescriptlang.org/docs/handbook/2/everyday-types.html'},
+  {"title": 'Handbook: Object Types (tuples)', "url": 'https://www.typescriptlang.org/docs/handbook/2/objects.html'}])
 
 page("Objects & Interfaces", "TypeScript",
  "An interface describes the shape of an object: which properties it has and their types. ? marks a property optional, readonly stops changes.",
@@ -117,7 +130,10 @@ console.log(boss.name, boss.permissions);
 #1 Ajay <no email>
 #2 Neha <neha@mail.com>
 Sara [ 'delete' ]
-""")
+""",
+ level='basic', refs=[
+  {"title": 'Handbook: Object Types', "url": 'https://www.typescriptlang.org/docs/handbook/2/objects.html'},
+  {"title": 'Handbook: Everyday Types', "url": 'https://www.typescriptlang.org/docs/handbook/2/everyday-types.html'}])
 
 page("Functions", "TypeScript",
  "Type each parameter and (optionally) the return value. Parameters can be optional or have defaults, and a function's type can be written down too.",
@@ -149,7 +165,9 @@ console.log(square(7), sum(1, 2, 3, 4), multiply(6, 7));
 Hello, Ajay!
 Hi, Dr. Neha!
 49 10 42
-""")
+""",
+ level='basic', refs=[
+  {"title": 'Handbook: More on Functions', "url": 'https://www.typescriptlang.org/docs/handbook/2/functions.html'}])
 
 page("Union Types & Narrowing", "TypeScript",
  "A union (string | number) means 'one of these'. Checks like typeof, in or Array.isArray narrow it, and inside the if TypeScript knows the exact type.",
@@ -180,7 +198,10 @@ console.log(move({ fly: () => "Flying 🐦" }));
 HELLO 3.14
 5 6
 Flying 🐦
-""")
+""",
+ level='basic', refs=[
+  {"title": 'Handbook: Everyday Types', "url": 'https://www.typescriptlang.org/docs/handbook/2/everyday-types.html'},
+  {"title": 'Handbook: Narrowing', "url": 'https://www.typescriptlang.org/docs/handbook/2/narrowing.html'}])
 
 page("Literal Types & Type Aliases", "TypeScript",
  "A type can be an exact value, like \"dark\". Combine literals into a union to allow only a fixed set of values, and name any type with the type keyword.",
@@ -206,7 +227,9 @@ console.log(sizes, origin, ids);
 """, """
 Theme set to dark
 [ 'S', 'L' ] { x: 0, y: 0 } [ 101, 'A-7' ]
-""")
+""",
+ level='basic', refs=[
+  {"title": 'Handbook: Everyday Types', "url": 'https://www.typescriptlang.org/docs/handbook/2/everyday-types.html'}])
 
 page("Enums", "TypeScript",
  "An enum gives friendly names to a set of related constants. Numeric enums count up from 0; string enums store readable text.",
@@ -237,7 +260,9 @@ console.log(canLogin(Status.Blocked));
 Left
 ACTIVE
 false
-""")
+""",
+ level='basic', refs=[
+  {"title": 'Handbook: Enums', "url": 'https://www.typescriptlang.org/docs/handbook/enums.html'}])
 
 page("Classes", "TypeScript",
  "Classes get typed fields plus access modifiers: public, private and protected. A parameter property declares and sets a field in one go.",
@@ -278,7 +303,9 @@ console.log(new Circle(3).area());
 """, """
 Ajay: ₹750 at LearnBank
 28
-""")
+""",
+ level='basic', refs=[
+  {"title": 'Handbook: Classes', "url": 'https://www.typescriptlang.org/docs/handbook/2/classes.html'}])
 
 page("Generics", "TypeScript",
  "Generics are type parameters: write a function or class once with <T>, and it works for any type while keeping full type safety.",
@@ -316,7 +343,9 @@ TYPESCRIPT
 [ 'age', 21 ]
 #50
 hello [ 1, 2, 3 ]
-""")
+""",
+ level='basic', refs=[
+  {"title": 'Handbook: Generics', "url": 'https://www.typescriptlang.org/docs/handbook/2/generics.html'}])
 
 page("strictNullChecks", "TypeScript 2.0 (2016)",
  "With strict null checks, null and undefined are no longer allowed everywhere. A value that might be missing must say so in its type, and you must check it before use.",
@@ -347,7 +376,11 @@ console.log(nickname === undefined ? "no nickname yet" : nickname);
 No user with id 3
 AJAY
 no nickname yet
-""")
+""",
+ level='advanced', refs=[
+  {"title": 'Handbook: Everyday Types', "url": 'https://www.typescriptlang.org/docs/handbook/2/everyday-types.html'},
+  {"title": 'tsconfig: strictNullChecks', "url": 'https://www.typescriptlang.org/tsconfig#strictNullChecks'},
+  {"title": 'TypeScript 2.0 release notes', "url": 'https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-0.html'}])
 
 page("keyof & Mapped Types", "TypeScript 2.1 (2016)",
  "keyof turns an object type into a union of its key names. A mapped type loops over those keys to build a new type, which is how Partial and Readonly work.",
@@ -378,7 +411,10 @@ console.log(draft, getters.name(), getters.age(), frozen.age);
 """, """
 Ajay 21
 { name: 'Ravi' } Sara 24 22
-""")
+""",
+ level='advanced', refs=[
+  {"title": 'Handbook: Keyof Type Operator', "url": 'https://www.typescriptlang.org/docs/handbook/2/keyof-types.html'},
+  {"title": 'Handbook: Mapped Types', "url": 'https://www.typescriptlang.org/docs/handbook/2/mapped-types.html'}])
 
 page("Conditional Types & infer", "TypeScript 2.8 (2018)",
  "A conditional type picks a type with a test: T extends X ? A : B. Inside it, infer captures part of a type, like the element of an array or a function's return type.",
@@ -407,7 +443,10 @@ console.log(saved, nn);
 """, """
 yes no 7 done
 { name: 'Neha', level: 5 } never null
-""")
+""",
+ level='expert', refs=[
+  {"title": 'Handbook: Conditional Types', "url": 'https://www.typescriptlang.org/docs/handbook/2/conditional-types.html'},
+  {"title": 'TypeScript 2.8 release notes', "url": 'https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-8.html'}])
 
 page("Optional Chaining & ??", "TypeScript 3.7 (2019)",
  "?. stops and returns undefined if the value on its left is null or undefined, instead of crashing. ?? gives a fallback only for null or undefined, not for 0 or an empty string.",
@@ -441,7 +480,9 @@ Unknown city
 0
 Hi, I'm Neha
 undefined
-""")
+""",
+ level='advanced', refs=[
+  {"title": 'TypeScript 3.7 release notes', "url": 'https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-7.html'}])
 
 # ---- part 2 (2026-12-05, run 2) ----
 BASICS2_START = len(P)
@@ -479,7 +520,9 @@ console.log(roles.student.length, "students");
 Ajay K
 [ 'id', 'name', 'email' ] [ 'email', 'password' ]
 2 students
-""")
+""",
+ level='advanced', refs=[
+  {"title": 'Reference: Utility Types', "url": 'https://www.typescriptlang.org/docs/handbook/utility-types.html'}])
 
 page("Discriminated Unions & never", "TypeScript",
  "Give every member of a union a shared 'kind' field. A switch on it narrows to the exact shape, and assigning to never makes the compiler warn you if a case is forgotten.",
@@ -514,7 +557,9 @@ for (const s of shapes) console.log(s.kind.padEnd(6), area(s));
 circle 13
 square 9
 rect   10
-""")
+""",
+ level='advanced', refs=[
+  {"title": 'Handbook: Narrowing', "url": 'https://www.typescriptlang.org/docs/handbook/2/narrowing.html'}])
 BASICS2_END = len(P)
 
 page("Variadic & Labeled Tuples", "TypeScript 4.0 (2020)",
@@ -545,7 +590,10 @@ console.log(rest);
 [ 'Ajay', 21, 'Pune' ]
 [ 1, 'two', true ] 3
 [ 10, 'keep' ]
-""")
+""",
+ level='advanced', refs=[
+  {"title": 'Handbook: Object Types (tuples)', "url": 'https://www.typescriptlang.org/docs/handbook/2/objects.html'},
+  {"title": 'TypeScript 4.0 release notes', "url": 'https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-0.html'}])
 
 page("Template Literal Types", "TypeScript 4.1 (2020)",
  "Backtick strings work at the type level too. Combine string unions into every possible pattern, and change case with Uppercase or Capitalize.",
@@ -575,7 +623,10 @@ console.log(user.getName(), user.getAge());
 """, """
 btn-lg-blue onClick HELLO
 Neha 22
-""")
+""",
+ level='advanced', refs=[
+  {"title": 'Handbook: Template Literal Types', "url": 'https://www.typescriptlang.org/docs/handbook/2/template-literal-types.html'},
+  {"title": 'TypeScript 4.1 release notes', "url": 'https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-1.html'}])
 
 page("The satisfies Operator", "TypeScript 4.9 (2022)",
  "satisfies checks that a value matches a type without widening it. You get the safety check and still keep the exact, narrow type of each property.",
@@ -609,7 +660,9 @@ console.log(Object.keys(routes), routes.admin.auth);
 #00FF00
 [ 1, 0, 0 ]
 [ 'home', 'admin' ] true
-""")
+""",
+ level='advanced', refs=[
+  {"title": 'TypeScript 4.9 release notes', "url": 'https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-9.html'}])
 
 page("Decorators", "TypeScript 5.0 (2023)",
  "Decorators are functions you attach with @ to wrap a class or method, adding logging, timing or checks without touching its body. 5.0 supports the official JavaScript decorators, with no flag needed.",
@@ -648,7 +701,9 @@ calc.square(4);
 ← add returned 5
 → square(4)
 ← square returned 16
-""")
+""",
+ level='advanced', refs=[
+  {"title": 'TypeScript 5.0 release notes', "url": 'https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-0.html'}])
 
 page("const Type Parameters", "TypeScript 5.0 (2023)",
  "Add const before a type parameter and TypeScript infers the most exact type, such as a readonly tuple of literal values, without the caller writing 'as const'.",
@@ -677,7 +732,10 @@ console.log(loose.length, exact.length);
 """, """
 Navigating to /about
 2 2
-""")
+""",
+ level='expert', refs=[
+  {"title": 'Handbook: Generics', "url": 'https://www.typescriptlang.org/docs/handbook/2/generics.html'},
+  {"title": 'TypeScript 5.0 release notes', "url": 'https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-0.html'}])
 
 page("using: Automatic Cleanup", "TypeScript 5.2 (2023)",
  "Declare a resource with using and its [Symbol.dispose]() method runs automatically when the block ends, even if an error is thrown. No more forgotten close() calls.",
@@ -723,7 +781,9 @@ save() finished
 📄 open c.txt
 🗑️  closed c.txt
 caught: disk full
-""")
+""",
+ level='expert', refs=[
+  {"title": 'TypeScript 5.2 release notes', "url": 'https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-2.html'}])
 
 page("NoInfer", "TypeScript 5.4 (2024)",
  "NoInfer<T> tells TypeScript: don't use this argument to guess T. The type is then decided by the other arguments, and this one only gets checked against it.",
@@ -750,7 +810,9 @@ console.log(chosen);
 red
 red
 green
-""")
+""",
+ level='expert', refs=[
+  {"title": 'TypeScript 5.4 release notes', "url": 'https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-4.html'}])
 
 page("Inferred Type Predicates", "TypeScript 5.5 (2024)",
  "When a function returns a type check, TypeScript now works out that it is a type guard by itself. filter(x => x !== undefined) finally gives you a clean array type.",
@@ -776,7 +838,10 @@ console.log(pets.filter(p => p.vaccinated).map(p => p.name));
 [ 'AJAY', 'NEHA', 'RAVI' ]
 8.5
 [ 'Tom' ]
-""")
+""",
+ level='expert', refs=[
+  {"title": 'Handbook: Narrowing', "url": 'https://www.typescriptlang.org/docs/handbook/2/narrowing.html'},
+  {"title": 'TypeScript 5.5 release notes', "url": 'https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-5.html'}])
 
 page("Run .ts Directly in Node", "TypeScript 5.8 (2025)",
  "Node.js can now run .ts files by just deleting the types. The --erasableSyntaxOnly flag (5.8) makes tsc reject features that can't simply be erased, like enums, so your code stays Node-ready.",
@@ -810,7 +875,9 @@ for (const l of learners) console.log(badge(l), l.name);
 $ node main.ts
 🏆 Ajay
 🌱 Neha
-""")
+""",
+ level='advanced', refs=[
+  {"title": 'TypeScript 5.8 release notes', "url": 'https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-8.html'}])
 
 page("TypeScript 6.0: Strict by Default", "TypeScript 6.0 (2026)",
  "6.0 is the bridge to the native compiler. Safer settings are now the defaults: strict is on, module is esnext, target is the latest ES version and types is []. Old options like target es5 and baseUrl are deprecated.",
@@ -835,7 +902,9 @@ main.ts(5,16): error TS7006: Parameter 'name' implicitly has an 'any' type.
 main.ts(10,13): error TS2454: Variable 'total' is used before being assigned.
 main.ts(13,28): error TS7053: Element implicitly has an 'any' type because expression of type '"neha"' can't be used to index type '{ ajay: number; }'.
   Property 'neha' does not exist on type '{ ajay: number; }'.
-""")
+""",
+ level='expert', refs=[
+  {"title": 'TypeScript 6.0 release notes', "url": 'https://www.typescriptlang.org/docs/handbook/release-notes/typescript-6-0.html'}])
 
 page("TypeScript 7: The Native Compiler", "TypeScript 7.0 (2026)",
  "TypeScript 7 rewrote the compiler in Go. Same language, same tsc command, but full builds are about 8 to 12 times faster, and type checking runs on several threads (--checkers).",
@@ -864,7 +933,10 @@ Version 7.0.2
 $ tsc --checkers 8 main.ts && node main.js
 3 notebooks, 86 pages
 You finished the TypeScript notebook! 🎓
-""")
+""",
+ level='expert', refs=[
+  {"title": 'Announcing TypeScript 7.0', "url": 'https://devblogs.microsoft.com/typescript/announcing-typescript-7-0/'},
+  {"title": 'TypeScript 6.0 release notes', "url": 'https://www.typescriptlang.org/docs/handbook/release-notes/typescript-6-0.html'}])
 
 # move the two new basics pages so they come right after "Generics"
 _basics = P[BASICS2_START:BASICS2_END]
@@ -872,5 +944,9 @@ del P[BASICS2_START:BASICS2_END]
 _gen = next(i for i, p in enumerate(P) if p["title"] == "Generics") + 1
 P[_gen:_gen] = _basics
 
+# order pages basic -> advanced -> expert (stable: keeps order inside a level)
+LEVELS = ("basic", "advanced", "expert")
+P.sort(key=lambda p: LEVELS.index(p["level"]))
+
 BOOK = dict(slug="typescript", title="TypeScript Notebook", subtitle="From basics to TypeScript 7",
-            color="#3178c6", accent="#9cdcfe", icon="🔷", language="typescript", sortOrder=5, pages=P)
+            color="#3178c6", accent="#9cdcfe", icon="🔷", language="typescript", sortOrder=6, pages=P)

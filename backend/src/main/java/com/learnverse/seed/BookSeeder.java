@@ -78,6 +78,10 @@ public class BookSeeder implements ApplicationRunner {
             page.setCode(p.path("code").asText(""));
             page.setOutput(p.path("output").asText(""));
             page.setOutputType(p.path("outputType").asText("terminal"));
+            String level = p.path("level").asText("basic");
+            page.setLevel(level.equals("advanced") || level.equals("expert") ? level : "basic");
+            JsonNode refs = p.path("refs");
+            page.setRefs(refs.isArray() && refs.size() > 0 ? refs.toString() : null);
             book.getPages().add(page);
         }
         books.save(book);

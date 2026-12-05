@@ -1,31 +1,27 @@
-import { useRef, useState } from "react";
+import { useState } from "react";
 
 /** The 3D library: notebooks standing on a glowing shelf. The scene tilts with your mouse. */
-export default function Shelf({ books, progress, onOpen, username }) {
-  const [tilt, setTilt] = useState({ x: 0, y: 0 });
+export default function Shelf({ books, progress, onOpen, username, plan }) {
   const [opening, setOpening] = useState(null);
-  const ref = useRef(null);
-
-  const onMove = (e) => {
-    const r = ref.current.getBoundingClientRect();
-    const x = (e.clientX - r.left) / r.width - 0.5;
-    const y = (e.clientY - r.top) / r.height - 0.5;
-    setTilt({ x: y * -10, y: x * 16 });
-  };
 
   const open = (slug) => {
     setOpening(slug);
-    setTimeout(() => onOpen(slug), 650); // let the fly-out animation play
+    setTimeout(() => onOpen(slug), 350); // short open animation
   };
 
   const totalDone = Object.values(progress).reduce((s, p) => s + (p.completedPages?.length || 0), 0);
   const totalPages = books.reduce((s, b) => s + b.pageCount, 0);
 
   return (
-    <main className="shelf-page" ref={ref} onMouseMove={onMove} onMouseLeave={() => setTilt({ x: 0, y: 0 })}>
+    <main className="shelf-page">
       <section className="shelf-intro">
         <h1>{username ? `Welcome back, ${username}` : "Your coding library"} ✨</h1>
         <p>Pick a notebook. It opens right where you stopped.</p>
+        <div className="plan-explainer">
+          <span className={plan === "guest" ? "on" : ""}>🟢 Basic: free for everyone</span>
+          <span className={plan === "member" ? "on" : ""}>🔵 Advanced: free account</span>
+          <span className={plan === "expert" ? "on" : ""}>💎 Expert: on approval</span>
+        </div>
         {totalPages > 0 && (
           <div className="xp">
             <div className="xp-bar"><div style={{ width: `${(totalDone / totalPages) * 100}%` }} /></div>
@@ -35,7 +31,7 @@ export default function Shelf({ books, progress, onOpen, username }) {
       </section>
 
       <div className="scene">
-        <div className="shelf-3d" style={{ transform: `rotateX(${8 + tilt.x}deg) rotateY(${tilt.y}deg)` }}>
+        <div className="shelf-3d">
           <div className="books-row">
             {books.map((b, i) => (
               <Book3D
@@ -81,6 +77,13 @@ function Book3D({ book, index, prog, opening, dim, onClick }) {
           <div className="cover-icon">{book.icon}</div>
           <div className="cover-title">{book.title}</div>
           <div className="cover-sub">{book.subtitle}</div>
+          {(book.basicCount > 0 || book.advancedCount > 0 || book.expertCount > 0) && (
+            <div className="cover-levels">
+              <span title="Basic">🟢 {book.basicCount}</span>
+              <span title="Advanced">🔵 {book.advancedCount}</span>
+              <span title="Expert">💎 {book.expertCount}</span>
+            </div>
+          )}
           <div className="cover-foot">
             <Ring percent={percent} />
             <div className="cover-meta">

@@ -4,6 +4,7 @@ import com.learnverse.dto.Dtos.AuthRequest;
 import com.learnverse.dto.Dtos.AuthResponse;
 import com.learnverse.model.AppUser;
 import com.learnverse.repo.UserRepository;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -13,7 +14,12 @@ import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
 import java.security.SecureRandom;
+import java.util.Arrays;
 import java.util.HexFormat;
+import java.util.Locale;
+import java.util.Optional;
+import java.util.Set;
+import java.util.stream.Collectors;
 
 @Service
 public class AuthService {
@@ -22,9 +28,15 @@ public class AuthService {
     private static final int HASH_ROUNDS = 50_000;
 
     private final UserRepository users;
+    private final Set<String> adminUsernames;
 
-    public AuthService(UserRepository users) {
+    public AuthService(UserRepository users,
+                       @Value("${app.admin-usernames:}") String adminUsernames) {
         this.users = users;
+        this.adminUsernames = Arrays.stream(adminUsernames.split(","))
+                .map(s -> s.trim().toLowerCase(Locale.ROOT))
+                .filter(s -> !s.isEmpty())
+                .collect(Collectors.toUnmodifiableSet());
     }
 
     @Transactional
@@ -37,6 +49,7 @@ public class AuthService {
         u.setSalt(randomHex(16));
         u.setPasswordHash(hash(req.password(), u.getSalt()));
         u.setToken(randomHex(32));
+        syncRole(u);
         users.save(u);
         return new AuthResponse(u.getToken(), u.getUsername());
     }
@@ -49,6 +62,7 @@ public class AuthService {
                         hash(req.password(), x.getSalt()).getBytes(StandardCharsets.UTF_8)))
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Wrong username or password"));
         u.setToken(randomHex(32));
+        syncRole(u);
         return new AuthResponse(u.getToken(), u.getUsername());
     }
 
@@ -59,11 +73,39 @@ public class AuthService {
 
     /** Resolve the X-Auth-Token header to a user, or reply 401. */
     public AppUser requireUser(String token) {
-        if (token == null || token.isBlank()) {
-            throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Login required");
+        return optionalUser(token)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.UNAUTHORIZED,
+                        token == null || token.isBlank() ? "Login required" : "Session expired"));
+    }
+
+    /** The logged-in user, or empty for guests (no or unknown token). */
+    @Transactional
+    public Optional<AppUser> optionalUser(String token) {
+        if (token == null || token.isBlank()) return Optional.empty();
+        Optional<AppUser> u = users.findByToken(token);
+        u.ifPresent(this::syncRole);
+        return u;
+    }
+
+    /** Only admins (usernames listed in ADMIN_USERNAMES) may continue; others get 403. */
+    public AppUser requireAdmin(String token) {
+        AppUser u = requireUser(token);
+        if (!u.isAdmin()) {
+            throw new ResponseStatusException(HttpStatus.FORBIDDEN, "Admins only");
         }
-        return users.findByToken(token)
-                .orElseThrow(() -> new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Session expired"));
+        return u;
+    }
+
+    /** Keeps the ADMIN role in line with the ADMIN_USERNAMES setting (adding or removing it). */
+    private void syncRole(AppUser u) {
+        boolean shouldBeAdmin = adminUsernames.contains(u.getUsername().toLowerCase(Locale.ROOT));
+        if (shouldBeAdmin && !u.isAdmin()) {
+            u.setRole("ADMIN");
+            users.save(u);
+        } else if (!shouldBeAdmin && u.isAdmin()) {
+            u.setRole(null);
+            users.save(u);
+        }
     }
 
     private static String hash(String password, String salt) {

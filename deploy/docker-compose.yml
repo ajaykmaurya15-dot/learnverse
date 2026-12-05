@@ -42,6 +42,7 @@ services:
       DB_USER: ${DB_USER}
       DB_PASSWORD: ${DB_PASSWORD}
       CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost}
+      ADMIN_USERNAMES: ${ADMIN_USERNAMES:-}
       JAVA_OPTS: ${JAVA_OPTS:--XX:MaxRAMPercentage=70}
     volumes:
       - ./wallet:/wallet:ro        # only used for Oracle Autonomous Database

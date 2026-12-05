@@ -1,7 +1,7 @@
 {
   "slug": "database",
   "title": "Database Notebook",
-  "subtitle": "SQL from zero to JOINs",
+  "subtitle": "SQL from zero to window functions",
   "color": "#00758f",
   "accent": "#f29111",
   "icon": "🗄️",
@@ -21,7 +21,18 @@
       "code": "-- Your first query\nSELECT 'Hello, Database!' AS greeting;",
       "output": "mysql> SELECT 'Hello, Database!' AS greeting;\n+------------------+\n| greeting         |\n+------------------+\n| Hello, Database! |\n+------------------+\n1 row in set (0.00 sec)",
       "outputType": "terminal",
-      "language": "sql"
+      "language": "sql",
+      "level": "basic",
+      "refs": [
+        {
+          "title": "W3Schools: SQL Intro",
+          "url": "https://www.w3schools.com/sql/sql_intro.asp"
+        },
+        {
+          "title": "MySQL 8.4 Tutorial",
+          "url": "https://dev.mysql.com/doc/refman/8.4/en/tutorial.html"
+        }
+      ]
     },
     {
       "title": "CREATE TABLE",
@@ -36,7 +47,18 @@
       "code": "CREATE TABLE students (\n    id      INT PRIMARY KEY AUTO_INCREMENT,\n    name    VARCHAR(50) NOT NULL,\n    city    VARCHAR(30),\n    marks   INT DEFAULT 0\n);\n\nDESCRIBE students;",
       "output": "Query OK, 0 rows affected (0.02 sec)\n\n+-------+-------------+------+-----+---------+----------------+\n| Field | Type        | Null | Key | Default | Extra          |\n+-------+-------------+------+-----+---------+----------------+\n| id    | int         | NO   | PRI | NULL    | auto_increment |\n| name  | varchar(50) | NO   |     | NULL    |                |\n| city  | varchar(30) | YES  |     | NULL    |                |\n| marks | int         | YES  |     | 0       |                |\n+-------+-------------+------+-----+---------+----------------+",
       "outputType": "terminal",
-      "language": "sql"
+      "language": "sql",
+      "level": "basic",
+      "refs": [
+        {
+          "title": "W3Schools: CREATE TABLE",
+          "url": "https://www.w3schools.com/sql/sql_create_table.asp"
+        },
+        {
+          "title": "MySQL 8.4: CREATE TABLE",
+          "url": "https://dev.mysql.com/doc/refman/8.4/en/create-table.html"
+        }
+      ]
     },
     {
       "title": "INSERT",
@@ -50,7 +72,18 @@
       "code": "INSERT INTO students (name, city, marks) VALUES\n  ('Ajay',  'Mumbai', 88),\n  ('Neha',  'Pune',   92),\n  ('Ravi',  'Mumbai', 67),\n  ('Sara',  'Delhi',  75);",
       "output": "Query OK, 4 rows affected (0.01 sec)\nRecords: 4  Duplicates: 0  Warnings: 0",
       "outputType": "terminal",
-      "language": "sql"
+      "language": "sql",
+      "level": "basic",
+      "refs": [
+        {
+          "title": "W3Schools: INSERT INTO",
+          "url": "https://www.w3schools.com/sql/sql_insert.asp"
+        },
+        {
+          "title": "MySQL 8.4: INSERT",
+          "url": "https://dev.mysql.com/doc/refman/8.4/en/insert.html"
+        }
+      ]
     },
     {
       "title": "SELECT",
@@ -64,7 +97,18 @@
       "code": "SELECT name, marks FROM students;",
       "output": "+------+-------+\n| name | marks |\n+------+-------+\n| Ajay |    88 |\n| Neha |    92 |\n| Ravi |    67 |\n| Sara |    75 |\n+------+-------+\n4 rows in set (0.00 sec)",
       "outputType": "terminal",
-      "language": "sql"
+      "language": "sql",
+      "level": "basic",
+      "refs": [
+        {
+          "title": "W3Schools: SELECT",
+          "url": "https://www.w3schools.com/sql/sql_select.asp"
+        },
+        {
+          "title": "MySQL 8.4: SELECT",
+          "url": "https://dev.mysql.com/doc/refman/8.4/en/select.html"
+        }
+      ]
     },
     {
       "title": "WHERE — Filtering",
@@ -78,7 +122,18 @@
       "code": "SELECT name, city, marks\nFROM students\nWHERE city = 'Mumbai' AND marks > 70;",
       "output": "+------+--------+-------+\n| name | city   | marks |\n+------+--------+-------+\n| Ajay | Mumbai |    88 |\n+------+--------+-------+\n1 row in set (0.00 sec)",
       "outputType": "terminal",
-      "language": "sql"
+      "language": "sql",
+      "level": "basic",
+      "refs": [
+        {
+          "title": "W3Schools: WHERE",
+          "url": "https://www.w3schools.com/sql/sql_where.asp"
+        },
+        {
+          "title": "PostgreSQL tutorial: Querying a Table",
+          "url": "https://www.postgresql.org/docs/current/tutorial-select.html"
+        }
+      ]
     },
     {
       "title": "ORDER BY & LIMIT",
@@ -92,7 +147,18 @@
       "code": "SELECT name, marks\nFROM students\nORDER BY marks DESC\nLIMIT 3;",
       "output": "+------+-------+\n| name | marks |\n+------+-------+\n| Neha |    92 |\n| Ajay |    88 |\n| Sara |    75 |\n+------+-------+\n3 rows in set (0.00 sec)",
       "outputType": "terminal",
-      "language": "sql"
+      "language": "sql",
+      "level": "basic",
+      "refs": [
+        {
+          "title": "W3Schools: ORDER BY",
+          "url": "https://www.w3schools.com/sql/sql_orderby.asp"
+        },
+        {
+          "title": "MySQL 8.4: SELECT (ORDER BY, LIMIT)",
+          "url": "https://dev.mysql.com/doc/refman/8.4/en/select.html"
+        }
+      ]
     },
     {
       "title": "UPDATE & DELETE",
@@ -106,7 +172,22 @@
       "code": "UPDATE students SET marks = marks + 5 WHERE name = 'Ravi';\nDELETE FROM students WHERE city = 'Delhi';\nSELECT * FROM students;",
       "output": "Query OK, 1 row affected (0.01 sec)\nQuery OK, 1 row affected (0.00 sec)\n+----+------+--------+-------+\n| id | name | city   | marks |\n+----+------+--------+-------+\n|  1 | Ajay | Mumbai |    88 |\n|  2 | Neha | Pune   |    92 |\n|  3 | Ravi | Mumbai |    72 |\n+----+------+--------+-------+",
       "outputType": "terminal",
-      "language": "sql"
+      "language": "sql",
+      "level": "basic",
+      "refs": [
+        {
+          "title": "W3Schools: UPDATE",
+          "url": "https://www.w3schools.com/sql/sql_update.asp"
+        },
+        {
+          "title": "W3Schools: DELETE",
+          "url": "https://www.w3schools.com/sql/sql_delete.asp"
+        },
+        {
+          "title": "MySQL 8.4: UPDATE",
+          "url": "https://dev.mysql.com/doc/refman/8.4/en/update.html"
+        }
+      ]
     },
     {
       "title": "Aggregate Functions",
@@ -120,7 +201,18 @@
       "code": "SELECT COUNT(*)   AS students,\n       AVG(marks) AS average,\n       MAX(marks) AS topper\nFROM students;",
       "output": "+----------+---------+--------+\n| students | average | topper |\n+----------+---------+--------+\n|        3 | 84.0000 |     92 |\n+----------+---------+--------+",
       "outputType": "terminal",
-      "language": "sql"
+      "language": "sql",
+      "level": "basic",
+      "refs": [
+        {
+          "title": "W3Schools: Aggregate Functions",
+          "url": "https://www.w3schools.com/sql/sql_aggregate_functions.asp"
+        },
+        {
+          "title": "MySQL 8.4: Aggregate Functions",
+          "url": "https://dev.mysql.com/doc/refman/8.4/en/aggregate-functions.html"
+        }
+      ]
     },
     {
       "title": "GROUP BY & HAVING",
@@ -135,7 +227,22 @@
       "code": "SELECT city, COUNT(*) AS total, AVG(marks) AS avg_marks\nFROM students\nGROUP BY city\nHAVING COUNT(*) >= 1\nORDER BY avg_marks DESC;",
       "output": "+--------+-------+-----------+\n| city   | total | avg_marks |\n+--------+-------+-----------+\n| Pune   |     1 |   92.0000 |\n| Mumbai |     2 |   80.0000 |\n+--------+-------+-----------+",
       "outputType": "terminal",
-      "language": "sql"
+      "language": "sql",
+      "level": "basic",
+      "refs": [
+        {
+          "title": "W3Schools: GROUP BY",
+          "url": "https://www.w3schools.com/sql/sql_groupby.asp"
+        },
+        {
+          "title": "W3Schools: HAVING",
+          "url": "https://www.w3schools.com/sql/sql_having.asp"
+        },
+        {
+          "title": "PostgreSQL tutorial: Aggregates",
+          "url": "https://www.postgresql.org/docs/current/tutorial-agg.html"
+        }
+      ]
     },
     {
       "title": "Primary & Foreign Keys",
@@ -146,10 +253,21 @@
         "◀── links ──",
         "enrollments.student_id (FK)"
       ],
-      "code": "CREATE TABLE courses (\n    id    INT PRIMARY KEY,\n    title VARCHAR(50)\n);\nCREATE TABLE enrollments (\n    student_id INT,\n    course_id  INT,\n    FOREIGN KEY (student_id) REFERENCES students(id),\n    FOREIGN KEY (course_id)  REFERENCES courses(id)\n);\nINSERT INTO courses VALUES (1,'Java'), (2,'SQL'), (3,'React');\nINSERT INTO enrollments VALUES (1,1), (1,3), (2,2), (3,1);",
+      "code": "CREATE TABLE courses (\n    id    INT PRIMARY KEY,\n    title VARCHAR(50)\n);\nCREATE TABLE enrollments (\n    student_id INT,\n    course_id  INT,\n    FOREIGN KEY (student_id) REFERENCES students(id),\n    FOREIGN KEY (course_id)  REFERENCES courses(id)\n);\nINSERT INTO courses VALUES\n  (1,'Java'), (2,'SQL'), (3,'React');\nINSERT INTO enrollments VALUES (1,1), (1,3), (2,2), (3,1);",
       "output": "Query OK, 0 rows affected (0.03 sec)\nQuery OK, 0 rows affected (0.04 sec)\nQuery OK, 3 rows affected (0.01 sec)\nQuery OK, 4 rows affected (0.01 sec)",
       "outputType": "terminal",
-      "language": "sql"
+      "language": "sql",
+      "level": "advanced",
+      "refs": [
+        {
+          "title": "W3Schools: FOREIGN KEY",
+          "url": "https://www.w3schools.com/sql/sql_foreignkey.asp"
+        },
+        {
+          "title": "MySQL 8.4: FOREIGN KEY Constraints",
+          "url": "https://dev.mysql.com/doc/refman/8.4/en/create-table-foreign-keys.html"
+        }
+      ]
     },
     {
       "title": "INNER JOIN",
@@ -164,7 +282,18 @@
       "code": "SELECT s.name, c.title\nFROM students s\nJOIN enrollments e ON e.student_id = s.id\nJOIN courses c     ON c.id = e.course_id\nORDER BY s.name;",
       "output": "+------+-------+\n| name | title |\n+------+-------+\n| Ajay | Java  |\n| Ajay | React |\n| Neha | SQL   |\n| Ravi | Java  |\n+------+-------+",
       "outputType": "terminal",
-      "language": "sql"
+      "language": "sql",
+      "level": "advanced",
+      "refs": [
+        {
+          "title": "W3Schools: INNER JOIN",
+          "url": "https://www.w3schools.com/sql/sql_join_inner.asp"
+        },
+        {
+          "title": "MySQL 8.4: JOIN Clause",
+          "url": "https://dev.mysql.com/doc/refman/8.4/en/join.html"
+        }
+      ]
     },
     {
       "title": "LEFT JOIN",
@@ -178,7 +307,18 @@
       "code": "SELECT c.title, COUNT(e.student_id) AS learners\nFROM courses c\nLEFT JOIN enrollments e ON e.course_id = c.id\nGROUP BY c.title;",
       "output": "+-------+----------+\n| title | learners |\n+-------+----------+\n| Java  |        2 |\n| SQL   |        1 |\n| React |        1 |\n+-------+----------+",
       "outputType": "terminal",
-      "language": "sql"
+      "language": "sql",
+      "level": "advanced",
+      "refs": [
+        {
+          "title": "W3Schools: LEFT JOIN",
+          "url": "https://www.w3schools.com/sql/sql_join_left.asp"
+        },
+        {
+          "title": "PostgreSQL tutorial: Joins",
+          "url": "https://www.postgresql.org/docs/current/tutorial-join.html"
+        }
+      ]
     },
     {
       "title": "Subqueries",
@@ -192,7 +332,18 @@
       "code": "SELECT name, marks\nFROM students\nWHERE marks > (SELECT AVG(marks) FROM students);",
       "output": "+------+-------+\n| name | marks |\n+------+-------+\n| Ajay |    88 |\n| Neha |    92 |\n+------+-------+",
       "outputType": "terminal",
-      "language": "sql"
+      "language": "sql",
+      "level": "advanced",
+      "refs": [
+        {
+          "title": "W3Schools: ANY and ALL",
+          "url": "https://www.w3schools.com/sql/sql_any_all.asp"
+        },
+        {
+          "title": "MySQL 8.4: Subqueries",
+          "url": "https://dev.mysql.com/doc/refman/8.4/en/subqueries.html"
+        }
+      ]
     },
     {
       "title": "Indexes",
@@ -206,7 +357,22 @@
       "code": "CREATE INDEX idx_students_city ON students(city);\n\nEXPLAIN SELECT * FROM students WHERE city = 'Mumbai';",
       "output": "+----+-------------+----------+------+-------------------+------+\n| id | select_type | table    | type | key               | rows |\n+----+-------------+----------+------+-------------------+------+\n|  1 | SIMPLE      | students | ref  | idx_students_city |    2 |\n+----+-------------+----------+------+-------------------+------+",
       "outputType": "terminal",
-      "language": "sql"
+      "language": "sql",
+      "level": "advanced",
+      "refs": [
+        {
+          "title": "Use The Index, Luke: Anatomy of an Index",
+          "url": "https://use-the-index-luke.com/sql/anatomy"
+        },
+        {
+          "title": "MySQL 8.4: How MySQL Uses Indexes",
+          "url": "https://dev.mysql.com/doc/refman/8.4/en/mysql-indexes.html"
+        },
+        {
+          "title": "MySQL 8.4: CREATE INDEX",
+          "url": "https://dev.mysql.com/doc/refman/8.4/en/create-index.html"
+        }
+      ]
     },
     {
       "title": "Transactions (ACID)",
@@ -218,10 +384,21 @@
         "step 2",
         "COMMIT ✅ / ROLLBACK ↩"
       ],
-      "code": "CREATE TABLE wallet (name VARCHAR(20), balance INT);\nINSERT INTO wallet VALUES ('Ajay', 500), ('Neha', 100);\n\nSTART TRANSACTION;\nUPDATE wallet SET balance = balance - 200 WHERE name = 'Ajay';\nUPDATE wallet SET balance = balance + 200 WHERE name = 'Neha';\nCOMMIT;\n\nSELECT * FROM wallet;",
+      "code": "CREATE TABLE wallet (name VARCHAR(20), balance INT);\nINSERT INTO wallet VALUES ('Ajay', 500), ('Neha', 100);\n\nSTART TRANSACTION;\nUPDATE wallet SET balance = balance - 200\nWHERE name = 'Ajay';\nUPDATE wallet SET balance = balance + 200\nWHERE name = 'Neha';\nCOMMIT;\n\nSELECT * FROM wallet;",
       "output": "+------+---------+\n| name | balance |\n+------+---------+\n| Ajay |     300 |\n| Neha |     300 |\n+------+---------+",
       "outputType": "terminal",
-      "language": "sql"
+      "language": "sql",
+      "level": "advanced",
+      "refs": [
+        {
+          "title": "PostgreSQL tutorial: Transactions",
+          "url": "https://www.postgresql.org/docs/current/tutorial-transactions.html"
+        },
+        {
+          "title": "MySQL 8.4: START TRANSACTION, COMMIT, ROLLBACK",
+          "url": "https://dev.mysql.com/doc/refman/8.4/en/commit.html"
+        }
+      ]
     },
     {
       "title": "Views",
@@ -235,7 +412,18 @@
       "code": "CREATE VIEW toppers AS\nSELECT name, marks FROM students WHERE marks >= 85;\n\nSELECT * FROM toppers;",
       "output": "+------+-------+\n| name | marks |\n+------+-------+\n| Ajay |    88 |\n| Neha |    92 |\n+------+-------+",
       "outputType": "terminal",
-      "language": "sql"
+      "language": "sql",
+      "level": "advanced",
+      "refs": [
+        {
+          "title": "W3Schools: Views",
+          "url": "https://www.w3schools.com/sql/sql_view.asp"
+        },
+        {
+          "title": "MySQL 8.4: CREATE VIEW",
+          "url": "https://dev.mysql.com/doc/refman/8.4/en/create-view.html"
+        }
+      ]
     },
     {
       "title": "Normalization",
@@ -246,10 +434,21 @@
         "split by entity",
         "linked by keys"
       ],
-      "code": "-- ❌ Before: city info repeated on every row\n-- orders(id, customer, customer_city, product, price)\n\n-- ✅ After: each fact lives in one place\nCREATE TABLE customers (id INT PRIMARY KEY, name VARCHAR(40), city VARCHAR(30));\nCREATE TABLE products  (id INT PRIMARY KEY, name VARCHAR(40), price INT);\nCREATE TABLE orders (\n  id INT PRIMARY KEY,\n  customer_id INT REFERENCES customers(id),\n  product_id  INT REFERENCES products(id)\n);",
+      "code": "-- ❌ Before: city info repeated on every row\n-- orders(id, customer, customer_city, product, price)\n\n-- ✅ After: each fact lives in one place\nCREATE TABLE customers (\n  id INT PRIMARY KEY, name VARCHAR(40), city VARCHAR(30)\n);\nCREATE TABLE products (\n  id INT PRIMARY KEY, name VARCHAR(40), price INT\n);\nCREATE TABLE orders (\n  id INT PRIMARY KEY,\n  customer_id INT,\n  product_id  INT,\n  FOREIGN KEY (customer_id) REFERENCES customers(id),\n  FOREIGN KEY (product_id)  REFERENCES products(id)\n);",
       "output": "Query OK, 0 rows affected (0.02 sec)\nQuery OK, 0 rows affected (0.02 sec)\nQuery OK, 0 rows affected (0.03 sec)\n-- 3 clean tables, zero duplicated facts ✅",
       "outputType": "terminal",
-      "language": "sql"
+      "language": "sql",
+      "level": "advanced",
+      "refs": [
+        {
+          "title": "Wikipedia: Database normalization",
+          "url": "https://en.wikipedia.org/wiki/Database_normalization"
+        },
+        {
+          "title": "PostgreSQL tutorial: Foreign Keys",
+          "url": "https://www.postgresql.org/docs/current/tutorial-fk.html"
+        }
+      ]
     },
     {
       "title": "Connecting from Java (JDBC)",
@@ -261,10 +460,164 @@
         "Database",
         "ResultSet"
       ],
-      "code": "import java.sql.*;\n\npublic class Db {\n    public static void main(String[] args) throws Exception {\n        String url = \"jdbc:mysql://localhost:3306/learnverse\";\n        try (Connection con = DriverManager.getConnection(url, \"root\", \"secret\");\n             PreparedStatement ps = con.prepareStatement(\n                 \"SELECT name, marks FROM students WHERE marks > ?\")) {\n            ps.setInt(1, 80);\n            ResultSet rs = ps.executeQuery();\n            while (rs.next())\n                System.out.println(rs.getString(\"name\") + \" → \" + rs.getInt(\"marks\"));\n        }\n    }\n}",
+      "code": "import java.sql.*;\n\npublic class Db {\n    public static void main(String[] args) throws Exception {\n        String url = \"jdbc:mysql://localhost:3306/learnverse\";\n        String sql = \"SELECT name, marks FROM students\"\n                   + \" WHERE marks > ?\";\n        try (Connection con =\n                 DriverManager.getConnection(url, \"root\", \"secret\");\n             PreparedStatement ps = con.prepareStatement(sql)) {\n            ps.setInt(1, 80);\n            ResultSet rs = ps.executeQuery();\n            while (rs.next())\n                System.out.println(rs.getString(\"name\")\n                    + \" → \" + rs.getInt(\"marks\"));\n        }\n    }\n}",
       "output": "$ java Db.java\nAjay → 88\nNeha → 92",
       "outputType": "terminal",
-      "language": "java"
+      "language": "java",
+      "level": "advanced",
+      "refs": [
+        {
+          "title": "Oracle Java Tutorials: JDBC Basics",
+          "url": "https://docs.oracle.com/javase/tutorial/jdbc/basics/index.html"
+        },
+        {
+          "title": "Connector/J: Connecting with DriverManager",
+          "url": "https://dev.mysql.com/doc/connector-j/en/connector-j-usagenotes-connect-drivermanager.html"
+        }
+      ]
+    },
+    {
+      "title": "Window Functions",
+      "version": "MySQL 8+",
+      "concept": "A window function computes a value for each row from a group of related rows, without collapsing them like GROUP BY. OVER (...) defines that group: ORDER BY sets the order, PARTITION BY splits rows into separate windows.",
+      "flow": [
+        "rows",
+        "OVER (ORDER BY …)",
+        "value per row",
+        "rows kept"
+      ],
+      "code": "-- two more students join (they get ids 5 and 6)\nINSERT INTO students (name, city, marks) VALUES\n  ('Kiran', 'Pune',  92),\n  ('Meera', 'Delhi', 81);\n\n-- ranking + running total over the whole class\nSELECT name, marks,\n  ROW_NUMBER() OVER (ORDER BY marks DESC, name) AS row_no,\n  RANK()       OVER (ORDER BY marks DESC)       AS rnk,\n  SUM(marks)   OVER (ORDER BY marks DESC, name\n                     ROWS UNBOUNDED PRECEDING) AS running\nFROM students\nORDER BY row_no;\n\n-- PARTITION BY: a separate window per city\nSELECT name, city, marks,\n  AVG(marks) OVER (PARTITION BY city) AS city_avg\nFROM students\nORDER BY city, marks DESC, name;",
+      "output": "Query OK, 2 rows affected (0.01 sec)\nRecords: 2  Duplicates: 0  Warnings: 0\n\n+-------+-------+--------+-----+---------+\n| name  | marks | row_no | rnk | running |\n+-------+-------+--------+-----+---------+\n| Kiran |    92 |      1 |   1 |      92 |\n| Neha  |    92 |      2 |   1 |     184 |\n| Ajay  |    88 |      3 |   3 |     272 |\n| Meera |    81 |      4 |   4 |     353 |\n| Ravi  |    72 |      5 |   5 |     425 |\n+-------+-------+--------+-----+---------+\n5 rows in set (0.00 sec)\n\n+-------+--------+-------+----------+\n| name  | city   | marks | city_avg |\n+-------+--------+-------+----------+\n| Meera | Delhi  |    81 |  81.0000 |\n| Ajay  | Mumbai |    88 |  80.0000 |\n| Ravi  | Mumbai |    72 |  80.0000 |\n| Kiran | Pune   |    92 |  92.0000 |\n| Neha  | Pune   |    92 |  92.0000 |\n+-------+--------+-------+----------+\n5 rows in set (0.00 sec)\n\n-- RANK: ties share a number, next one is skipped (1,1,3)",
+      "outputType": "terminal",
+      "language": "sql",
+      "level": "expert",
+      "refs": [
+        {
+          "title": "PostgreSQL tutorial: Window Functions",
+          "url": "https://www.postgresql.org/docs/current/tutorial-window.html"
+        },
+        {
+          "title": "MySQL 8.4: Window Function Concepts and Syntax",
+          "url": "https://dev.mysql.com/doc/refman/8.4/en/window-functions-usage.html"
+        },
+        {
+          "title": "MySQL 8.4: Window Function Descriptions",
+          "url": "https://dev.mysql.com/doc/refman/8.4/en/window-function-descriptions.html"
+        }
+      ]
+    },
+    {
+      "title": "CTEs (WITH)",
+      "version": "MySQL 8+",
+      "concept": "A Common Table Expression gives a sub-result a name with WITH, so a long query reads top to bottom in steps. Here step 1 ranks students inside each city, step 2 keeps only the toppers.",
+      "flow": [
+        "WITH ranked AS (…)",
+        "named result",
+        "SELECT … FROM ranked",
+        "final rows"
+      ],
+      "code": "-- step 1: rank students inside each city\nWITH ranked AS (\n  SELECT name, city, marks,\n         RANK() OVER (PARTITION BY city\n                      ORDER BY marks DESC) AS pos\n  FROM students\n)\n-- step 2: keep the number 1 of every city\nSELECT city, name, marks\nFROM ranked\nWHERE pos = 1\nORDER BY city, name;",
+      "output": "+--------+-------+-------+\n| city   | name  | marks |\n+--------+-------+-------+\n| Delhi  | Meera |    81 |\n| Mumbai | Ajay  |    88 |\n| Pune   | Kiran |    92 |\n| Pune   | Neha  |    92 |\n+--------+-------+-------+\n4 rows in set (0.00 sec)\n\n-- Pune has a tie, so both toppers are kept",
+      "outputType": "terminal",
+      "language": "sql",
+      "level": "expert",
+      "refs": [
+        {
+          "title": "PostgreSQL: WITH Queries (CTEs)",
+          "url": "https://www.postgresql.org/docs/current/queries-with.html"
+        },
+        {
+          "title": "MySQL 8.4: WITH (Common Table Expressions)",
+          "url": "https://dev.mysql.com/doc/refman/8.4/en/with.html"
+        }
+      ]
+    },
+    {
+      "title": "Recursive CTEs",
+      "version": "MySQL 8+",
+      "concept": "WITH RECURSIVE walks a hierarchy such as a category tree. An anchor query picks the starting rows; the recursive part joins back to the CTE again and again until no new rows appear.",
+      "flow": [
+        "anchor: root rows",
+        "join children",
+        "repeat",
+        "no new rows → stop"
+      ],
+      "code": "CREATE TABLE topics (\n  id INT PRIMARY KEY, name VARCHAR(30), parent_id INT\n);\nINSERT INTO topics VALUES\n  (1,'Programming',NULL), (2,'Java',1), (3,'Spring',2),\n  (4,'Web',1), (5,'React',4), (6,'SQL',1);\n\nWITH RECURSIVE tree AS (\n  -- anchor: the root topic\n  SELECT id, name, 0 AS depth,\n         CAST(name AS CHAR(200)) AS path\n  FROM topics WHERE parent_id IS NULL\n  UNION ALL\n  -- recursive step: children of rows found so far\n  SELECT t.id, t.name, tree.depth + 1,\n         CONCAT(tree.path, ' > ', t.name)\n  FROM topics t\n  JOIN tree ON t.parent_id = tree.id\n)\nSELECT CONCAT(REPEAT('  ', depth), name) AS topic, depth\nFROM tree\nORDER BY path;",
+      "output": "Query OK, 0 rows affected (0.02 sec)\nQuery OK, 6 rows affected (0.01 sec)\nRecords: 6  Duplicates: 0  Warnings: 0\n\n+-------------+-------+\n| topic       | depth |\n+-------------+-------+\n| Programming |     0 |\n|   Java      |     1 |\n|     Spring  |     2 |\n|   SQL       |     1 |\n|   Web       |     1 |\n|     React   |     2 |\n+-------------+-------+\n6 rows in set (0.00 sec)\n\n-- CAST(... AS CHAR(200)) makes path wide enough to grow",
+      "outputType": "terminal",
+      "language": "sql",
+      "level": "expert",
+      "refs": [
+        {
+          "title": "PostgreSQL: WITH Queries (recursive)",
+          "url": "https://www.postgresql.org/docs/current/queries-with.html"
+        },
+        {
+          "title": "MySQL 8.4: Recursive Common Table Expressions",
+          "url": "https://dev.mysql.com/doc/refman/8.4/en/with.html"
+        }
+      ]
+    },
+    {
+      "title": "EXPLAIN & Composite Indexes",
+      "version": "Performance",
+      "concept": "A composite index on (city, marks) is sorted by city first, then by marks. MySQL can use it only when the query filters on the leftmost column(s): the leftmost-prefix rule. EXPLAIN shows whether an index is used (key) and how many rows are examined.",
+      "flow": [
+        "CREATE INDEX (city, marks)",
+        "EXPLAIN query",
+        "key used?",
+        "rows examined"
+      ],
+      "code": "CREATE INDEX idx_city_marks ON students (city, marks);\n\n-- 1) filters on city (leftmost column) ✅\nEXPLAIN SELECT name FROM students\nWHERE city = 'Pune' AND marks > 80;\n\n-- 2) skips city, filters only on marks ❌\nEXPLAIN SELECT name FROM students\nWHERE marks > 80;",
+      "output": "Query OK, 0 rows affected (0.05 sec)\n\n-- illustrative output, columns trimmed for small screens\n+-------+----------------+---------+------+-----------------------+\n| type  | key            | key_len | rows | Extra                 |\n+-------+----------------+---------+------+-----------------------+\n| range | idx_city_marks | 128     |    2 | Using index condition |\n+-------+----------------+---------+------+-----------------------+\n\n+------+------+---------+------+-------------+\n| type | key  | key_len | rows | Extra       |\n+------+------+---------+------+-------------+\n| ALL  | NULL | NULL    |    5 | Using where |\n+------+------+---------+------+-------------+\n\n-- type ALL + key NULL = full table scan.\n-- Rule: an index on (a, b) helps WHERE a = …\n--       and WHERE a = … AND b …,\n--       but not WHERE b … alone.",
+      "outputType": "terminal",
+      "language": "sql",
+      "level": "expert",
+      "refs": [
+        {
+          "title": "Use The Index, Luke: Column order in multi-column indexes",
+          "url": "https://use-the-index-luke.com/sql/where-clause/the-equals-operator/concatenated-keys"
+        },
+        {
+          "title": "MySQL 8.4: Multiple-Column Indexes",
+          "url": "https://dev.mysql.com/doc/refman/8.4/en/multiple-column-indexes.html"
+        },
+        {
+          "title": "MySQL 8.4: EXPLAIN Output Format",
+          "url": "https://dev.mysql.com/doc/refman/8.4/en/explain-output.html"
+        }
+      ]
+    },
+    {
+      "title": "Isolation Levels & Locking",
+      "version": "Concurrency",
+      "concept": "When two sessions use the same rows at once, the isolation level decides what each one sees. InnoDB's default, REPEATABLE READ, gives a transaction a stable snapshot. SELECT … FOR UPDATE reads the latest data and locks the row, so other writers wait until COMMIT (or time out after innodb_lock_wait_timeout).",
+      "flow": [
+        "A: snapshot read",
+        "B: commits change",
+        "A: FOR UPDATE locks",
+        "B waits ⏳",
+        "A: COMMIT → B runs"
+      ],
+      "code": "-- wallet from the Transactions page: Ajay 300, Neha 300\n-- Two connections: Session A and Session B\n\n-- [A] default level is REPEATABLE READ\nSTART TRANSACTION;\nSELECT balance FROM wallet WHERE name = 'Ajay';\n\n-- [B] autocommit: saved immediately\nUPDATE wallet SET balance = 250 WHERE name = 'Ajay';\n\n-- [A] same query, same snapshot\nSELECT balance FROM wallet WHERE name = 'Ajay';\n\n-- [A] locking read: latest value + row lock\nSELECT balance FROM wallet\nWHERE name = 'Ajay' FOR UPDATE;\nUPDATE wallet SET balance = balance - 50\nWHERE name = 'Ajay';\n\n-- [B] tries to write the same row\nUPDATE wallet SET balance = balance + 10\nWHERE name = 'Ajay';\n\n-- [A]\nCOMMIT;\n\n-- [B] after its update finishes\nSELECT * FROM wallet;",
+      "output": "-- illustrative two-session timeline\n[A] +---------+\n    | balance |\n    +---------+\n    |     300 |\n    +---------+\n[B] Query OK, 1 row affected (0.00 sec)\n[A] |     300 |   <- B's commit is invisible\n[A] |     250 |   <- FOR UPDATE sees latest\n[A] Query OK, 1 row affected (0.00 sec)\n[B] ... waiting for A's row lock ⏳\n[A] Query OK, 0 rows affected (0.00 sec)\n[B] Query OK, 1 row affected (6.42 sec)\n[B] +------+---------+\n    | name | balance |\n    +------+---------+\n    | Ajay |     210 |\n    | Neha |     300 |\n    +------+---------+\n\n-- 250 - 50 = 200 by A, then + 10 by B = 210:\n-- no update was lost.",
+      "outputType": "terminal",
+      "language": "sql",
+      "level": "expert",
+      "refs": [
+        {
+          "title": "PostgreSQL: Transaction Isolation",
+          "url": "https://www.postgresql.org/docs/current/transaction-iso.html"
+        },
+        {
+          "title": "MySQL 8.4: Transaction Isolation Levels",
+          "url": "https://dev.mysql.com/doc/refman/8.4/en/innodb-transaction-isolation-levels.html"
+        },
+        {
+          "title": "MySQL 8.4: Locking Reads",
+          "url": "https://dev.mysql.com/doc/refman/8.4/en/innodb-locking-reads.html"
+        }
+      ]
     }
   ]
 }

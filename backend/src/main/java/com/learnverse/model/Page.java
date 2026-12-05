@@ -45,6 +45,14 @@ public class Page {
     @Column(length = 20)
     private String outputType;
 
+    /** "basic" (guests), "advanced" (logged-in users) or "expert" (approved users) */
+    @Column(name = "page_level", length = 20)
+    private String level;
+
+    /** "Learn more" links as a JSON array: [{"title": "...", "url": "https://..."}] */
+    @Column(length = 2000)
+    private String refs;
+
     public Long getId() { return id; }
     public Book getBook() { return book; }
     public void setBook(Book book) { this.book = book; }
@@ -66,4 +74,8 @@ public class Page {
     public void setOutput(String output) { this.output = output; }
     public String getOutputType() { return outputType; }
     public void setOutputType(String outputType) { this.outputType = outputType; }
+    public String getLevel() { return level == null ? "basic" : level; }
+    public void setLevel(String level) { this.level = level; }
+    public String getRefs() { return refs; }
+    public void setRefs(String refs) { this.refs = refs; }
 }

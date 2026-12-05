@@ -32,6 +32,8 @@ CREATE TABLE IF NOT EXISTS pages (
   code        VARCHAR(4000),
   output      VARCHAR(3000),
   output_type VARCHAR(20),      -- terminal | browser
+  page_level  VARCHAR(20),      -- basic (guests) | advanced (logged in) | expert (approved users)
+  refs        VARCHAR(2000),    -- "learn more" links, JSON: [{"title":..,"url":..}]
   UNIQUE (book_id, page_number),
   FOREIGN KEY (book_id) REFERENCES books(id)
 );
@@ -43,7 +45,22 @@ CREATE TABLE IF NOT EXISTS app_users (
   password_hash VARCHAR(100) NOT NULL,
   salt          VARCHAR(40)  NOT NULL,
   token         VARCHAR(64)  UNIQUE,
-  created_at    TIMESTAMP(6)
+  created_at    TIMESTAMP(6),
+  role          VARCHAR(20),  -- ADMIN for usernames listed in ADMIN_USERNAMES
+  expert_access BIT           -- 1 once an admin approved Expert access
+);
+
+-- Requests for Expert access, approved or rejected on the Admin page
+CREATE TABLE IF NOT EXISTS access_requests (
+  id          BIGINT AUTO_INCREMENT PRIMARY KEY,
+  user_id     BIGINT NOT NULL,
+  message     VARCHAR(500),
+  status      VARCHAR(20) NOT NULL,   -- PENDING | APPROVED | REJECTED
+  admin_note  VARCHAR(500),
+  created_at  TIMESTAMP(6),
+  decided_at  TIMESTAMP(6),
+  decided_by  VARCHAR(40),
+  FOREIGN KEY (user_id) REFERENCES app_users(id)
 );
 
 -- The checkpoint: where each user is in each book

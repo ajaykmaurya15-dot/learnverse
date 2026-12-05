@@ -4,11 +4,12 @@ import CodeBlock from "./CodeBlock.jsx";
 import OutputPanel from "./OutputPanel.jsx";
 import FlowVisual from "./FlowVisual.jsx";
 import Confetti from "./Confetti.jsx";
+import LockedPage, { levelInfo } from "./LockedPage.jsx";
 
 const FLIP_MS = 700;
 
 /** An open notebook: left page = concept + visual, right page = code + output. Pages flip in 3D. */
-export default function Notebook({ slug, saved, onClose, onProgress }) {
+export default function Notebook({ slug, saved, me, plan, onClose, onProgress, onSignIn, onAccessChanged }) {
   const [book, setBook] = useState(null);
   const [error, setError] = useState("");
   const [page, setPage] = useState(saved?.currentPage || 0);
@@ -22,10 +23,10 @@ export default function Notebook({ slug, saved, onClose, onProgress }) {
   const [celebrate, setCelebrate] = useState(false);
   const wasComplete = useRef(null);
 
-  // Load the book
+  // Load the book (again, in place, if the visitor's plan changes, e.g. Expert approved)
   useEffect(() => {
     api.getBook(slug).then(setBook).catch((e) => setError(e.message));
-  }, [slug]);
+  }, [slug, plan]);
 
   // Hide the toast after a moment
   useEffect(() => {
@@ -78,7 +79,7 @@ export default function Notebook({ slug, saved, onClose, onProgress }) {
     (target) => {
       if (!book || flip || target === page || target < 0 || target >= book.pages.length) return;
       const dir = target > page ? "next" : "prev";
-      if (dir === "next") markDone(page); // moving on = you've seen it
+      if (dir === "next" && !book.pages[page]?.locked) markDone(page); // moving on = you've seen it
       setFlip(dir);
       setTocOpen(false);
       setTimeout(() => {
@@ -142,10 +143,12 @@ export default function Notebook({ slug, saved, onClose, onProgress }) {
           </div>
         </div>
         <span className={`save-state ${saveState}`}>
-          {saveState === "saved" ? "☁ Checkpoint saved" : saveState === "saving" ? "⟳ Saving…" : "⚠ Not saved"}
+          {saveState === "error" ? "⚠ Not saved" : "☁ Progress saved"}
         </span>
         <button className="btn ghost" onClick={() => setTocOpen((v) => !v)}>☰ Contents</button>
       </div>
+
+      <LevelLegend pages={book.pages} />
 
       <div className="book-wrap" onTouchStart={onTouchStart} onTouchEnd={onTouchEnd}>
         <button className="nav-arrow left" onClick={() => goTo(page - 1)} disabled={page === 0} aria-label="Previous page">‹</button>
@@ -159,13 +162,32 @@ export default function Notebook({ slug, saved, onClose, onProgress }) {
               <span className="chip">{p.version}</span>
               <span className="page-no">Page {page + 1} / {total}</span>
             </div>
+            <LevelBadge level={p.level} locked={p.locked} />
             <h2 className="concept-title">
               {done.has(page) && <span className="done-badge" title="Completed">✓</span>}
               {p.title}
             </h2>
-            <p className="concept">{p.concept}</p>
-            <div className="visual-label">👁 How it works</div>
-            <FlowVisual key={page} steps={p.flow} color={book.color} />
+            {p.locked ? (
+              <p className="concept locked-concept">{levelInfo(p.level).teaser}</p>
+            ) : (
+              <>
+                <p className="concept">{p.concept}</p>
+                <div className="visual-label">👁 How it works</div>
+                <FlowVisual key={page} steps={p.flow} color={book.color} />
+                {p.refs?.length > 0 && (
+                  <div className="refs">
+                    <div className="visual-label">📚 Learn more</div>
+                    <ul>
+                      {p.refs.map((r, i) => (
+                        <li key={i}>
+                          <a href={r.url} target="_blank" rel="noopener noreferrer">{r.title} ↗</a>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+              </>
+            )}
             <div className="leaf-foot">
               <span>{book.icon} {book.title}</span>
               <span>{page * 2 + 1}</span>
@@ -174,6 +196,10 @@ export default function Notebook({ slug, saved, onClose, onProgress }) {
 
           {/* RIGHT PAGE: code + output */}
           <section className="leaf right">
+            {p.locked ? (
+              <LockedPage level={p.level} plan={plan} me={me} onSignIn={onSignIn} onAccessChanged={onAccessChanged} />
+            ) : (
+            <>
             <CodeBlock
               code={p.code}
               language={p.language}
@@ -198,6 +224,8 @@ export default function Notebook({ slug, saved, onClose, onProgress }) {
                 markDone(page);
               }}
             />
+            </>
+            )}
             <div className="leaf-foot">
               <span>← → keys or swipe to flip</span>
               <span>{page * 2 + 2}</span>
@@ -216,7 +244,7 @@ export default function Notebook({ slug, saved, onClose, onProgress }) {
           <button
             className="nav-arrow right finish"
             onClick={() => {
-              markDone(page);
+              if (!p.locked) markDone(page);
               if (done.has(page) && done.size >= total) setCelebrate(true);
             }}
             aria-label="Finish book"
@@ -232,7 +260,7 @@ export default function Notebook({ slug, saved, onClose, onProgress }) {
         {book.pages.map((pg, i) => (
           <button
             key={i}
-            className={`dot ${i === page ? "on" : ""} ${done.has(i) ? "done" : ""}`}
+            className={`dot ${i === page ? "on" : ""} ${done.has(i) ? "done" : ""} ${pg.locked ? "locked" : ""}`}
             onClick={() => goTo(i)}
             title={`${i + 1}. ${pg.title}`}
           />
@@ -247,9 +275,10 @@ export default function Notebook({ slug, saved, onClose, onProgress }) {
           </div>
           <ol>
             {book.pages.map((pg, i) => (
-              <li key={i} className={i === page ? "on" : ""} onClick={() => goTo(i)}>
-                <span className="toc-check">{done.has(i) ? "✅" : i === page ? "📍" : "○"}</span>
-                <span className="toc-title">{pg.title}</span>
+              <li key={i} className={i === page ? "on" : ""} onClick={() => { setTocOpen(false); goTo(i); }}>
+                <span className="toc-check">{done.has(i) ? "✅" : i === page ? "📍" : pg.locked ? "🔒" : "○"}</span>
+                <span className={`toc-title ${pg.locked ? "toc-locked" : ""}`}>{pg.title}</span>
+                <span className={`toc-level lv-${pg.level}`}>{levelInfo(pg.level).icon}</span>
                 <span className="toc-ver">{pg.version}</span>
               </li>
             ))}
@@ -259,6 +288,34 @@ export default function Notebook({ slug, saved, onClose, onProgress }) {
 
       {toast && <div className="toast">{toast}</div>}
       {celebrate && <Confetti title={book.title} onClose={() => setCelebrate(false)} />}
+    </div>
+  );
+}
+
+function LevelBadge({ level, locked }) {
+  const info = levelInfo(level);
+  return (
+    <div className={`level-badge lv-${level}`}>
+      {info.icon} {info.label}{locked ? " · 🔒 locked" : ""}
+    </div>
+  );
+}
+
+/** 🟢 Basic 12 · 🔵 Advanced 14 🔒 · 💎 Expert 8 🔒 */
+function LevelLegend({ pages }) {
+  const levels = ["basic", "advanced", "expert"];
+  return (
+    <div className="level-legend">
+      {levels.map((l) => {
+        const list = pages.filter((p) => p.level === l);
+        if (list.length === 0) return null;
+        const locked = list.some((p) => p.locked);
+        return (
+          <span key={l} className={`legend-item lv-${l} ${locked ? "is-locked" : ""}`}>
+            {levelInfo(l).icon} {levelInfo(l).label} <b>{list.length}</b> {locked ? "🔒" : "✓"}
+          </span>
+        );
+      })}
     </div>
   );
 }
