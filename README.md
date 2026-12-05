@@ -20,11 +20,11 @@ learnverse/
 ├── frontend/                React 18 + Vite (no 3D libraries: pure CSS 3D)
 ├── database/schema.sql      what gets created in your DB (auto-created, for reference)
 ├── deploy/                  Docker Compose, Caddy (HTTPS), server + deploy + backup scripts
-├── ci-cd/workflows/         CI + CD GitHub Actions (move to .github/workflows/, see ci-cd/README.md)
+├── .github/workflows/       CI (test on every push/PR) and CD (deploy to Oracle Cloud on main)
 └── tools-book-generator/    Python script that writes the book JSON files
 ```
 
-**Deploying to the Oracle Cloud server with CI/CD:** see [DEPLOY-ORACLE.md](DEPLOY-ORACLE.md). LearnVerse runs in its own Docker containers next to Plug-in Intelligence, at `http://plugin-intelligence.duckdns.org:8088`.
+**Deploying to the Oracle Cloud server with CI/CD:** see [DEPLOY-ORACLE.md](DEPLOY-ORACLE.md). LearnVerse runs in its own Docker containers next to Plug-in Intelligence, at **https://learnverse.duckdns.org**.
 
 ---
 

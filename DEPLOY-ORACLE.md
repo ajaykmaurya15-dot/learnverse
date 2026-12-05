@@ -6,34 +6,26 @@
                                   ──► SSH to Oracle VM ──► docker compose pull & up ──► health check
 ```
 
-LearnVerse runs on the **same Oracle server as Plug-in Intelligence**, completely separate from it: its own Docker project (`learnverse`), images, containers, network, database and data volume. Plug-in Intelligence keeps ports 80/443; LearnVerse uses port **8088**.
+LearnVerse runs on the **same Oracle server as Plug-in Intelligence**, completely separate from it: its own Docker project (`learnverse`), images, containers, network, database and data volume. Both sites go through the server's existing **Nginx**: Plug-in Intelligence keeps its `rag` site, and LearnVerse gets its own site `learnverse` for **learnverse.duckdns.org** with its own HTTPS certificate.
 
 | Container | What it does | Port |
 |---|---|---|
-| `learnverse-web` | React app (nginx); sends `/api/*` to the backend | **8088** (public) |
+| `learnverse-web` | React app (nginx); sends `/api/*` to the backend | 127.0.0.1:8088 (behind the server's Nginx) |
 | `learnverse-backend` | Java Spring Boot API (jar in Docker) | internal |
 | `learnverse-db` | MySQL 8 with data in the `learnverse_dbdata` volume (or Oracle Autonomous DB) | internal |
 
-Site address: **http://plugin-intelligence.duckdns.org:8088**. The database is never exposed.
+Site address: **https://learnverse.duckdns.org**. The database is never exposed.
 
 ---
 
 ## Step 1: Prepare the Oracle VM (once)
 
-1. Open your Oracle Cloud VM's **subnet Security List** (Networking → Virtual Cloud Networks → your VCN → Security Lists). Add an **Ingress rule**: source `0.0.0.0/0`, TCP, destination port **8088**.
-2. SSH into the VM and run the setup script. It opens port 8088 in the VM firewall, creates `~/learnverse`, and installs Docker and swap only if they're missing (it leaves Plug-in Intelligence alone):
+1. On **duckdns.org**, point `learnverse` to the same IP as `plugin-intelligence`. No new Oracle ports are needed, because 80/443 are already open.
+2. Copy the setup script to the server and run it. It lets `ubuntu` use Docker without sudo, creates `~/learnverse` with a `.env` (random DB passwords), adds the Nginx site and gets the HTTPS certificate. It doesn't touch Plug-in Intelligence:
    ```bash
-   scp deploy/scripts/server-setup.sh ubuntu@<VM_IP>:~
-   ssh ubuntu@<VM_IP> 'bash server-setup.sh'
+   scp -i ~/.ssh/oracle_rag.key deploy/scripts/server-setup.sh ubuntu@plugin-intelligence.duckdns.org:~
+   ssh -i ~/.ssh/oracle_rag.key ubuntu@plugin-intelligence.duckdns.org "bash ~/server-setup.sh"
    ```
-   (The user is `opc` on Oracle Linux images.) Log out and back in afterwards.
-3. Create the settings file on the server:
-   ```bash
-   mkdir -p ~/learnverse/deploy
-   scp deploy/.env.example ubuntu@<VM_IP>:~/learnverse/deploy/.env
-   ssh ubuntu@<VM_IP> 'nano ~/learnverse/deploy/.env'
-   ```
-   Set strong `DB_PASSWORD` / `DB_ROOT_PASSWORD`. Keep `WEB_PORT=8088` and `CORS_ORIGINS=http://plugin-intelligence.duckdns.org:8088`.
 
 ## Step 2: Connect GitHub (once)
 
@@ -58,15 +50,9 @@ Push to `main`, or run **Actions → Deploy to Oracle Cloud → Run workflow**. 
 
 Pushes to other branches and pull requests run only the CI checks.
 
-Open **http://plugin-intelligence.duckdns.org:8088**.
+Open **https://learnverse.duckdns.org**.
 
 ---
-
-## Later: a proper address with HTTPS
-
-To get something like `https://learnverse-ajay.duckdns.org` instead of `:8088`, create that free DuckDNS name pointing to the same IP. Then add it to the reverse proxy that already serves Plug-in Intelligence on 80/443, forwarding to `http://localhost:8088`, and set `CORS_ORIGINS` to the new address.
-
-(The built-in `caddy` service, profile `proxy`, is only for a server with no other website on 80/443.)
 
 ## Using Oracle Autonomous Database instead of MySQL
 
@@ -107,7 +93,7 @@ Open http://localhost:8088.
 
 ## Troubleshooting
 
-- **Site doesn't load from outside:** check the Security List rule for 8088 (step 1.1). Also check the VM firewall: `sudo iptables -L INPUT -n | grep 8088`.
+- **Site doesn't load:** check `sudo nginx -t`, `curl -I http://127.0.0.1:8088` on the server, and that `learnverse` on duckdns.org has the server's IP.
 - **Is Plug-in Intelligence affected?** It shouldn't be: `docker ps` shows the LearnVerse containers as `learnverse-*`, next to its own.
 - **Deploy job says "First deploy: create .env":** do step 1.3, then re-run the workflow.
 - **Login/API errors in the browser console about CORS:** `CORS_ORIGINS` must exactly match the address in the browser bar.

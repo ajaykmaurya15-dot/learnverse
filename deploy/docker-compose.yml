@@ -1,6 +1,7 @@
 # LearnVerse on the Oracle Cloud server — fully separate from Plug-in Intelligence:
 # its own project name, images, containers, network, database and volume.
-#   web     → React app (nginx) on port WEB_PORT (default 8088), forwards /api to backend
+#   web     → React app (nginx) on 127.0.0.1:8088, forwards /api to backend;
+#             the server's own Nginx serves https://learnverse.duckdns.org → here
 #   backend → Java Spring Boot API
 #   db      → MySQL 8 (data kept in the "learnverse_dbdata" volume)
 #   caddy   → OPTIONAL own HTTPS entry on 80/443 — only for a server with no other
@@ -55,7 +56,9 @@ services:
     container_name: learnverse-web
     restart: unless-stopped
     ports:
-      - "${WEB_PORT:-8088}:80"     # the public port for LearnVerse
+      # Only reachable from the server itself; the server's Nginx serves
+      # https://learnverse.duckdns.org and forwards here (deploy/nginx/learnverse.conf)
+      - "${WEB_BIND:-127.0.0.1}:${WEB_PORT:-8088}:80"
     depends_on: [backend]
 
   caddy:
