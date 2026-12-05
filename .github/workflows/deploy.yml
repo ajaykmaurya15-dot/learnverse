@@ -1,0 +1,102 @@
+# CD: on every push to main → test → build Docker images (ARM + x86) → push to
+# GitHub Container Registry → copy deploy files to the Oracle server → restart.
+#
+# Repository secrets needed (Settings > Secrets and variables > Actions):
+#   OCI_HOST     public IP of the Oracle Cloud VM
+#   OCI_USER     SSH user (ubuntu for Ubuntu images, opc for Oracle Linux)
+#   OCI_SSH_KEY  the private SSH key you use to log in to the VM
+name: Deploy to Oracle Cloud
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  test:
+    uses: ./.github/workflows/ci.yml
+
+  images:
+    name: Build & push images
+    needs: test
+    runs-on: ubuntu-latest
+    outputs:
+      registry: ${{ steps.vars.outputs.registry }}
+      tag: ${{ steps.vars.outputs.tag }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: vars
+        run: |
+          echo "registry=ghcr.io/${GITHUB_REPOSITORY_OWNER,,}" >> "$GITHUB_OUTPUT"
+          echo "tag=${GITHUB_SHA::7}" >> "$GITHUB_OUTPUT"
+      - uses: docker/setup-qemu-action@v3
+      - uses: docker/setup-buildx-action@v3
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Backend image
+        uses: docker/build-push-action@v6
+        with:
+          context: backend
+          platforms: linux/amd64,linux/arm64
+          push: true
+          tags: |
+            ${{ steps.vars.outputs.registry }}/learnverse-backend:${{ steps.vars.outputs.tag }}
+            ${{ steps.vars.outputs.registry }}/learnverse-backend:latest
+          cache-from: type=gha,scope=backend
+          cache-to: type=gha,mode=max,scope=backend
+      - name: Frontend image
+        uses: docker/build-push-action@v6
+        with:
+          context: frontend
+          platforms: linux/amd64,linux/arm64
+          push: true
+          tags: |
+            ${{ steps.vars.outputs.registry }}/learnverse-frontend:${{ steps.vars.outputs.tag }}
+            ${{ steps.vars.outputs.registry }}/learnverse-frontend:latest
+          cache-from: type=gha,scope=frontend
+          cache-to: type=gha,mode=max,scope=frontend
+
+  deploy:
+    name: Deploy to Oracle VM
+    needs: images
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - uses: actions/checkout@v4
+      - name: Copy deploy files to the server
+        uses: appleboy/scp-action@v0.1.7
+        with:
+          host: ${{ secrets.OCI_HOST }}
+          username: ${{ secrets.OCI_USER }}
+          key: ${{ secrets.OCI_SSH_KEY }}
+          source: "deploy/docker-compose.yml,deploy/Caddyfile,deploy/.env.example,deploy/scripts"
+          target: "~/learnverse"
+      - name: Pull & restart on the server
+        uses: appleboy/ssh-action@v1.0.3
+        with:
+          host: ${{ secrets.OCI_HOST }}
+          username: ${{ secrets.OCI_USER }}
+          key: ${{ secrets.OCI_SSH_KEY }}
+          command_timeout: 15m
+          script: |
+            set -e
+            cd ~/learnverse/deploy
+            if [ ! -f .env ]; then
+              echo "First deploy: create ~/learnverse/deploy/.env from .env.example, then re-run this workflow."
+              exit 1
+            fi
+            sed -i "s#^REGISTRY=.*#REGISTRY=${{ needs.images.outputs.registry }}#" .env
+            echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
+            bash scripts/deploy.sh "${{ needs.images.outputs.tag }}"
+            docker logout ghcr.io

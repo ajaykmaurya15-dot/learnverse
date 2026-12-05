@@ -1,0 +1,270 @@
+{
+  "slug": "database",
+  "title": "Database Notebook",
+  "subtitle": "SQL from zero to JOINs",
+  "color": "#00758f",
+  "accent": "#f29111",
+  "icon": "🗄️",
+  "language": "sql",
+  "sortOrder": 2,
+  "pages": [
+    {
+      "title": "What is a Database?",
+      "version": "Basics",
+      "concept": "A database stores data in tables: rows are records, columns are fields. SQL is the language to talk to it.",
+      "flow": [
+        "App",
+        "SQL query",
+        "Database",
+        "Rows back"
+      ],
+      "code": "-- Your first query\nSELECT 'Hello, Database!' AS greeting;",
+      "output": "mysql> SELECT 'Hello, Database!' AS greeting;\n+------------------+\n| greeting         |\n+------------------+\n| Hello, Database! |\n+------------------+\n1 row in set (0.00 sec)",
+      "outputType": "terminal",
+      "language": "sql"
+    },
+    {
+      "title": "CREATE TABLE",
+      "version": "DDL",
+      "concept": "CREATE TABLE defines the shape of your data: column names, types and rules.",
+      "flow": [
+        "Table",
+        "Columns",
+        "Types",
+        "Constraints"
+      ],
+      "code": "CREATE TABLE students (\n    id      INT PRIMARY KEY AUTO_INCREMENT,\n    name    VARCHAR(50) NOT NULL,\n    city    VARCHAR(30),\n    marks   INT DEFAULT 0\n);\n\nDESCRIBE students;",
+      "output": "Query OK, 0 rows affected (0.02 sec)\n\n+-------+-------------+------+-----+---------+----------------+\n| Field | Type        | Null | Key | Default | Extra          |\n+-------+-------------+------+-----+---------+----------------+\n| id    | int         | NO   | PRI | NULL    | auto_increment |\n| name  | varchar(50) | NO   |     | NULL    |                |\n| city  | varchar(30) | YES  |     | NULL    |                |\n| marks | int         | YES  |     | 0       |                |\n+-------+-------------+------+-----+---------+----------------+",
+      "outputType": "terminal",
+      "language": "sql"
+    },
+    {
+      "title": "INSERT",
+      "version": "DML",
+      "concept": "INSERT adds new rows to a table.",
+      "flow": [
+        "VALUES",
+        "→ new row",
+        "→ table"
+      ],
+      "code": "INSERT INTO students (name, city, marks) VALUES\n  ('Ajay',  'Mumbai', 88),\n  ('Neha',  'Pune',   92),\n  ('Ravi',  'Mumbai', 67),\n  ('Sara',  'Delhi',  75);",
+      "output": "Query OK, 4 rows affected (0.01 sec)\nRecords: 4  Duplicates: 0  Warnings: 0",
+      "outputType": "terminal",
+      "language": "sql"
+    },
+    {
+      "title": "SELECT",
+      "version": "DQL",
+      "concept": "SELECT reads data. * means all columns; or list only the columns you want.",
+      "flow": [
+        "FROM table",
+        "pick columns",
+        "result set"
+      ],
+      "code": "SELECT name, marks FROM students;",
+      "output": "+------+-------+\n| name | marks |\n+------+-------+\n| Ajay |    88 |\n| Neha |    92 |\n| Ravi |    67 |\n| Sara |    75 |\n+------+-------+\n4 rows in set (0.00 sec)",
+      "outputType": "terminal",
+      "language": "sql"
+    },
+    {
+      "title": "WHERE — Filtering",
+      "version": "DQL",
+      "concept": "WHERE keeps only rows that match a condition. Combine with AND / OR, LIKE, IN, BETWEEN.",
+      "flow": [
+        "all rows",
+        "WHERE filter",
+        "matching rows"
+      ],
+      "code": "SELECT name, city, marks\nFROM students\nWHERE city = 'Mumbai' AND marks > 70;",
+      "output": "+------+--------+-------+\n| name | city   | marks |\n+------+--------+-------+\n| Ajay | Mumbai |    88 |\n+------+--------+-------+\n1 row in set (0.00 sec)",
+      "outputType": "terminal",
+      "language": "sql"
+    },
+    {
+      "title": "ORDER BY & LIMIT",
+      "version": "DQL",
+      "concept": "ORDER BY sorts results; LIMIT keeps only the first N — great for leaderboards.",
+      "flow": [
+        "rows",
+        "sort DESC",
+        "take top 3"
+      ],
+      "code": "SELECT name, marks\nFROM students\nORDER BY marks DESC\nLIMIT 3;",
+      "output": "+------+-------+\n| name | marks |\n+------+-------+\n| Neha |    92 |\n| Ajay |    88 |\n| Sara |    75 |\n+------+-------+\n3 rows in set (0.00 sec)",
+      "outputType": "terminal",
+      "language": "sql"
+    },
+    {
+      "title": "UPDATE & DELETE",
+      "version": "DML",
+      "concept": "UPDATE changes existing rows; DELETE removes them. Always use WHERE, or every row is affected!",
+      "flow": [
+        "find rows (WHERE)",
+        "change / remove",
+        "commit"
+      ],
+      "code": "UPDATE students SET marks = marks + 5 WHERE name = 'Ravi';\nDELETE FROM students WHERE city = 'Delhi';\nSELECT * FROM students;",
+      "output": "Query OK, 1 row affected (0.01 sec)\nQuery OK, 1 row affected (0.00 sec)\n+----+------+--------+-------+\n| id | name | city   | marks |\n+----+------+--------+-------+\n|  1 | Ajay | Mumbai |    88 |\n|  2 | Neha | Pune   |    92 |\n|  3 | Ravi | Mumbai |    72 |\n+----+------+--------+-------+",
+      "outputType": "terminal",
+      "language": "sql"
+    },
+    {
+      "title": "Aggregate Functions",
+      "version": "DQL",
+      "concept": "COUNT, SUM, AVG, MIN, MAX squeeze many rows into one answer.",
+      "flow": [
+        "many rows",
+        "AGG()",
+        "one value"
+      ],
+      "code": "SELECT COUNT(*)   AS students,\n       AVG(marks) AS average,\n       MAX(marks) AS topper\nFROM students;",
+      "output": "+----------+---------+--------+\n| students | average | topper |\n+----------+---------+--------+\n|        3 | 84.0000 |     92 |\n+----------+---------+--------+",
+      "outputType": "terminal",
+      "language": "sql"
+    },
+    {
+      "title": "GROUP BY & HAVING",
+      "version": "DQL",
+      "concept": "GROUP BY makes buckets of rows; HAVING filters the buckets (WHERE filters rows).",
+      "flow": [
+        "rows",
+        "group by city",
+        "aggregate each",
+        "HAVING"
+      ],
+      "code": "SELECT city, COUNT(*) AS total, AVG(marks) AS avg_marks\nFROM students\nGROUP BY city\nHAVING COUNT(*) >= 1\nORDER BY avg_marks DESC;",
+      "output": "+--------+-------+-----------+\n| city   | total | avg_marks |\n+--------+-------+-----------+\n| Pune   |     1 |   92.0000 |\n| Mumbai |     2 |   80.0000 |\n+--------+-------+-----------+",
+      "outputType": "terminal",
+      "language": "sql"
+    },
+    {
+      "title": "Primary & Foreign Keys",
+      "version": "Relations",
+      "concept": "A primary key uniquely identifies a row. A foreign key links a row to another table.",
+      "flow": [
+        "students.id (PK)",
+        "◀── links ──",
+        "enrollments.student_id (FK)"
+      ],
+      "code": "CREATE TABLE courses (\n    id    INT PRIMARY KEY,\n    title VARCHAR(50)\n);\nCREATE TABLE enrollments (\n    student_id INT,\n    course_id  INT,\n    FOREIGN KEY (student_id) REFERENCES students(id),\n    FOREIGN KEY (course_id)  REFERENCES courses(id)\n);\nINSERT INTO courses VALUES (1,'Java'), (2,'SQL'), (3,'React');\nINSERT INTO enrollments VALUES (1,1), (1,3), (2,2), (3,1);",
+      "output": "Query OK, 0 rows affected (0.03 sec)\nQuery OK, 0 rows affected (0.04 sec)\nQuery OK, 3 rows affected (0.01 sec)\nQuery OK, 4 rows affected (0.01 sec)",
+      "outputType": "terminal",
+      "language": "sql"
+    },
+    {
+      "title": "INNER JOIN",
+      "version": "Relations",
+      "concept": "JOIN glues tables together on matching keys. INNER JOIN keeps only rows that match on both sides.",
+      "flow": [
+        "students",
+        "⋈ enrollments",
+        "⋈ courses",
+        "combined rows"
+      ],
+      "code": "SELECT s.name, c.title\nFROM students s\nJOIN enrollments e ON e.student_id = s.id\nJOIN courses c     ON c.id = e.course_id\nORDER BY s.name;",
+      "output": "+------+-------+\n| name | title |\n+------+-------+\n| Ajay | Java  |\n| Ajay | React |\n| Neha | SQL   |\n| Ravi | Java  |\n+------+-------+",
+      "outputType": "terminal",
+      "language": "sql"
+    },
+    {
+      "title": "LEFT JOIN",
+      "version": "Relations",
+      "concept": "LEFT JOIN keeps every row from the left table, even with no match (missing side is NULL).",
+      "flow": [
+        "all courses",
+        "+ matches",
+        "NULL if none"
+      ],
+      "code": "SELECT c.title, COUNT(e.student_id) AS learners\nFROM courses c\nLEFT JOIN enrollments e ON e.course_id = c.id\nGROUP BY c.title;",
+      "output": "+-------+----------+\n| title | learners |\n+-------+----------+\n| Java  |        2 |\n| SQL   |        1 |\n| React |        1 |\n+-------+----------+",
+      "outputType": "terminal",
+      "language": "sql"
+    },
+    {
+      "title": "Subqueries",
+      "version": "DQL",
+      "concept": "A query inside a query: the inner one answers first, the outer one uses that answer.",
+      "flow": [
+        "inner: AVG(marks)",
+        "→ 84",
+        "outer: marks > 84"
+      ],
+      "code": "SELECT name, marks\nFROM students\nWHERE marks > (SELECT AVG(marks) FROM students);",
+      "output": "+------+-------+\n| name | marks |\n+------+-------+\n| Ajay |    88 |\n| Neha |    92 |\n+------+-------+",
+      "outputType": "terminal",
+      "language": "sql"
+    },
+    {
+      "title": "Indexes",
+      "version": "Performance",
+      "concept": "An index is like a book's index: the database jumps straight to rows instead of scanning all of them.",
+      "flow": [
+        "Full scan 🐢",
+        "CREATE INDEX",
+        "Index lookup 🚀"
+      ],
+      "code": "CREATE INDEX idx_students_city ON students(city);\n\nEXPLAIN SELECT * FROM students WHERE city = 'Mumbai';",
+      "output": "+----+-------------+----------+------+-------------------+------+\n| id | select_type | table    | type | key               | rows |\n+----+-------------+----------+------+-------------------+------+\n|  1 | SIMPLE      | students | ref  | idx_students_city |    2 |\n+----+-------------+----------+------+-------------------+------+",
+      "outputType": "terminal",
+      "language": "sql"
+    },
+    {
+      "title": "Transactions (ACID)",
+      "version": "Reliability",
+      "concept": "A transaction is all-or-nothing. COMMIT saves every step; ROLLBACK undoes them all.",
+      "flow": [
+        "BEGIN",
+        "step 1",
+        "step 2",
+        "COMMIT ✅ / ROLLBACK ↩"
+      ],
+      "code": "CREATE TABLE wallet (name VARCHAR(20), balance INT);\nINSERT INTO wallet VALUES ('Ajay', 500), ('Neha', 100);\n\nSTART TRANSACTION;\nUPDATE wallet SET balance = balance - 200 WHERE name = 'Ajay';\nUPDATE wallet SET balance = balance + 200 WHERE name = 'Neha';\nCOMMIT;\n\nSELECT * FROM wallet;",
+      "output": "+------+---------+\n| name | balance |\n+------+---------+\n| Ajay |     300 |\n| Neha |     300 |\n+------+---------+",
+      "outputType": "terminal",
+      "language": "sql"
+    },
+    {
+      "title": "Views",
+      "version": "Abstraction",
+      "concept": "A view is a saved query that behaves like a virtual table.",
+      "flow": [
+        "complex query",
+        "CREATE VIEW",
+        "SELECT * FROM view"
+      ],
+      "code": "CREATE VIEW toppers AS\nSELECT name, marks FROM students WHERE marks >= 85;\n\nSELECT * FROM toppers;",
+      "output": "+------+-------+\n| name | marks |\n+------+-------+\n| Ajay |    88 |\n| Neha |    92 |\n+------+-------+",
+      "outputType": "terminal",
+      "language": "sql"
+    },
+    {
+      "title": "Normalization",
+      "version": "Design",
+      "concept": "Split repeated data into separate tables so each fact is stored once (1NF → 2NF → 3NF).",
+      "flow": [
+        "one messy table",
+        "split by entity",
+        "linked by keys"
+      ],
+      "code": "-- ❌ Before: city info repeated on every row\n-- orders(id, customer, customer_city, product, price)\n\n-- ✅ After: each fact lives in one place\nCREATE TABLE customers (id INT PRIMARY KEY, name VARCHAR(40), city VARCHAR(30));\nCREATE TABLE products  (id INT PRIMARY KEY, name VARCHAR(40), price INT);\nCREATE TABLE orders (\n  id INT PRIMARY KEY,\n  customer_id INT REFERENCES customers(id),\n  product_id  INT REFERENCES products(id)\n);",
+      "output": "Query OK, 0 rows affected (0.02 sec)\nQuery OK, 0 rows affected (0.02 sec)\nQuery OK, 0 rows affected (0.03 sec)\n-- 3 clean tables, zero duplicated facts ✅",
+      "outputType": "terminal",
+      "language": "sql"
+    },
+    {
+      "title": "Connecting from Java (JDBC)",
+      "version": "Java + SQL",
+      "concept": "JDBC lets a Java program send SQL to the database and read the rows back. This platform's backend does exactly this (via Spring Data JPA).",
+      "flow": [
+        "Java app",
+        "JDBC driver",
+        "Database",
+        "ResultSet"
+      ],
+      "code": "import java.sql.*;\n\npublic class Db {\n    public static void main(String[] args) throws Exception {\n        String url = \"jdbc:mysql://localhost:3306/learnverse\";\n        try (Connection con = DriverManager.getConnection(url, \"root\", \"secret\");\n             PreparedStatement ps = con.prepareStatement(\n                 \"SELECT name, marks FROM students WHERE marks > ?\")) {\n            ps.setInt(1, 80);\n            ResultSet rs = ps.executeQuery();\n            while (rs.next())\n                System.out.println(rs.getString(\"name\") + \" → \" + rs.getInt(\"marks\"));\n        }\n    }\n}",
+      "output": "$ java Db.java\nAjay → 88\nNeha → 92",
+      "outputType": "terminal",
+      "language": "java"
+    }
+  ]
+}

@@ -1,0 +1,441 @@
+{
+  "slug": "java",
+  "title": "Java Notebook",
+  "subtitle": "From Java 1.0 to Java 25",
+  "color": "#f89820",
+  "accent": "#5382a1",
+  "icon": "☕",
+  "language": "java",
+  "sortOrder": 1,
+  "pages": [
+    {
+      "title": "Hello, World!",
+      "version": "Java 1.0 (1996)",
+      "concept": "Every Java program starts in a class with a main method. javac compiles your code to bytecode; the JVM runs it anywhere.",
+      "flow": [
+        "Hello.java",
+        "javac",
+        "Hello.class",
+        "JVM",
+        "Output"
+      ],
+      "code": "public class Hello {\n    public static void main(String[] args) {\n        System.out.println(\"Hello, World!\");\n        System.out.println(\"Welcome to Java 🚀\");\n    }\n}",
+      "output": "$ javac Hello.java\n$ java Hello\nHello, World!\nWelcome to Java 🚀",
+      "outputType": "terminal",
+      "language": "java"
+    },
+    {
+      "title": "Variables & Data Types",
+      "version": "Java 1.0",
+      "concept": "A variable is a labelled box. Primitives (int, double, boolean, char) hold values; String holds text.",
+      "flow": [
+        "Declare",
+        "Assign",
+        "Use"
+      ],
+      "code": "public class Types {\n    public static void main(String[] args) {\n        int age = 21;\n        double price = 99.5;\n        boolean isJavaFun = true;\n        char grade = 'A';\n        String name = \"Ajay\";\n\n        System.out.println(name + \" is \" + age);\n        System.out.println(\"Price: \" + price);\n        System.out.println(\"Fun? \" + isJavaFun + \", Grade: \" + grade);\n    }\n}",
+      "output": "$ java Types\nAjay is 21\nPrice: 99.5\nFun? true, Grade: A",
+      "outputType": "terminal",
+      "language": "java"
+    },
+    {
+      "title": "Operators",
+      "version": "Java 1.0",
+      "concept": "Arithmetic (+ - * / %), comparison (== != > <) and logical (&& || !) operators combine values.",
+      "flow": [
+        "Values",
+        "Operator",
+        "Result"
+      ],
+      "code": "public class Ops {\n    public static void main(String[] args) {\n        int a = 17, b = 5;\n        System.out.println(\"a + b = \" + (a + b));\n        System.out.println(\"a / b = \" + (a / b));   // integer division\n        System.out.println(\"a % b = \" + (a % b));   // remainder\n        System.out.println(\"a > b ? \" + (a > b));\n        System.out.println(\"both even? \" + (a % 2 == 0 && b % 2 == 0));\n    }\n}",
+      "output": "a + b = 22\na / b = 3\na % b = 2\na > b ? true\nboth even? false",
+      "outputType": "terminal",
+      "language": "java"
+    },
+    {
+      "title": "If / Else",
+      "version": "Java 1.0",
+      "concept": "Branching: the program takes one path depending on a true/false condition.",
+      "flow": [
+        "Condition?",
+        "true → block A",
+        "false → block B"
+      ],
+      "code": "public class Marks {\n    public static void main(String[] args) {\n        int marks = 72;\n        if (marks >= 90) {\n            System.out.println(\"Grade A+ 🏆\");\n        } else if (marks >= 60) {\n            System.out.println(\"Grade B 👍\");\n        } else {\n            System.out.println(\"Keep practising 💪\");\n        }\n    }\n}",
+      "output": "Grade B 👍",
+      "outputType": "terminal",
+      "language": "java"
+    },
+    {
+      "title": "Loops: for & while",
+      "version": "Java 1.0",
+      "concept": "Loops repeat work. for = known count, while = repeat until a condition turns false.",
+      "flow": [
+        "Start",
+        "Check",
+        "Run body",
+        "Update",
+        "↺ Check"
+      ],
+      "code": "public class Loops {\n    public static void main(String[] args) {\n        for (int i = 1; i <= 5; i++) {\n            System.out.println(\"*\".repeat(i));\n        }\n        int countdown = 3;\n        while (countdown > 0) {\n            System.out.println(\"T-minus \" + countdown--);\n        }\n        System.out.println(\"Lift off! 🚀\");\n    }\n}",
+      "output": "*\n**\n***\n****\n*****\nT-minus 3\nT-minus 2\nT-minus 1\nLift off! 🚀",
+      "outputType": "terminal",
+      "language": "java"
+    },
+    {
+      "title": "Arrays",
+      "version": "Java 1.0",
+      "concept": "An array is a fixed-size row of boxes, indexed from 0.",
+      "flow": [
+        "[0] 10",
+        "[1] 20",
+        "[2] 30",
+        "[3] 40"
+      ],
+      "code": "public class Arrays1 {\n    public static void main(String[] args) {\n        int[] scores = {10, 20, 30, 40};\n        int sum = 0;\n        for (int i = 0; i < scores.length; i++) {\n            System.out.println(\"scores[\" + i + \"] = \" + scores[i]);\n            sum += scores[i];\n        }\n        System.out.println(\"Total = \" + sum);\n    }\n}",
+      "output": "scores[0] = 10\nscores[1] = 20\nscores[2] = 30\nscores[3] = 40\nTotal = 100",
+      "outputType": "terminal",
+      "language": "java"
+    },
+    {
+      "title": "Methods",
+      "version": "Java 1.0",
+      "concept": "A method is a named, reusable block: input → work → output.",
+      "flow": [
+        "Input (args)",
+        "Method body",
+        "return value"
+      ],
+      "code": "public class MathFun {\n    static int square(int n) {\n        return n * n;\n    }\n    static String greet(String name) {\n        return \"Hi, \" + name + \"!\";\n    }\n    public static void main(String[] args) {\n        System.out.println(square(7));\n        System.out.println(greet(\"Coder\"));\n    }\n}",
+      "output": "49\nHi, Coder!",
+      "outputType": "terminal",
+      "language": "java"
+    },
+    {
+      "title": "Classes & Objects",
+      "version": "Java 1.0",
+      "concept": "A class is a blueprint; objects are things built from it, each with its own state.",
+      "flow": [
+        "class Car",
+        "new Car()",
+        "object in memory"
+      ],
+      "code": "class Car {\n    String model;\n    int speed;\n\n    Car(String model) { this.model = model; }\n\n    void accelerate(int by) {\n        speed += by;\n        System.out.println(model + \" → \" + speed + \" km/h\");\n    }\n}\n\npublic class Garage {\n    public static void main(String[] args) {\n        Car c1 = new Car(\"Tesla\");\n        Car c2 = new Car(\"Nexon\");\n        c1.accelerate(50);\n        c2.accelerate(30);\n        c1.accelerate(20);\n    }\n}",
+      "output": "Tesla → 50 km/h\nNexon → 30 km/h\nTesla → 70 km/h",
+      "outputType": "terminal",
+      "language": "java"
+    },
+    {
+      "title": "Inheritance & Polymorphism",
+      "version": "Java 1.0",
+      "concept": "A child class extends a parent and can override its behaviour. One call, many forms.",
+      "flow": [
+        "Animal",
+        "Dog extends",
+        "Cat extends",
+        "speak() differs"
+      ],
+      "code": "class Animal {\n    void speak() { System.out.println(\"...\"); }\n}\nclass Dog extends Animal {\n    @Override void speak() { System.out.println(\"Woof 🐶\"); }\n}\nclass Cat extends Animal {\n    @Override void speak() { System.out.println(\"Meow 🐱\"); }\n}\n\npublic class Zoo {\n    public static void main(String[] args) {\n        Animal[] zoo = { new Dog(), new Cat(), new Animal() };\n        for (Animal a : zoo) a.speak();\n    }\n}",
+      "output": "Woof 🐶\nMeow 🐱\n...",
+      "outputType": "terminal",
+      "language": "java"
+    },
+    {
+      "title": "Interfaces & Abstract Classes",
+      "version": "Java 1.0",
+      "concept": "An interface is a contract: any class that implements it promises those methods.",
+      "flow": [
+        "interface Shape",
+        "Circle implements",
+        "Square implements"
+      ],
+      "code": "interface Shape {\n    double area();\n}\nrecord Circle(double r) implements Shape {\n    public double area() { return Math.PI * r * r; }\n}\nrecord Square(double s) implements Shape {\n    public double area() { return s * s; }\n}\n\npublic class Shapes {\n    public static void main(String[] args) {\n        Shape[] shapes = { new Circle(1), new Square(3) };\n        for (Shape s : shapes)\n            System.out.printf(\"%s area = %.2f%n\", s, s.area());\n    }\n}",
+      "output": "Circle[r=1.0] area = 3.14\nSquare[s=3.0] area = 9.00",
+      "outputType": "terminal",
+      "language": "java"
+    },
+    {
+      "title": "Exceptions",
+      "version": "Java 1.0",
+      "concept": "Errors become exception objects. try runs risky code, catch handles it, finally always runs.",
+      "flow": [
+        "try",
+        "💥 throw",
+        "catch",
+        "finally"
+      ],
+      "code": "public class Safe {\n    public static void main(String[] args) {\n        try {\n            int[] box = new int[2];\n            box[5] = 10;\n        } catch (ArrayIndexOutOfBoundsException e) {\n            System.out.println(\"Caught: \" + e.getMessage());\n        } finally {\n            System.out.println(\"Cleanup done ✅\");\n        }\n    }\n}",
+      "output": "Caught: Index 5 out of bounds for length 2\nCleanup done ✅",
+      "outputType": "terminal",
+      "language": "java"
+    },
+    {
+      "title": "Collections: List & Map",
+      "version": "Java 1.2 (1998)",
+      "concept": "The Collections Framework gives growable lists, key→value maps and unique sets.",
+      "flow": [
+        "List: ordered",
+        "Set: unique",
+        "Map: key → value"
+      ],
+      "code": "import java.util.*;\n\npublic class Coll {\n    public static void main(String[] args) {\n        List<String> langs = new ArrayList<>();\n        langs.add(\"Java\"); langs.add(\"SQL\"); langs.add(\"React\");\n\n        Map<String, Integer> stars = new HashMap<>();\n        stars.put(\"Java\", 5);\n        stars.put(\"SQL\", 4);\n\n        System.out.println(langs);\n        System.out.println(\"Java stars: \" + stars.get(\"Java\"));\n        System.out.println(\"Has React? \" + langs.contains(\"React\"));\n    }\n}",
+      "output": "[Java, SQL, React]\nJava stars: 5\nHas React? true",
+      "outputType": "terminal",
+      "language": "java"
+    },
+    {
+      "title": "Generics",
+      "version": "Java 5 (2004)",
+      "concept": "Generics let a class work with any type while staying type-safe: Box<T>.",
+      "flow": [
+        "Box<T>",
+        "Box<String>",
+        "Box<Integer>"
+      ],
+      "code": "class Box<T> {\n    private T value;\n    Box(T value) { this.value = value; }\n    T get() { return value; }\n}\n\npublic class Gen {\n    public static void main(String[] args) {\n        Box<String> word = new Box<>(\"Hello\");\n        Box<Integer> num = new Box<>(42);\n        System.out.println(word.get().toUpperCase());\n        System.out.println(num.get() + 8);\n    }\n}",
+      "output": "HELLO\n50",
+      "outputType": "terminal",
+      "language": "java"
+    },
+    {
+      "title": "Enhanced for, Autoboxing & Varargs",
+      "version": "Java 5",
+      "concept": "for-each walks any collection; int ↔ Integer convert automatically; ... accepts any number of args.",
+      "flow": [
+        "int 5",
+        "autobox",
+        "Integer 5"
+      ],
+      "code": "import java.util.List;\n\npublic class Five {\n    static int sum(int... nums) {\n        int total = 0;\n        for (int n : nums) total += n;\n        return total;\n    }\n    public static void main(String[] args) {\n        List<Integer> list = List.of(1, 2, 3);   // autoboxed\n        for (int n : list) System.out.print(n + \" \");\n        System.out.println();\n        System.out.println(\"sum = \" + sum(4, 5, 6, 7));\n    }\n}",
+      "output": "1 2 3\nsum = 22",
+      "outputType": "terminal",
+      "language": "java"
+    },
+    {
+      "title": "Enums",
+      "version": "Java 5",
+      "concept": "An enum is a fixed set of named constants, and can carry data and methods.",
+      "flow": [
+        "RED",
+        "YELLOW",
+        "GREEN"
+      ],
+      "code": "enum Signal {\n    RED(\"Stop ✋\"), YELLOW(\"Wait ⏳\"), GREEN(\"Go 🚗\");\n    final String action;\n    Signal(String action) { this.action = action; }\n}\n\npublic class Traffic {\n    public static void main(String[] args) {\n        for (Signal s : Signal.values())\n            System.out.println(s + \" → \" + s.action);\n    }\n}",
+      "output": "RED → Stop ✋\nYELLOW → Wait ⏳\nGREEN → Go 🚗",
+      "outputType": "terminal",
+      "language": "java"
+    },
+    {
+      "title": "Try-with-resources & Diamond <>",
+      "version": "Java 7 (2011)",
+      "concept": "Resources declared in try(...) close automatically. The diamond <> infers generic types.",
+      "flow": [
+        "open",
+        "use",
+        "auto close()"
+      ],
+      "code": "import java.util.*;\n\nclass Door implements AutoCloseable {\n    Door() { System.out.println(\"Door opened 🚪\"); }\n    public void close() { System.out.println(\"Door closed 🔒\"); }\n}\n\npublic class Seven {\n    public static void main(String[] args) {\n        Map<String, List<Integer>> map = new HashMap<>(); // diamond\n        try (Door d = new Door()) {\n            System.out.println(\"Walking through...\");\n        }\n        System.out.println(\"Strings in switch: \" + switchOn(\"java\"));\n    }\n    static String switchOn(String s) {\n        switch (s) { case \"java\": return \"☕\"; default: return \"?\"; }\n    }\n}",
+      "output": "Door opened 🚪\nWalking through...\nDoor closed 🔒\nStrings in switch: ☕",
+      "outputType": "terminal",
+      "language": "java"
+    },
+    {
+      "title": "Lambdas",
+      "version": "Java 8 (2014)",
+      "concept": "A lambda is a tiny anonymous function you can pass around: (x) -> x * 2.",
+      "flow": [
+        "(params)",
+        "->",
+        "expression"
+      ],
+      "code": "import java.util.*;\nimport java.util.function.*;\n\npublic class Lambdas {\n    public static void main(String[] args) {\n        Function<Integer, Integer> doubleIt = x -> x * 2;\n        BiFunction<Integer, Integer, Integer> add = (a, b) -> a + b;\n        System.out.println(doubleIt.apply(21));\n        System.out.println(add.apply(3, 4));\n\n        List<String> names = new ArrayList<>(List.of(\"Zara\", \"Amit\", \"Ravi\"));\n        names.sort((a, b) -> a.compareTo(b));\n        names.forEach(n -> System.out.println(\"👋 \" + n));\n    }\n}",
+      "output": "42\n7\n👋 Amit\n👋 Ravi\n👋 Zara",
+      "outputType": "terminal",
+      "language": "java"
+    },
+    {
+      "title": "Streams API",
+      "version": "Java 8",
+      "concept": "Streams process data like a pipeline: source → filter → map → collect.",
+      "flow": [
+        "source",
+        "filter",
+        "map",
+        "collect"
+      ],
+      "code": "import java.util.*;\nimport java.util.stream.*;\n\npublic class Streams {\n    public static void main(String[] args) {\n        List<Integer> nums = List.of(1, 2, 3, 4, 5, 6, 7, 8);\n        List<Integer> evenSquares = nums.stream()\n            .filter(n -> n % 2 == 0)\n            .map(n -> n * n)\n            .collect(Collectors.toList());\n        System.out.println(evenSquares);\n\n        int total = nums.stream().mapToInt(Integer::intValue).sum();\n        System.out.println(\"sum = \" + total);\n    }\n}",
+      "output": "[4, 16, 36, 64]\nsum = 36",
+      "outputType": "terminal",
+      "language": "java"
+    },
+    {
+      "title": "Optional & Date/Time API",
+      "version": "Java 8",
+      "concept": "Optional wraps a value that might be missing — no more surprise NullPointerException. java.time gives clean dates.",
+      "flow": [
+        "maybe value",
+        "Optional",
+        "orElse()"
+      ],
+      "code": "import java.util.Optional;\nimport java.time.*;\n\npublic class Opt {\n    public static void main(String[] args) {\n        Optional<String> found = Optional.of(\"Ajay\");\n        Optional<String> missing = Optional.empty();\n        System.out.println(found.map(String::toUpperCase).orElse(\"nobody\"));\n        System.out.println(missing.orElse(\"nobody\"));\n\n        LocalDate exam = LocalDate.of(2026, 12, 25);\n        System.out.println(\"Exam day: \" + exam.getDayOfWeek());\n    }\n}",
+      "output": "AJAY\nnobody\nExam day: FRIDAY",
+      "outputType": "terminal",
+      "language": "java"
+    },
+    {
+      "title": "Factory Methods & JShell",
+      "version": "Java 9 (2017)",
+      "concept": "List.of / Set.of / Map.of build immutable collections in one line. JShell lets you try Java interactively.",
+      "flow": [
+        "List.of(...)",
+        "immutable",
+        "add() ❌"
+      ],
+      "code": "import java.util.*;\n\npublic class Nine {\n    public static void main(String[] args) {\n        List<String> days = List.of(\"Mon\", \"Tue\", \"Wed\");\n        Map<String, Integer> age = Map.of(\"Ravi\", 20, \"Neha\", 22);\n        System.out.println(days);\n        System.out.println(age.get(\"Neha\"));\n        try {\n            days.add(\"Thu\");\n        } catch (UnsupportedOperationException e) {\n            System.out.println(\"Immutable! can't add ❌\");\n        }\n    }\n}",
+      "output": "[Mon, Tue, Wed]\n22\nImmutable! can't add ❌\n\n$ jshell\njshell> 2 + 3\n$1 ==> 5",
+      "outputType": "terminal",
+      "language": "java"
+    },
+    {
+      "title": "var — Local Type Inference",
+      "version": "Java 10 (2018)",
+      "concept": "var lets the compiler figure out the type of a local variable from its value.",
+      "flow": [
+        "var x = 10",
+        "compiler infers",
+        "int x"
+      ],
+      "code": "import java.util.*;\n\npublic class Ten {\n    public static void main(String[] args) {\n        var message = \"Type inferred!\";       // String\n        var count = 3;                        // int\n        var scores = new HashMap<String, Integer>();\n        scores.put(\"quiz\", 9);\n        for (var entry : scores.entrySet())\n            System.out.println(entry.getKey() + \" = \" + entry.getValue());\n        System.out.println(message + \" x\" + count);\n    }\n}",
+      "output": "quiz = 9\nType inferred! x3",
+      "outputType": "terminal",
+      "language": "java"
+    },
+    {
+      "title": "New String Methods",
+      "version": "Java 11 (2018, LTS)",
+      "concept": "Java 11 added handy String helpers: isBlank, strip, repeat, lines. You can also run a single file directly: java File.java.",
+      "flow": [
+        "\"  hi  \"",
+        "strip()",
+        "\"hi\""
+      ],
+      "code": "public class Eleven {\n    public static void main(String[] args) {\n        String s = \"   Java   \";\n        System.out.println(\"[\" + s.strip() + \"]\");\n        System.out.println(\"   \".isBlank());\n        System.out.println(\"ha\".repeat(3));\n        \"line1\\nline2\\nline3\".lines()\n            .map(l -> \"→ \" + l)\n            .forEach(System.out::println);\n    }\n}",
+      "output": "$ java Eleven.java      # no javac needed!\n[Java]\ntrue\nhahaha\n→ line1\n→ line2\n→ line3",
+      "outputType": "terminal",
+      "language": "java"
+    },
+    {
+      "title": "Switch Expressions",
+      "version": "Java 14 (2020)",
+      "concept": "switch can now return a value with arrows — no break, no fall-through bugs.",
+      "flow": [
+        "day",
+        "case → value",
+        "result"
+      ],
+      "code": "public class Fourteen {\n    public static void main(String[] args) {\n        String day = \"SAT\";\n        String type = switch (day) {\n            case \"SAT\", \"SUN\" -> \"Weekend 🎉\";\n            case \"MON\" -> \"Ugh, Monday 😴\";\n            default -> \"Weekday 💼\";\n        };\n        System.out.println(day + \" is \" + type);\n    }\n}",
+      "output": "SAT is Weekend 🎉",
+      "outputType": "terminal",
+      "language": "java"
+    },
+    {
+      "title": "Text Blocks",
+      "version": "Java 15 (2020)",
+      "concept": "Triple quotes \"\"\" create multi-line strings — perfect for JSON, SQL and HTML.",
+      "flow": [
+        "\"\"\"",
+        "multi-line text",
+        "\"\"\""
+      ],
+      "code": "public class Fifteen {\n    public static void main(String[] args) {\n        String json = \"\"\"\n            {\n              \"name\": \"Ajay\",\n              \"learning\": \"Java\"\n            }\n            \"\"\";\n        System.out.print(json);\n    }\n}",
+      "output": "{\n  \"name\": \"Ajay\",\n  \"learning\": \"Java\"\n}",
+      "outputType": "terminal",
+      "language": "java"
+    },
+    {
+      "title": "Records",
+      "version": "Java 16 (2021)",
+      "concept": "A record is a one-line data class: constructor, getters, equals, hashCode and toString for free.",
+      "flow": [
+        "record Point(x, y)",
+        "auto getters",
+        "auto toString"
+      ],
+      "code": "public class Sixteen {\n    record Point(int x, int y) {\n        int distanceSq() { return x * x + y * y; }\n    }\n    public static void main(String[] args) {\n        Point p = new Point(3, 4);\n        System.out.println(p);\n        System.out.println(\"x = \" + p.x());\n        System.out.println(\"d² = \" + p.distanceSq());\n        System.out.println(p.equals(new Point(3, 4)));\n\n        Object o = \"pattern\";\n        if (o instanceof String str)       // pattern matching instanceof\n            System.out.println(str.length());\n    }\n}",
+      "output": "Point[x=3, y=4]\nx = 3\nd² = 25\ntrue\n7",
+      "outputType": "terminal",
+      "language": "java"
+    },
+    {
+      "title": "Sealed Classes",
+      "version": "Java 17 (2021, LTS)",
+      "concept": "sealed controls exactly which classes may extend a type — a closed family.",
+      "flow": [
+        "sealed Vehicle",
+        "permits Car",
+        "permits Bike"
+      ],
+      "code": "sealed interface Vehicle permits Car, Bike {}\nrecord Car(int seats) implements Vehicle {}\nrecord Bike(boolean electric) implements Vehicle {}\n\npublic class Seventeen {\n    static String describe(Vehicle v) {\n        if (v instanceof Car c) return \"Car with \" + c.seats() + \" seats\";\n        if (v instanceof Bike b) return b.electric() ? \"E-Bike ⚡\" : \"Bike 🚲\";\n        return \"?\";\n    }\n    public static void main(String[] args) {\n        System.out.println(describe(new Car(5)));\n        System.out.println(describe(new Bike(true)));\n    }\n}",
+      "output": "Car with 5 seats\nE-Bike ⚡",
+      "outputType": "terminal",
+      "language": "java"
+    },
+    {
+      "title": "Pattern Matching for switch",
+      "version": "Java 21 (2023, LTS)",
+      "concept": "switch can match on types and take records apart (record patterns), with guards using when.",
+      "flow": [
+        "object",
+        "match type",
+        "deconstruct",
+        "result"
+      ],
+      "code": "public class TwentyOne {\n    sealed interface Shape permits Circle, Rect {}\n    record Circle(double r) implements Shape {}\n    record Rect(double w, double h) implements Shape {}\n\n    static String info(Shape s) {\n        return switch (s) {\n            case Circle(double r) when r > 10 -> \"Big circle\";\n            case Circle(double r) -> \"Circle r=\" + r;\n            case Rect(double w, double h) -> \"Rect area=\" + (w * h);\n        };\n    }\n    public static void main(String[] args) {\n        System.out.println(info(new Circle(2)));\n        System.out.println(info(new Circle(50)));\n        System.out.println(info(new Rect(3, 4)));\n    }\n}",
+      "output": "Circle r=2.0\nBig circle\nRect area=12.0",
+      "outputType": "terminal",
+      "language": "java"
+    },
+    {
+      "title": "Virtual Threads",
+      "version": "Java 21 (2023, LTS)",
+      "concept": "Virtual threads are ultra-light threads managed by the JVM — run thousands of tasks cheaply.",
+      "flow": [
+        "10,000 tasks",
+        "virtual threads",
+        "few OS threads"
+      ],
+      "code": "import java.util.concurrent.*;\nimport java.util.concurrent.atomic.*;\n\npublic class Virtual {\n    public static void main(String[] args) throws Exception {\n        AtomicInteger done = new AtomicInteger();\n        long start = System.currentTimeMillis();\n        try (var exec = Executors.newVirtualThreadPerTaskExecutor()) {\n            for (int i = 0; i < 10_000; i++) {\n                exec.submit(() -> {\n                    Thread.sleep(100);\n                    return done.incrementAndGet();\n                });\n            }\n        }\n        System.out.println(\"Tasks done: \" + done.get());\n        System.out.println(\"Time: ~\" + (System.currentTimeMillis() - start) + \" ms\");\n    }\n}",
+      "output": "Tasks done: 10000\nTime: ~180 ms",
+      "outputType": "terminal",
+      "language": "java"
+    },
+    {
+      "title": "Sequenced Collections",
+      "version": "Java 21",
+      "concept": "Ordered collections now share getFirst, getLast and reversed.",
+      "flow": [
+        "first",
+        "...",
+        "last"
+      ],
+      "code": "import java.util.*;\n\npublic class Seq {\n    public static void main(String[] args) {\n        List<String> queue = new ArrayList<>(List.of(\"A\", \"B\", \"C\", \"D\"));\n        System.out.println(queue.getFirst());\n        System.out.println(queue.getLast());\n        System.out.println(queue.reversed());\n        queue.addFirst(\"Start\");\n        System.out.println(queue);\n    }\n}",
+      "output": "A\nD\n[D, C, B, A]\n[Start, A, B, C, D]",
+      "outputType": "terminal",
+      "language": "java"
+    },
+    {
+      "title": "Compact Source Files",
+      "version": "Java 25 (2025, LTS)",
+      "concept": "Beginners can now write a main method without a class, and print with IO.println. Unnamed variables (_) mark values you don't need.",
+      "flow": [
+        "void main()",
+        "IO.println",
+        "Output"
+      ],
+      "code": "// Hello.java — no class, no static, no String[] args!\nvoid main() {\n    IO.println(\"Hello from Java 25 ✨\");\n    var langs = java.util.List.of(\"Java\", \"SQL\", \"React\");\n    for (var _ : langs) IO.print(\"⭐\");\n    IO.println(\"\");\n    IO.println(\"You finished the Java notebook! 🎓\");\n}",
+      "output": "$ java Hello.java\nHello from Java 25 ✨\n⭐⭐⭐\nYou finished the Java notebook! 🎓",
+      "outputType": "terminal",
+      "language": "java"
+    }
+  ]
+}

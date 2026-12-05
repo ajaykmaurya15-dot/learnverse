@@ -1,0 +1,39 @@
+# CI: build and test the backend and frontend on every push and pull request.
+name: CI
+
+on:
+  push:
+    branches-ignore: [main]   # main is handled by deploy.yml (which runs this too)
+  pull_request:
+  workflow_call:
+
+jobs:
+  backend:
+    name: Backend (Java 17)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+          cache: maven
+      - name: Validate book JSON files
+        run: for f in backend/src/main/resources/books/*.json; do python3 -m json.tool "$f" > /dev/null && echo "✓ $f"; done
+      - name: Build & test
+        working-directory: backend
+        run: mvn -B verify
+
+  frontend:
+    name: Frontend (React)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Install & build
+        working-directory: frontend
+        run: |
+          npm install
+          npm run build

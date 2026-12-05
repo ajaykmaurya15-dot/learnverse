@@ -1,0 +1,6 @@
+# DOMAIN in .env → e.g. learn.example.com gets a free HTTPS certificate automatically.
+# Leave DOMAIN empty to serve plain HTTP on the server's public IP.
+{$SITE_ADDRESS} {
+    encode gzip
+    reverse_proxy web:80
+}

@@ -1,0 +1,10 @@
+node_modules/
+dist/
+target/
+backend/data/
+.env
+__pycache__/
+deploy/.env
+deploy/wallet/*
+!deploy/wallet/README.txt
+backups/

@@ -1,0 +1,69 @@
+# LearnVerse on the Oracle Cloud server.
+#   caddy   → public entry (port 80/443, automatic HTTPS when DOMAIN is set)
+#   web     → React app (nginx), forwards /api to backend
+#   backend → Java Spring Boot API
+#   db      → MySQL 8 (data kept in the "dbdata" volume)
+# To use Oracle Autonomous Database (or any external DB) instead of the db
+# container: set DB_URL/DB_USER/DB_PASSWORD in .env and remove
+# COMPOSE_PROFILES=localdb from .env.
+
+services:
+  db:
+    image: mysql:8.4
+    profiles: ["localdb"]          # enabled by COMPOSE_PROFILES=localdb in .env
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: learnverse
+      MYSQL_USER: ${DB_USER}
+      MYSQL_PASSWORD: ${DB_PASSWORD}
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD}
+    command: ["--character-set-server=utf8mb4", "--collation-server=utf8mb4_unicode_ci"]
+    volumes:
+      - dbdata:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-p${DB_ROOT_PASSWORD}"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    image: ${REGISTRY:-ghcr.io/your-github-user}/learnverse-backend:${TAG:-latest}
+    build: ../backend
+    restart: unless-stopped
+    environment:
+      DB_URL: ${DB_URL:-jdbc:mysql://db:3306/learnverse?useUnicode=true&characterEncoding=utf8}
+      DB_USER: ${DB_USER}
+      DB_PASSWORD: ${DB_PASSWORD}
+      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost}
+      JAVA_OPTS: ${JAVA_OPTS:--XX:MaxRAMPercentage=70}
+    volumes:
+      - ./wallet:/wallet:ro        # only used for Oracle Autonomous Database
+    depends_on:
+      db:
+        condition: service_healthy
+        required: false
+
+  web:
+    image: ${REGISTRY:-ghcr.io/your-github-user}/learnverse-frontend:${TAG:-latest}
+    build: ../frontend
+    restart: unless-stopped
+    depends_on: [backend]
+
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      SITE_ADDRESS: ${DOMAIN:-:80}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on: [web]
+
+volumes:
+  dbdata:
+  caddy_data:
+  caddy_config:
