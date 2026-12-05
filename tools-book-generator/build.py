@@ -1,10 +1,10 @@
 import json, os, sys
 sys.path.insert(0, os.path.dirname(__file__))
-import java_book, db_book, react_book, python_book
+import java_book, db_book, react_book, python_book, ai_ml_book, typescript_book
 
 out = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "backend", "src", "main", "resources", "books")
 os.makedirs(out, exist_ok=True)
-for mod in (java_book, db_book, react_book, python_book):
+for mod in (java_book, db_book, react_book, python_book, ai_ml_book, typescript_book):
     b = mod.BOOK
     for i, p in enumerate(b["pages"]):
         p.setdefault("language", b["language"])

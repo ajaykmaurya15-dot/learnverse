@@ -6,6 +6,7 @@ const RUN_LINE = {
   jsx: "Vite: hot reloading…",
   bash: "Running commands…",
   python: "Running with Python 3…",
+  typescript: "tsc: type checking, then node…",
 };
 
 /**

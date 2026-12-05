@@ -13,6 +13,7 @@ When you open a book again, it continues from your **checkpoint**. The Java back
 | 🗄️ Database | 18 | Tables, CRUD, WHERE, GROUP BY, keys, JOINs, indexes, transactions, views, JDBC |
 | ⚛️ React | 16 | JSX, props, state, events, lists, forms, useEffect, fetch, context, custom hooks, React 19 actions |
 | 🐍 Python | 28 | Basics → f-strings (3.6), dataclasses (3.7), walrus (3.8), match/case (3.10), exception groups (3.11), generics (3.12), copy.replace (3.13), t-strings (3.14) |
+| 🤖 AI & Machine Learning | 16 (in progress) | NumPy arrays, fit → predict, train/test split, linear regression (+ from scratch), scaling + pipelines, overfitting, cross-validation, L1/L2 logistic regression, training callbacks, decision thresholds, calibration, Lasso, classical MDS, NumPy 2.5 sorts (scikit-learn 1.9) |
 
 ```
 learnverse/
@@ -53,6 +54,7 @@ On Windows (PowerShell), use `$env:DB_URL="..."` instead of `export`.
 
 On startup you should see:
 ```
+📚 Loaded book 'ai-ml' with 16 pages
 📚 Loaded book 'database' with 18 pages
 📚 Loaded book 'java' with 30 pages
 📚 Loaded book 'python' with 28 pages

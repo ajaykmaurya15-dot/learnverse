@@ -6,6 +6,7 @@ const KEYWORDS = {
   jsx: "import from export default function return const let var if else for while new true false null undefined async await of class extends",
   bash: "cd npm npx git",
   python: "and as assert async await break class continue def del elif else except finally for from global if import in is lambda match case nonlocal not or pass raise return try while with yield type True False None self print len range",
+  typescript: "abstract any as asserts async await boolean break case catch class const constructor continue declare default delete do else enum export extends false finally for from function get if implements import in infer instanceof interface is keyof let namespace never new null number object of private protected public readonly return satisfies set static string super switch symbol this throw true try type typeof undefined unique unknown using var void while yield",
 };
 
 const TOKEN = /(\/\/[^\n]*|--[^\n]*|#[^\n]*)|("(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*'|`[^`]*`)|(<\/?[A-Z][\w.]*|<\/?[a-z][\w-]*|\/?>)|(\b\d[\d_.]*\b)|(@\w+)|([A-Za-z_$][\w$]*)/g;
@@ -14,7 +15,7 @@ function highlight(code, lang) {
   const kw = new Set((KEYWORDS[lang] || KEYWORDS.java).split(" "));
   const caseless = lang === "sql";
   const commentOk = (c) =>
-    (c.startsWith("//") && lang !== "sql" && lang !== "bash") ||
+    (c.startsWith("//") && lang !== "sql" && lang !== "bash" && lang !== "python") ||
     (c.startsWith("--") && lang === "sql") ||
     (c.startsWith("#") && (lang === "bash" || lang === "python"));
   const out = [];
@@ -56,7 +57,7 @@ function highlight(code, lang) {
   return out;
 }
 
-const FILE = { java: "Main.java", sql: "query.sql", jsx: "App.jsx", bash: "terminal", python: "main.py" };
+const FILE = { java: "Main.java", sql: "query.sql", jsx: "App.jsx", bash: "terminal", python: "main.py", typescript: "main.ts" };
 
 /** Editor window with line numbers, syntax colours and a copy button. */
 export default function CodeBlock({ code, language, onRun, running }) {

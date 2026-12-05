@@ -8,3 +8,4 @@ deploy/.env
 deploy/wallet/*
 !deploy/wallet/README.txt
 backups/
+agent-notes/backup/

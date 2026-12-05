@@ -1,0 +1,252 @@
+{
+  "slug": "ai-ml",
+  "title": "AI & Machine Learning Notebook",
+  "subtitle": "ML with NumPy & scikit-learn 1.9",
+  "color": "#7c3aed",
+  "accent": "#22d3ee",
+  "icon": "🤖",
+  "language": "python",
+  "sortOrder": 5,
+  "pages": [
+    {
+      "title": "What Is Machine Learning?",
+      "version": "NumPy 2",
+      "concept": "Normal code: you write the rule. Machine learning: you give examples and the computer finds the rule itself, then uses it on new inputs.",
+      "flow": [
+        "examples (data)",
+        "learn the rule",
+        "new input",
+        "prediction"
+      ],
+      "code": "import numpy as np\n\n# Data: hours studied -> marks. We never tell the computer the rule.\nhours = np.array([1, 2, 3, 4, 5])\nmarks = np.array([52, 61, 70, 79, 88])\n\nslope, intercept = np.polyfit(hours, marks, deg=1)   # \"learn\" a straight line\nprint(f\"learned rule: marks = {slope:.1f} * hours + {intercept:.1f}\")\nprint(\"prediction for 6 hours:\", round(slope * 6 + intercept))",
+      "output": "learned rule: marks = 9.0 * hours + 43.0\nprediction for 6 hours: 97",
+      "outputType": "terminal",
+      "language": "python"
+    },
+    {
+      "title": "Data as Arrays: X and y",
+      "version": "NumPy 2",
+      "concept": "ML data is a table: X holds one row per sample and one column per feature; y holds the answer (label) for each row.",
+      "flow": [
+        "table of samples",
+        "X (rows × features)",
+        "y (labels)",
+        "ready to train"
+      ],
+      "code": "import numpy as np\n\n# X: one row per sample, one column per feature\nX = np.array([[150, 50],      # height cm, weight kg\n              [160, 58],\n              [170, 68],\n              [180, 80]])\ny = np.array([0, 0, 1, 1])    # label for each row\n\nprint(\"X shape:\", X.shape, \" y shape:\", y.shape)\nprint(\"first sample:\", X[0], \"label:\", y[0])\nprint(\"height column:\", X[:, 0])\nprint(\"mean of each feature:\", X.mean(axis=0))\nprint(\"rows with height > 155:\")\nprint(X[X[:, 0] > 155])",
+      "output": "X shape: (4, 2)  y shape: (4,)\nfirst sample: [150  50] label: 0\nheight column: [150 160 170 180]\nmean of each feature: [165.  64.]\nrows with height > 155:\n[[160  58]\n [170  68]\n [180  80]]",
+      "outputType": "terminal",
+      "language": "python"
+    },
+    {
+      "title": "Your First Model: fit → predict",
+      "version": "scikit-learn 1.9",
+      "concept": "Every scikit-learn model works the same way: create it, call fit(X, y) to learn, then predict(new_X) to answer.",
+      "flow": [
+        "iris data",
+        "model.fit(X, y)",
+        "model.predict(new)",
+        "species"
+      ],
+      "code": "from sklearn.datasets import load_iris\nfrom sklearn.neighbors import KNeighborsClassifier\n\niris = load_iris()\nX, y = iris.data, iris.target          # 150 flowers, 4 measurements each\nnames = iris.target_names.tolist()\nprint(X.shape, names)\n\nmodel = KNeighborsClassifier(n_neighbors=3)\nmodel.fit(X, y)                        # 1. learn from examples\n\nnew_flowers = [[5.0, 3.5, 1.4, 0.2],   # sepal len, sepal wid, petal len, petal wid\n               [6.7, 3.0, 5.2, 2.3]]\npred = model.predict(new_flowers)      # 2. predict unseen data\nprint([names[p] for p in pred])",
+      "output": "(150, 4) ['setosa', 'versicolor', 'virginica']\n['setosa', 'virginica']",
+      "outputType": "terminal",
+      "language": "python"
+    },
+    {
+      "title": "Train/Test Split & Accuracy",
+      "version": "scikit-learn 1.9",
+      "concept": "Never grade a model on the data it learned from. Hide part of the data as a test set and score the model on it.",
+      "flow": [
+        "all data",
+        "split 75 / 25",
+        "train on 75%",
+        "score on hidden 25%"
+      ],
+      "code": "from sklearn.datasets import load_iris\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.neighbors import KNeighborsClassifier\nfrom sklearn.metrics import accuracy_score\n\nX, y = load_iris(return_X_y=True)\nX_train, X_test, y_train, y_test = train_test_split(\n    X, y, test_size=0.25, random_state=42, stratify=y)\nprint(\"train:\", len(X_train), \" test:\", len(X_test))\n\nmodel = KNeighborsClassifier(n_neighbors=3).fit(X_train, y_train)\ny_pred = model.predict(X_test)                 # data the model never saw\nprint(\"first 10 predicted:\", y_pred[:10])\nprint(\"first 10 actual:   \", y_test[:10])\nprint(f\"test accuracy: {accuracy_score(y_test, y_pred):.3f}\")",
+      "output": "train: 112  test: 38\nfirst 10 predicted: [0 1 1 1 0 1 2 2 2 2]\nfirst 10 actual:    [0 1 1 1 0 1 2 2 2 2]\ntest accuracy: 0.974",
+      "outputType": "terminal",
+      "language": "python"
+    },
+    {
+      "title": "Linear Regression",
+      "version": "scikit-learn 1.9",
+      "concept": "Regression predicts a number. Linear regression learns one weight per feature plus a bias, and adds them up.",
+      "flow": [
+        "features",
+        "× weights + bias",
+        "predicted number",
+        "error"
+      ],
+      "code": "import numpy as np\nfrom sklearn.linear_model import LinearRegression\nfrom sklearn.metrics import mean_absolute_error\n\n# flat size (sq ft) and age (years) -> rent (thousands of rupees / month)\nX = np.array([[500, 10], [650, 5], [800, 8], [900, 2], [1100, 15], [1200, 3]])\ny = np.array([12.0, 16.5, 18.0, 23.0, 21.0, 29.5])\n\nmodel = LinearRegression().fit(X, y)\nprint(\"weights per feature:\", model.coef_.round(3))\nprint(\"bias (intercept):  \", round(model.intercept_, 2))\n\npred = model.predict([[1000, 4]])\nprint(f\"rent for 1000 sq ft, 4 yrs old: {pred[0]:.1f}k\")\nprint(f\"mean abs error on training data: {mean_absolute_error(y, model.predict(X)):.2f}k\")",
+      "output": "weights per feature: [ 0.02  -0.477]\nbias (intercept):   5.98\nrent for 1000 sq ft, 4 yrs old: 24.4k\nmean abs error on training data: 0.40k",
+      "outputType": "terminal",
+      "language": "python"
+    },
+    {
+      "title": "Feature Scaling & Pipelines",
+      "version": "scikit-learn 1.9",
+      "concept": "Features with big numbers drown out small ones. StandardScaler puts them on the same scale, and a Pipeline makes sure it learns only from training data.",
+      "flow": [
+        "raw features",
+        "StandardScaler",
+        "model",
+        "score"
+      ],
+      "code": "from sklearn.datasets import load_wine\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.neighbors import KNeighborsClassifier\nfrom sklearn.preprocessing import StandardScaler\nfrom sklearn.pipeline import make_pipeline\n\nX, y = load_wine(return_X_y=True)\nprint(\"magnesium range:\", X[:, 4].min(), \"to\", X[:, 4].max())\nprint(\"proline range:  \", X[:, 12].min(), \"to\", X[:, 12].max())   # dominates distances!\nX_train, X_test, y_train, y_test = train_test_split(X, y, random_state=0, stratify=y)\n\nraw = KNeighborsClassifier().fit(X_train, y_train)\nprint(f\"without scaling: {raw.score(X_test, y_test):.3f}\")\n\npipe = make_pipeline(StandardScaler(), KNeighborsClassifier())\npipe.fit(X_train, y_train)            # scaler learns mean/std from TRAIN only\nprint(f\"with scaling:    {pipe.score(X_test, y_test):.3f}\")\nprint(pipe)",
+      "output": "magnesium range: 70.0 to 162.0\nproline range:   278.0 to 1680.0\nwithout scaling: 0.667\nwith scaling:    0.933\nPipeline(steps=[('standardscaler', StandardScaler()),\n                ('kneighborsclassifier', KNeighborsClassifier())])",
+      "outputType": "terminal",
+      "language": "python"
+    },
+    {
+      "title": "Overfitting",
+      "version": "scikit-learn 1.9",
+      "concept": "A model that memorises the training data scores perfectly there but no better on new data. Watch the gap between train and test score.",
+      "flow": [
+        "simple model",
+        "deeper model",
+        "train ↑ 1.000",
+        "test stops improving"
+      ],
+      "code": "from sklearn.datasets import load_breast_cancer\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.tree import DecisionTreeClassifier\n\nX, y = load_breast_cancer(return_X_y=True)\nX_train, X_test, y_train, y_test = train_test_split(X, y, random_state=1, stratify=y)\n\nprint(\"depth  train   test\")\nfor depth in [1, 2, 3, 5, 10, None]:\n    tree = DecisionTreeClassifier(max_depth=depth, random_state=0).fit(X_train, y_train)\n    print(f\"{str(depth):>5}  {tree.score(X_train, y_train):.3f}  {tree.score(X_test, y_test):.3f}\")",
+      "output": "depth  train   test\n    1  0.923  0.902\n    2  0.965  0.937\n    3  0.972  0.944\n    5  0.993  0.937\n   10  1.000  0.937\n None  1.000  0.937",
+      "outputType": "terminal",
+      "language": "python"
+    },
+    {
+      "title": "Cross-Validation",
+      "version": "scikit-learn 1.9",
+      "concept": "One split can be lucky. Cross-validation trains and tests 5 times on different folds and reports the average and spread.",
+      "flow": [
+        "data → 5 folds",
+        "train on 4, test on 1",
+        "repeat 5×",
+        "mean ± std"
+      ],
+      "code": "from sklearn.datasets import load_digits\nfrom sklearn.model_selection import cross_val_score\nfrom sklearn.linear_model import LogisticRegression\nfrom sklearn.neighbors import KNeighborsClassifier\nfrom sklearn.preprocessing import StandardScaler\nfrom sklearn.pipeline import make_pipeline\n\nX, y = load_digits(return_X_y=True)        # 1797 tiny 8x8 images of digits 0-9\nmodels = {\n    \"logistic\": make_pipeline(StandardScaler(), LogisticRegression(max_iter=1000)),\n    \"knn\":      KNeighborsClassifier(n_neighbors=3),\n}\nfor name, model in models.items():\n    scores = cross_val_score(model, X, y, cv=5)    # 5 train/test rounds\n    print(f\"{name:>8}: {scores.round(3)}  mean={scores.mean():.3f} +/- {scores.std():.3f}\")",
+      "output": "logistic: [0.914 0.881 0.944 0.964 0.9  ]  mean=0.920 +/- 0.030\n     knn: [0.956 0.958 0.967 0.986 0.967]  mean=0.967 +/- 0.011",
+      "outputType": "terminal",
+      "language": "python"
+    },
+    {
+      "title": "Linear Regression from Scratch",
+      "version": "NumPy 2 + scikit-learn 1.9",
+      "concept": "A linear model is just weights + a bias. NumPy's least-squares solver finds the same numbers that scikit-learn does, in one line.",
+      "flow": [
+        "X + column of 1s",
+        "np.linalg.lstsq",
+        "weights & bias",
+        "same as LinearRegression"
+      ],
+      "code": "import numpy as np\nfrom sklearn.linear_model import LinearRegression\n\nrng = np.random.default_rng(0)\nX = rng.uniform(0, 10, size=(50, 2))                         # 50 samples, 2 features\ny = 3 * X[:, 0] - 2 * X[:, 1] + 5 + rng.normal(0, 0.5, 50)   # true rule + noise\n\n# From scratch: add a column of 1s for the bias, then solve least squares\nX1 = np.column_stack([X, np.ones(len(X))])\nw, *_ = np.linalg.lstsq(X1, y)\nprint(\"numpy  weights:\", w[:2].round(3), \"bias:\", w[2].round(3))\n\nmodel = LinearRegression().fit(X, y)\nprint(\"sklearn weights:\", model.coef_.round(3), \"bias:\", model.intercept_.round(3))\nprint(\"same answer?\", np.allclose(w[:2], model.coef_) and np.isclose(w[2], model.intercept_))",
+      "output": "numpy  weights: [ 3.024 -1.953] bias: 4.589\nsklearn weights: [ 3.024 -1.953] bias: 4.589\nsame answer? True",
+      "outputType": "terminal",
+      "language": "python"
+    },
+    {
+      "title": "Logistic Regression the 1.9 Way",
+      "version": "scikit-learn 1.8 / 1.9 (2025-26)",
+      "concept": "penalty= is deprecated: control regularisation with C (smaller = stronger) and l1_ratio (0 = L2, 1 = L1). L1 switches useless features off completely.",
+      "flow": [
+        "30 features",
+        "C + l1_ratio",
+        "L1 zeroes weights",
+        "simpler model"
+      ],
+      "code": "import numpy as np\nfrom sklearn.datasets import load_breast_cancer\nfrom sklearn.linear_model import LogisticRegression\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.pipeline import make_pipeline\nfrom sklearn.preprocessing import StandardScaler\n\nX, y = load_breast_cancer(return_X_y=True)          # 30 features\nX_tr, X_te, y_tr, y_te = train_test_split(X, y, random_state=0, stratify=y)\n\nfor l1_ratio in [0.0, 1.0]:                          # 0 = L2 (ridge), 1 = L1 (lasso)\n    model = make_pipeline(StandardScaler(),\n        LogisticRegression(C=0.1, l1_ratio=l1_ratio, solver=\"saga\", max_iter=5000))\n    model.fit(X_tr, y_tr)\n    coefs = model[-1].coef_.ravel()\n    print(f\"l1_ratio={l1_ratio}: test acc {model.score(X_te, y_te):.3f}, \"\n          f\"features used {np.count_nonzero(coefs)}/30\")",
+      "output": "l1_ratio=0.0: test acc 0.958, features used 30/30\nl1_ratio=1.0: test acc 0.937, features used 6/30",
+      "outputType": "terminal",
+      "language": "python"
+    },
+    {
+      "title": "Watching Training with Callbacks",
+      "version": "scikit-learn 1.9 (2026, experimental)",
+      "concept": "New, experimental callbacks let you watch fit() step by step: ScoringMonitor scores the model after every solver iteration.",
+      "flow": [
+        "set_callbacks(monitor)",
+        "fit()",
+        "score each step",
+        "get_logs()"
+      ],
+      "code": "from sklearn.callback import ScoringMonitor\nfrom sklearn.datasets import load_breast_cancer\nfrom sklearn.linear_model import LogisticRegression\nfrom sklearn.preprocessing import StandardScaler\n\nX, y = load_breast_cancer(return_X_y=True)\nX = StandardScaler().fit_transform(X)\n\nmonitor = ScoringMonitor(scoring=\"accuracy\")       # score after every step\nmodel = LogisticRegression().set_callbacks(monitor)\nmodel.fit(X, y)\n\nsteps = [r for r in monitor.get_logs().data if r[\"task_name\"] == \"lbfgs-iter\"]\nfor r in steps[:6]:                                # one row per solver iteration\n    print(f\"step {r['task_id']}: accuracy {r['accuracy']:.3f}\")\nprint(f\"... {len(steps)} steps in total, final accuracy {steps[-1]['accuracy']:.3f}\")",
+      "output": "step 0: accuracy 0.933\nstep 1: accuracy 0.958\nstep 2: accuracy 0.982\nstep 3: accuracy 0.984\nstep 4: accuracy 0.982\nstep 5: accuracy 0.984\n... 19 steps in total, final accuracy 0.988",
+      "outputType": "terminal",
+      "language": "python"
+    },
+    {
+      "title": "Picking a Threshold",
+      "version": "scikit-learn 1.9 (2026)",
+      "concept": "A classifier gives probabilities; 0.5 is only the default cut-off. metric_at_thresholds scores every threshold so you can pick the one that fits your goal.",
+      "flow": [
+        "probabilities",
+        "try every threshold",
+        "score each",
+        "best cut-off"
+      ],
+      "code": "import numpy as np\nfrom sklearn.datasets import load_breast_cancer\nfrom sklearn.linear_model import LogisticRegression\nfrom sklearn.metrics import metric_at_thresholds, fbeta_score, recall_score\nfrom sklearn.model_selection import train_test_split\n\nX, y = load_breast_cancer(return_X_y=True)\nX, y = X[:, [0, 1]], 1 - y           # 2 features (radius, texture); 1 = malignant\nX_tr, X_te, y_tr, y_te = train_test_split(X, y, random_state=0, stratify=y)\nmodel = LogisticRegression(max_iter=1000).fit(X_tr, y_tr)\nproba = model.predict_proba(X_te)[:, 1]          # P(malignant)\n\n# Missing a cancer is worse than a false alarm -> F2 weighs recall 2x\nscores, thresholds = metric_at_thresholds(\n    y_te, proba, fbeta_score, metric_params={\"beta\": 2})\nbest = thresholds[np.argmax(scores)]\n\nfor t in [0.5, best]:\n    pred = proba >= t\n    print(f\"threshold {t:.3f}: F2 {fbeta_score(y_te, pred, beta=2):.3f}, \"\n          f\"cancers caught {recall_score(y_te, pred):.1%}\")",
+      "output": "threshold 0.500: F2 0.865, cancers caught 84.9%\nthreshold 0.186: F2 0.912, cancers caught 98.1%",
+      "outputType": "terminal",
+      "language": "python"
+    },
+    {
+      "title": "Calibrated Probabilities",
+      "version": "scikit-learn 1.8 (2025)",
+      "concept": "Some models are over-confident: they say 99% and are wrong. Temperature scaling learns one number that softens the probabilities so they match reality.",
+      "flow": [
+        "model",
+        "over-confident probs",
+        "temperature scaling",
+        "honest probs"
+      ],
+      "code": "from sklearn.calibration import CalibratedClassifierCV\nfrom sklearn.datasets import load_digits\nfrom sklearn.metrics import log_loss\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.naive_bayes import GaussianNB\n\nX, y = load_digits(return_X_y=True)\nX_tr, X_te, y_tr, y_te = train_test_split(X, y, random_state=0, stratify=y)\n\nraw = GaussianNB().fit(X_tr, y_tr)                  # fast, but over-confident\ncal = CalibratedClassifierCV(GaussianNB(), method=\"temperature\", cv=5).fit(X_tr, y_tr)\n\nfor name, m in [(\"raw\", raw), (\"temperature\", cal)]:\n    p = m.predict_proba(X_te)\n    print(f\"{name:>11}: accuracy {m.score(X_te, y_te):.3f}  \"\n          f\"log loss {log_loss(y_te, p):.3f}  avg top prob {p.max(axis=1).mean():.3f}\")",
+      "output": "        raw: accuracy 0.836  log loss 3.396  avg top prob 0.987\ntemperature: accuracy 0.853  log loss 0.599  avg top prob 0.839",
+      "outputType": "terminal",
+      "language": "python"
+    },
+    {
+      "title": "Lasso: Sparse Models",
+      "version": "scikit-learn 1.8 (2025)",
+      "concept": "With more features than samples, plain regression memorises noise. Lasso pushes most weights to exactly zero, and LassoCV picks the strength for you.",
+      "flow": [
+        "200 features",
+        "LassoCV (alpha by CV)",
+        "most weights = 0",
+        "better test score"
+      ],
+      "code": "import numpy as np\nfrom sklearn.datasets import make_regression\nfrom sklearn.linear_model import LinearRegression, LassoCV\nfrom sklearn.model_selection import train_test_split\n\nX, y = make_regression(n_samples=150, n_features=200, n_informative=10,\n                       noise=5.0, random_state=0)     # 200 features, only 10 matter\nX_tr, X_te, y_tr, y_te = train_test_split(X, y, random_state=0)\n\nols = LinearRegression().fit(X_tr, y_tr)\nlasso = LassoCV(cv=5, random_state=0).fit(X_tr, y_tr)   # picks alpha by CV\n\nprint(f\"plain linear: R2 on test {ols.score(X_te, y_te):.3f}, non-zero weights {np.count_nonzero(ols.coef_)}\")\nprint(f\"LassoCV:      R2 on test {lasso.score(X_te, y_te):.3f}, non-zero weights {np.count_nonzero(lasso.coef_)}\")\nprint(f\"chosen alpha: {lasso.alpha_:.3f}\")",
+      "output": "plain linear: R2 on test 0.615, non-zero weights 200\nLassoCV:      R2 on test 0.999, non-zero weights 53\nchosen alpha: 0.381",
+      "outputType": "terminal",
+      "language": "python"
+    },
+    {
+      "title": "Maps from Distances (Classical MDS)",
+      "version": "scikit-learn 1.8 (2025)",
+      "concept": "Give ClassicalMDS only a table of distances and it rebuilds 2-D positions that keep those distances. It is dimensionality reduction from distances.",
+      "flow": [
+        "distance table",
+        "ClassicalMDS",
+        "2-D points",
+        "map"
+      ],
+      "code": "import numpy as np\nfrom sklearn.manifold import ClassicalMDS\n\n# Only a table of distances (approx. straight-line km) - no coordinates!\ncities = [\"Delhi\", \"Mumbai\", \"Kolkata\", \"Chennai\", \"Bengaluru\"]\nD = np.array([[   0, 1150, 1300, 1760, 1740],\n              [1150,    0, 1650, 1030,  840],\n              [1300, 1650,    0, 1370, 1560],\n              [1760, 1030, 1370,    0,  290],\n              [1740,  840, 1560,  290,    0]])\n\nxy = ClassicalMDS(n_components=2, metric=\"precomputed\").fit_transform(D)\nfor city, (x, y) in zip(cities, xy):\n    print(f\"{city:>9}: ({x:7.1f}, {y:7.1f})\")\n\nrebuilt = np.linalg.norm(xy[0] - xy[1])\nprint(f\"Delhi-Mumbai on the map: {rebuilt:.0f} km (table says 1150)\")",
+      "output": "    Delhi: (  952.0,  -448.1)\n   Mumbai: ( -183.6,  -639.7)\n  Kolkata: (  610.8,   806.7)\n  Chennai: ( -651.6,   277.1)\nBengaluru: ( -727.7,     4.0)\nDelhi-Mumbai on the map: 1152 km (table says 1150)",
+      "outputType": "terminal",
+      "language": "python"
+    },
+    {
+      "title": "NumPy 2.5: Descending Sorts",
+      "version": "NumPy 2.5 (2026)",
+      "concept": "NumPy 2.5 adds descending=True to sort and argsort, so top-k is one call with no [::-1] trick. np.fix is on its way out, so use np.trunc.",
+      "flow": [
+        "scores",
+        "argsort(descending=True)",
+        "[:3]",
+        "top-3"
+      ],
+      "code": "import numpy as np\n\nscores = np.array([0.42, 0.91, 0.13, 0.77, 0.91, 0.55])\nlabels = np.array([\"cat\", \"dog\", \"fish\", \"bird\", \"fox\", \"cow\"])\n\nprint(np.sort(scores, descending=True))                 # new in NumPy 2.5\ntop3 = np.argsort(scores, descending=True, stable=True)[:3]\nprint(\"top-3 classes:\", labels[top3].tolist())\n\nx = np.array([-2.7, -0.5, 0.5, 2.7])\nprint(\"trunc:\", np.trunc(x))                            # use trunc instead of np.fix",
+      "output": "[0.91 0.91 0.77 0.55 0.42 0.13]\ntop-3 classes: ['dog', 'fox', 'bird']\ntrunc: [-2. -0.  0.  2.]",
+      "outputType": "terminal",
+      "language": "python"
+    }
+  ]
+}
