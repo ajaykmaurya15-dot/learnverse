@@ -5,6 +5,7 @@ const KEYWORDS = {
   sql: "select from where insert into values update set delete create table primary key foreign references int varchar default not null auto_increment and or order by group having limit join left right inner on as count avg max min sum index view start transaction commit rollback describe explain distinct in like between",
   jsx: "import from export default function return const let var if else for while new true false null undefined async await of class extends",
   bash: "cd npm npx git",
+  python: "and as assert async await break class continue def del elif else except finally for from global if import in is lambda match case nonlocal not or pass raise return try while with yield type True False None self print len range",
 };
 
 const TOKEN = /(\/\/[^\n]*|--[^\n]*|#[^\n]*)|("(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*'|`[^`]*`)|(<\/?[A-Z][\w.]*|<\/?[a-z][\w-]*|\/?>)|(\b\d[\d_.]*\b)|(@\w+)|([A-Za-z_$][\w$]*)/g;
@@ -15,7 +16,7 @@ function highlight(code, lang) {
   const commentOk = (c) =>
     (c.startsWith("//") && lang !== "sql" && lang !== "bash") ||
     (c.startsWith("--") && lang === "sql") ||
-    (c.startsWith("#") && lang === "bash");
+    (c.startsWith("#") && (lang === "bash" || lang === "python"));
   const out = [];
   let last = 0;
   let m;
@@ -55,7 +56,7 @@ function highlight(code, lang) {
   return out;
 }
 
-const FILE = { java: "Main.java", sql: "query.sql", jsx: "App.jsx", bash: "terminal" };
+const FILE = { java: "Main.java", sql: "query.sql", jsx: "App.jsx", bash: "terminal", python: "main.py" };
 
 /** Editor window with line numbers, syntax colours and a copy button. */
 export default function CodeBlock({ code, language, onRun, running }) {

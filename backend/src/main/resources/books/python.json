@@ -1,0 +1,413 @@
+{
+  "slug": "python",
+  "title": "Python Notebook",
+  "subtitle": "From basics to Python 3.14",
+  "color": "#3776ab",
+  "accent": "#ffd43b",
+  "icon": "🐍",
+  "language": "python",
+  "sortOrder": 4,
+  "pages": [
+    {
+      "title": "Hello, Python!",
+      "version": "Python 3",
+      "concept": "Python runs your file line by line — no compiling step, no class, no main method needed.",
+      "flow": [
+        "hello.py",
+        "python",
+        "interpreter",
+        "Output"
+      ],
+      "code": "print(\"Hello, World!\")\nprint(\"Welcome to Python 🐍\")",
+      "output": "$ python hello.py\nHello, World!\nWelcome to Python 🐍",
+      "outputType": "terminal",
+      "language": "python"
+    },
+    {
+      "title": "Variables & Types",
+      "version": "Python 3",
+      "concept": "No type declarations: a name simply points to a value, and the value knows its own type.",
+      "flow": [
+        "name",
+        "→ points to",
+        "value (has a type)"
+      ],
+      "code": "name = \"Ajay\"\nage = 21\nheight = 5.9\nis_student = True\n\nprint(name, age, height, is_student)\nprint(type(name).__name__, type(age).__name__, type(height).__name__, type(is_student).__name__)\n\nage = \"twenty-one\"          # same name, new type — that's fine\nprint(type(age).__name__)",
+      "output": "Ajay 21 5.9 True\nstr int float bool\nstr",
+      "outputType": "terminal",
+      "language": "python"
+    },
+    {
+      "title": "f-strings",
+      "version": "Python 3.6 (2016)",
+      "concept": "Put an f before the quotes and drop any expression inside { } — the cleanest way to build text.",
+      "flow": [
+        "f\"...{x}...\"",
+        "evaluate {x}",
+        "final string"
+      ],
+      "code": "name = \"Neha\"\nmarks = 92.456\nprint(f\"{name} scored {marks:.1f}%\")\nprint(f\"{name.upper()} has {len(name)} letters\")\nprint(f\"{2 ** 10 = }\")        # = shows the expression too (3.8+)",
+      "output": "Neha scored 92.5%\nNEHA has 4 letters\n2 ** 10 = 1024",
+      "outputType": "terminal",
+      "language": "python"
+    },
+    {
+      "title": "Strings & Slicing",
+      "version": "Python 3",
+      "concept": "Strings are sequences: index from 0, count from the end with -1, and slice with [start:stop:step].",
+      "flow": [
+        "P y t h o n",
+        "[0:3]",
+        "Pyt"
+      ],
+      "code": "word = \"Python\"\nprint(word[0], word[-1])\nprint(word[0:3])\nprint(word[::-1])\nprint(word.lower(), word.replace(\"thon\", \"pi\"))\nprint(\"-\".join([\"a\", \"b\", \"c\"]))",
+      "output": "P n\nPyt\nnohtyP\npython Pypi\na-b-c",
+      "outputType": "terminal",
+      "language": "python"
+    },
+    {
+      "title": "Lists",
+      "version": "Python 3",
+      "concept": "A list is an ordered, changeable collection — Python's everyday container.",
+      "flow": [
+        "[ ]",
+        "append / insert",
+        "sort / slice"
+      ],
+      "code": "langs = [\"Java\", \"SQL\"]\nlangs.append(\"Python\")\nlangs.insert(0, \"React\")\nprint(langs)\nprint(len(langs), langs[1:3])\nlangs.sort()\nprint(langs)\nprint(\"Python\" in langs)",
+      "output": "['React', 'Java', 'SQL', 'Python']\n4 ['Java', 'SQL']\n['Java', 'Python', 'React', 'SQL']\nTrue",
+      "outputType": "terminal",
+      "language": "python"
+    },
+    {
+      "title": "Tuples & Unpacking",
+      "version": "Python 3",
+      "concept": "A tuple is a fixed list. Unpacking pulls its values into separate names in one line.",
+      "flow": [
+        "(3, 4)",
+        "unpack",
+        "x = 3, y = 4"
+      ],
+      "code": "point = (3, 4)\nx, y = point\nprint(x, y)\n\na, b = 1, 2\na, b = b, a                  # swap without a temp variable\nprint(a, b)\n\nfirst, *rest = [10, 20, 30, 40]\nprint(first, rest)",
+      "output": "3 4\n2 1\n10 [20, 30, 40]",
+      "outputType": "terminal",
+      "language": "python"
+    },
+    {
+      "title": "Dictionaries",
+      "version": "Python 3",
+      "concept": "A dict maps keys to values — like a real dictionary maps words to meanings.",
+      "flow": [
+        "key",
+        "→",
+        "value"
+      ],
+      "code": "student = {\"name\": \"Ravi\", \"city\": \"Mumbai\"}\nstudent[\"marks\"] = 88\nprint(student[\"name\"])\nprint(student.get(\"email\", \"no email\"))\nfor key, value in student.items():\n    print(f\"{key:>6}: {value}\")",
+      "output": "Ravi\nno email\n  name: Ravi\n  city: Mumbai\n marks: 88",
+      "outputType": "terminal",
+      "language": "python"
+    },
+    {
+      "title": "Sets",
+      "version": "Python 3",
+      "concept": "A set keeps only unique items and does fast math like union and intersection.",
+      "flow": [
+        "A",
+        "∩",
+        "B",
+        "common items"
+      ],
+      "code": "java_fans = {\"Ajay\", \"Neha\", \"Ravi\"}\npython_fans = {\"Neha\", \"Sara\", \"Ravi\"}\nprint(sorted(java_fans & python_fans))   # in both\nprint(sorted(java_fans | python_fans))   # in either\nprint(sorted(java_fans - python_fans))   # only Java\nprint(len({1, 1, 2, 2, 3}))",
+      "output": "['Neha', 'Ravi']\n['Ajay', 'Neha', 'Ravi', 'Sara']\n['Ajay']\n3",
+      "outputType": "terminal",
+      "language": "python"
+    },
+    {
+      "title": "if / elif / else",
+      "version": "Python 3",
+      "concept": "Indentation is the syntax: the indented block belongs to the condition above it.",
+      "flow": [
+        "condition?",
+        "True → block",
+        "else → other block"
+      ],
+      "code": "marks = 72\nif marks >= 90:\n    print(\"Grade A+ 🏆\")\nelif marks >= 60:\n    print(\"Grade B 👍\")\nelse:\n    print(\"Keep practising 💪\")\n\nstatus = \"pass\" if marks >= 40 else \"fail\"   # one-line if\nprint(status)",
+      "output": "Grade B 👍\npass",
+      "outputType": "terminal",
+      "language": "python"
+    },
+    {
+      "title": "Loops: for, while, range",
+      "version": "Python 3",
+      "concept": "for walks over any sequence; range() makes number sequences; while repeats until False.",
+      "flow": [
+        "range(1, 6)",
+        "for i in ...",
+        "body",
+        "↺ next"
+      ],
+      "code": "for i in range(1, 6):\n    print(\"*\" * i)\n\nfor index, lang in enumerate([\"Java\", \"Python\"], start=1):\n    print(index, lang)\n\nn = 3\nwhile n > 0:\n    print(\"T-minus\", n)\n    n -= 1\nprint(\"Lift off! 🚀\")",
+      "output": "*\n**\n***\n****\n*****\n1 Java\n2 Python\nT-minus 3\nT-minus 2\nT-minus 1\nLift off! 🚀",
+      "outputType": "terminal",
+      "language": "python"
+    },
+    {
+      "title": "Functions",
+      "version": "Python 3",
+      "concept": "def creates a function. Parameters can have defaults, and callers can pass arguments by name.",
+      "flow": [
+        "args",
+        "def body",
+        "return value"
+      ],
+      "code": "def greet(name, greeting=\"Hello\"):\n    return f\"{greeting}, {name}!\"\n\ndef total(*numbers, **options):\n    result = sum(numbers)\n    return round(result, options.get(\"digits\", 0))\n\nprint(greet(\"Ajay\"))\nprint(greet(\"Neha\", greeting=\"Namaste\"))\nprint(total(1.25, 2.5, 3, digits=1))",
+      "output": "Hello, Ajay!\nNamaste, Neha!\n6.8",
+      "outputType": "terminal",
+      "language": "python"
+    },
+    {
+      "title": "List Comprehensions",
+      "version": "Python 3",
+      "concept": "Build a new list in one readable line: [expression for item in items if condition].",
+      "flow": [
+        "items",
+        "filter (if)",
+        "transform",
+        "new list"
+      ],
+      "code": "nums = [1, 2, 3, 4, 5, 6, 7, 8]\nsquares_of_even = [n * n for n in nums if n % 2 == 0]\nprint(squares_of_even)\n\nnames = [\"ajay\", \"neha\", \"ravi\"]\nprint({name: len(name) for name in names})      # dict comprehension\nprint(sum(n for n in nums))                      # generator expression",
+      "output": "[4, 16, 36, 64]\n{'ajay': 4, 'neha': 4, 'ravi': 4}\n36",
+      "outputType": "terminal",
+      "language": "python"
+    },
+    {
+      "title": "Lambda, map, filter, sorted",
+      "version": "Python 3",
+      "concept": "lambda is a tiny unnamed function — handy as a sort key or for map/filter.",
+      "flow": [
+        "lambda x:",
+        "expression",
+        "result"
+      ],
+      "code": "students = [(\"Ajay\", 88), (\"Neha\", 92), (\"Ravi\", 67)]\nby_marks = sorted(students, key=lambda s: s[1], reverse=True)\nprint(by_marks[0])\n\ndoubled = list(map(lambda x: x * 2, [1, 2, 3]))\npassed = list(filter(lambda s: s[1] >= 70, students))\nprint(doubled)\nprint(passed)",
+      "output": "('Neha', 92)\n[2, 4, 6]\n[('Ajay', 88), ('Neha', 92)]",
+      "outputType": "terminal",
+      "language": "python"
+    },
+    {
+      "title": "Classes & Objects",
+      "version": "Python 3",
+      "concept": "A class is a blueprint; __init__ sets up each new object, and self is the object itself.",
+      "flow": [
+        "class Car",
+        "Car(...)",
+        "object with state"
+      ],
+      "code": "class Car:\n    wheels = 4                       # shared by all cars\n\n    def __init__(self, model):\n        self.model = model\n        self.speed = 0\n\n    def accelerate(self, by):\n        self.speed += by\n        print(f\"{self.model} → {self.speed} km/h\")\n\nc1, c2 = Car(\"Tesla\"), Car(\"Nexon\")\nc1.accelerate(50)\nc2.accelerate(30)\nc1.accelerate(20)\nprint(Car.wheels)",
+      "output": "Tesla → 50 km/h\nNexon → 30 km/h\nTesla → 70 km/h\n4",
+      "outputType": "terminal",
+      "language": "python"
+    },
+    {
+      "title": "Inheritance & Dunder Methods",
+      "version": "Python 3",
+      "concept": "A child class reuses and overrides its parent. Special __dunder__ methods plug objects into Python's syntax.",
+      "flow": [
+        "Animal",
+        "Dog(Animal)",
+        "speak() overridden",
+        "__str__ for print"
+      ],
+      "code": "class Animal:\n    def __init__(self, name):\n        self.name = name\n    def speak(self):\n        return \"...\"\n    def __str__(self):\n        return f\"{self.name} says {self.speak()}\"\n\nclass Dog(Animal):\n    def speak(self):\n        return \"Woof 🐶\"\n\nclass Cat(Animal):\n    def speak(self):\n        return \"Meow 🐱\"\n\nfor pet in [Dog(\"Bruno\"), Cat(\"Kitty\"), Animal(\"Blob\")]:\n    print(pet)",
+      "output": "Bruno says Woof 🐶\nKitty says Meow 🐱\nBlob says ...",
+      "outputType": "terminal",
+      "language": "python"
+    },
+    {
+      "title": "Exceptions",
+      "version": "Python 3",
+      "concept": "try runs risky code, except handles the error, else runs on success, finally always runs.",
+      "flow": [
+        "try",
+        "💥 raise",
+        "except",
+        "finally"
+      ],
+      "code": "def divide(a, b):\n    try:\n        result = a / b\n    except ZeroDivisionError as e:\n        print(\"Caught:\", e)\n    else:\n        print(\"Result:\", result)\n    finally:\n        print(\"done ✅\")\n\ndivide(10, 2)\ndivide(1, 0)",
+      "output": "Result: 5.0\ndone ✅\nCaught: division by zero\ndone ✅",
+      "outputType": "terminal",
+      "language": "python"
+    },
+    {
+      "title": "Files with 'with'",
+      "version": "Python 3",
+      "concept": "open() reads and writes files; the with block closes the file for you automatically.",
+      "flow": [
+        "open()",
+        "read / write",
+        "auto close"
+      ],
+      "code": "with open(\"notes.txt\", \"w\") as f:\n    f.write(\"Java\\nSQL\\nPython\\n\")\n\nwith open(\"notes.txt\") as f:\n    for number, line in enumerate(f, start=1):\n        print(number, line.strip())\n\nprint(f.closed)",
+      "output": "1 Java\n2 SQL\n3 Python\nTrue",
+      "outputType": "terminal",
+      "language": "python"
+    },
+    {
+      "title": "Modules & Imports",
+      "version": "Python 3",
+      "concept": "import brings in code from Python's huge standard library — or from your own .py files.",
+      "flow": [
+        "import math",
+        "math.sqrt()",
+        "result"
+      ],
+      "code": "import math\nimport random\nfrom datetime import date\nfrom collections import Counter\n\nprint(math.sqrt(144), math.pi.__round__(4))\nrandom.seed(7)\nprint(random.randint(1, 6))\nprint(date(2026, 12, 25).strftime(\"%A\"))\nprint(Counter(\"banana\").most_common(2))",
+      "output": "12.0 3.1416\n3\nFriday\n[('a', 3), ('n', 2)]",
+      "outputType": "terminal",
+      "language": "python"
+    },
+    {
+      "title": "Generators & yield",
+      "version": "Python 3",
+      "concept": "A generator makes values one at a time with yield — it pauses between values, saving memory.",
+      "flow": [
+        "next()",
+        "run to yield",
+        "⏸ pause",
+        "next() resumes"
+      ],
+      "code": "def countdown(n):\n    while n > 0:\n        yield n\n        n -= 1\n\nfor x in countdown(3):\n    print(x)\n\ngen = (i * i for i in range(1_000_000))   # nothing computed yet\nprint(next(gen), next(gen), next(gen))",
+      "output": "3\n2\n1\n0 1 4",
+      "outputType": "terminal",
+      "language": "python"
+    },
+    {
+      "title": "Decorators",
+      "version": "Python 3",
+      "concept": "A decorator wraps a function to add behaviour (timing, logging, checks) without changing it.",
+      "flow": [
+        "@decorator",
+        "wrapper()",
+        "original function"
+      ],
+      "code": "import functools\n\ndef shout(func):\n    @functools.wraps(func)\n    def wrapper(*args, **kwargs):\n        print(f\"→ calling {func.__name__}\")\n        return func(*args, **kwargs).upper()\n    return wrapper\n\n@shout\ndef greet(name):\n    return f\"hello {name}\"\n\nprint(greet(\"ajay\"))",
+      "output": "→ calling greet\nHELLO AJAY",
+      "outputType": "terminal",
+      "language": "python"
+    },
+    {
+      "title": "Dataclasses",
+      "version": "Python 3.7 (2018)",
+      "concept": "@dataclass writes __init__, __repr__ and __eq__ for you — perfect for plain data objects.",
+      "flow": [
+        "@dataclass",
+        "auto __init__",
+        "auto __repr__"
+      ],
+      "code": "from dataclasses import dataclass, field\n\n@dataclass\nclass Student:\n    name: str\n    marks: int = 0\n    skills: list[str] = field(default_factory=list)\n\ns = Student(\"Neha\", 92, [\"Python\", \"SQL\"])\nprint(s)\nprint(s == Student(\"Neha\", 92, [\"Python\", \"SQL\"]))",
+      "output": "Student(name='Neha', marks=92, skills=['Python', 'SQL'])\nTrue",
+      "outputType": "terminal",
+      "language": "python"
+    },
+    {
+      "title": "Type Hints",
+      "version": "Python 3.5+ (2015)",
+      "concept": "Type hints document what a function expects and returns. Python doesn't enforce them, but editors and checkers (mypy) do.",
+      "flow": [
+        "name: str",
+        "-> str",
+        "editor checks ✓"
+      ],
+      "code": "def average(scores: list[float]) -> float:\n    return sum(scores) / len(scores)\n\ndef find(names: dict[str, int], key: str) -> int | None:   # 3.10 union syntax\n    return names.get(key)\n\nprint(average([88, 92, 67]))\nprint(find({\"ajay\": 1}, \"ajay\"), find({\"ajay\": 1}, \"ravi\"))",
+      "output": "82.33333333333333\n1 None",
+      "outputType": "terminal",
+      "language": "python"
+    },
+    {
+      "title": "Walrus Operator :=",
+      "version": "Python 3.8 (2019)",
+      "concept": ":= assigns a value and uses it in the same expression — no separate line needed.",
+      "flow": [
+        "compute",
+        ":= assign",
+        "use right away"
+      ],
+      "code": "data = [3, 8, 1, 9, 4]\nif (n := len(data)) > 3:\n    print(f\"List is long ({n} items)\")\n\nresults = [y for x in data if (y := x * 10) > 30]\nprint(results)",
+      "output": "List is long (5 items)\n[80, 90, 40]",
+      "outputType": "terminal",
+      "language": "python"
+    },
+    {
+      "title": "match / case",
+      "version": "Python 3.10 (2021)",
+      "concept": "Structural pattern matching: compare a value against shapes, pull pieces out, and add guards.",
+      "flow": [
+        "value",
+        "match shape",
+        "capture parts",
+        "run case"
+      ],
+      "code": "def handle(command):\n    match command.split():\n        case [\"go\", direction]:\n            return f\"Walking {direction} 🚶\"\n        case [\"pick\", \"up\", item]:\n            return f\"Picked up {item} 🎒\"\n        case [\"quit\" | \"exit\"]:\n            return \"Bye 👋\"\n        case _:\n            return \"Unknown command 🤔\"\n\nfor cmd in [\"go north\", \"pick up key\", \"exit\", \"dance\"]:\n    print(handle(cmd))",
+      "output": "Walking north 🚶\nPicked up key 🎒\nBye 👋\nUnknown command 🤔",
+      "outputType": "terminal",
+      "language": "python"
+    },
+    {
+      "title": "Exception Groups & Faster Python",
+      "version": "Python 3.11 (2022)",
+      "concept": "3.11 made Python up to ~25% faster, pinpoints errors with ^^^ markers, and can raise many errors at once with except*.",
+      "flow": [
+        "several errors",
+        "ExceptionGroup",
+        "except* by type"
+      ],
+      "code": "def validate(age, email):\n    errors = []\n    if age < 0:\n        errors.append(ValueError(\"age can't be negative\"))\n    if \"@\" not in email:\n        errors.append(TypeError(\"email needs an @\"))\n    if errors:\n        raise ExceptionGroup(\"invalid form\", errors)\n\ntry:\n    validate(-5, \"ajay.mail.com\")\nexcept* ValueError as group:\n    print(\"Value problems:\", [str(e) for e in group.exceptions])\nexcept* TypeError as group:\n    print(\"Type problems:\", [str(e) for e in group.exceptions])",
+      "output": "Value problems: [\"age can't be negative\"]\nType problems: ['email needs an @']",
+      "outputType": "terminal",
+      "language": "python"
+    },
+    {
+      "title": "Generic Type Syntax & Better f-strings",
+      "version": "Python 3.12 (2023)",
+      "concept": "3.12 adds simple generic syntax (def first[T]) and the type statement, and f-strings can now reuse the same quotes inside.",
+      "flow": [
+        "def first[T]",
+        "list[T] in",
+        "T out"
+      ],
+      "code": "type Scores = dict[str, list[int]]        # type alias statement\n\ndef first[T](items: list[T]) -> T:       # generic function, no TypeVar import\n    return items[0]\n\nmarks: Scores = {\"ajay\": [88, 91], \"neha\": [92]}\nprint(first([\"Java\", \"Python\"]))\nprint(f\"Ajay's best: {max(marks[\"ajay\"])}\")   # same quotes inside — new in 3.12",
+      "output": "Java\nAjay's best: 91",
+      "outputType": "terminal",
+      "language": "python"
+    },
+    {
+      "title": "copy.replace & the New REPL",
+      "version": "Python 3.13 (2024)",
+      "concept": "3.13 ships a colourful new interactive shell (multi-line editing, history) and copy.replace() to clone an object with a few fields changed.",
+      "flow": [
+        "original",
+        "copy.replace(...)",
+        "changed copy"
+      ],
+      "code": "import copy\nfrom dataclasses import dataclass\n\n@dataclass(frozen=True)\nclass Settings:\n    theme: str = \"dark\"\n    font_size: int = 14\n\nbase = Settings()\nbig = copy.replace(base, font_size=20)\nprint(base)\nprint(big)",
+      "output": "Settings(theme='dark', font_size=14)\nSettings(theme='dark', font_size=20)\n\n$ python\n>>> 2 + 3        # new REPL: colours, multi-line edit, 'exit' works\n5",
+      "outputType": "terminal",
+      "language": "python"
+    },
+    {
+      "title": "Template Strings (t-strings)",
+      "version": "Python 3.14 (2025)",
+      "concept": "A t-string looks like an f-string but returns a Template object instead of text, so code can safely process the values (e.g. escape HTML or SQL) before joining them.",
+      "flow": [
+        "t\"...{x}...\"",
+        "Template (parts + values)",
+        "safe processing",
+        "final text"
+      ],
+      "code": "from string.templatelib import Template, Interpolation\nimport html\n\ndef safe_html(template: Template) -> str:\n    parts = []\n    for part in template:\n        if isinstance(part, Interpolation):\n            parts.append(html.escape(str(part.value)))   # escape user input\n        else:\n            parts.append(part)\n    return \"\".join(parts)\n\nuser = \"<script>alert('hi')</script>\"\nprint(safe_html(t\"<p>Hello {user}</p>\"))\nprint(\"You finished the Python notebook! 🎓\")",
+      "output": "$ python3.14 page.py\n<p>Hello &lt;script&gt;alert(&#x27;hi&#x27;)&lt;/script&gt;</p>\nYou finished the Python notebook! 🎓",
+      "outputType": "terminal",
+      "language": "python"
+    }
+  ]
+}

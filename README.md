@@ -12,6 +12,7 @@ When you open a book again, it continues from your **checkpoint**. The Java back
 | ☕ Java | 30 | Java 1.0 → 2, 5, 7, 8, 9, 10, 11, 14, 15, 16, 17, 21, 25 (every major feature) |
 | 🗄️ Database | 18 | Tables, CRUD, WHERE, GROUP BY, keys, JOINs, indexes, transactions, views, JDBC |
 | ⚛️ React | 16 | JSX, props, state, events, lists, forms, useEffect, fetch, context, custom hooks, React 19 actions |
+| 🐍 Python | 28 | Basics → f-strings (3.6), dataclasses (3.7), walrus (3.8), match/case (3.10), exception groups (3.11), generics (3.12), copy.replace (3.13), t-strings (3.14) |
 
 ```
 learnverse/
@@ -54,6 +55,7 @@ On startup you should see:
 ```
 📚 Loaded book 'database' with 18 pages
 📚 Loaded book 'java' with 30 pages
+📚 Loaded book 'python' with 28 pages
 📚 Loaded book 'react' with 16 pages
 ```
 

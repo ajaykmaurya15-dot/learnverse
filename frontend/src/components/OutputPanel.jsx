@@ -5,6 +5,7 @@ const RUN_LINE = {
   sql: "Executing query…",
   jsx: "Vite: hot reloading…",
   bash: "Running commands…",
+  python: "Running with Python 3…",
 };
 
 /**
@@ -84,7 +85,7 @@ function Hint() {
 }
 
 function TermLine({ line }) {
-  const m = line.match(/^(\$ |mysql> |jshell> )(.*)$/);
+  const m = line.match(/^(\$ |mysql> |jshell> |>>> )(.*)$/);
   if (m) return <span><span className="t-prompt">{m[1]}</span><span className="t-cmd">{m[2]}</span>{"\n"}</span>;
   if (/^[+|]/.test(line)) return <span className="t-table">{line + "\n"}</span>;
   if (/^(Query OK|Records:|\d+ rows? in set)/.test(line)) return <span className="t-dim">{line + "\n"}</span>;
